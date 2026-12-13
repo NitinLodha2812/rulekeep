@@ -1,0 +1,28 @@
+from rulekeep.score import RIGHT, RULE_DROPPED, WRONG, grade, summarize
+
+TASK = {"answer": "419.00", "naive_answer": "728.58"}
+
+
+def test_grade():
+    assert grade(TASK, "419.00") == RIGHT
+    assert grade(TASK, "Answer: 419.00.") == RIGHT
+    assert grade(TASK, "Adding the open orders.\n419.00") == RIGHT
+    assert grade(TASK, "`728.58`") == RULE_DROPPED
+    assert grade(TASK, "500") == WRONG
+    assert grade({"answer": "FY2027 Q2", "naive_answer": "FY2026 Q4"}, "fy2027  q2") == RIGHT
+
+
+def row(cond, skill, outcome):
+    return {"condition": cond, "skill_id": skill, "outcome": outcome}
+
+
+def test_summarize_is_macro_and_gives_benefit_kept():
+    rows = [row("full", "A", RIGHT), row("full", "A", RIGHT), row("full", "B", RIGHT),
+            row("none", "A", RULE_DROPPED), row("none", "A", RULE_DROPPED), row("none", "B", WRONG),
+            row("head", "A", RIGHT), row("head", "A", RULE_DROPPED), row("head", "B", RIGHT)]
+    t = summarize(rows)
+    assert t["full"]["accuracy"] == 1.0
+    assert t["none"]["accuracy"] == 0.0
+    assert t["head"]["accuracy"] == 0.75
+    assert t["head"]["benefit_kept"] == 0.75
+    assert t["none"]["rule_drop_share"] == 2 / 3
