@@ -1,0 +1,155 @@
+"""Shortens a skill to fit a token cap by keeping some of its own sentences.
+
+Nothing is rewritten. A kept sentence always brings its section heading
+along, and the heading's tokens count toward the cap.
+"""
+
+import random
+import re
+from dataclasses import dataclass
+
+from .tokens import default_counter
+
+SENTENCE_END = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9])")
+LIST_ITEM = re.compile(r"^(\d+[.)]|[-*])\s")
+CUES = re.compile(
+    r"\b(not|never|only|always|must|unless|except|exclude|excluded|include|included|"
+    r"skip|instead|before|after|blank|treat|counts?|starts?|ends?)\b|\d",
+    re.I,
+)
+
+
+@dataclass(frozen=True)
+class Unit:
+    index: int
+    text: str
+    para: int
+    line: int
+    heading: int | None
+    kind: str
+
+
+def is_heading(line, first_in_para):
+    if not first_in_para:
+        return False
+    if line.startswith("Skill:"):
+        return True
+    return len(line.split()) <= 3 and not line.endswith((".", ":", "?", "!"))
+
+
+def split_sentences(line):
+    # a numbered step stays whole so its number never gets separated
+    if LIST_ITEM.match(line):
+        return [line]
+    return [s for s in SENTENCE_END.split(line) if s.strip()]
+
+
+def segment(text):
+    units = []
+    heading = None
+    for p, para in enumerate(text.split("\n\n")):
+        for l, line in enumerate(para.split("\n")):
+            if is_heading(line, l == 0):
+                heading = len(units)
+                units.append(Unit(len(units), line, p, l, None, "heading"))
+                continue
+            for s in split_sentences(line):
+                units.append(Unit(len(units), s, p, l, heading, "sentence"))
+    return units
+
+
+def render(units):
+    out = []
+    prev = None
+    for u in sorted(units, key=lambda u: u.index):
+        if prev is not None:
+            if u.para != prev.para:
+                out.append("\n\n")
+            elif u.line != prev.line:
+                out.append("\n")
+            else:
+                out.append(" ")
+        out.append(u.text)
+        prev = u
+    return "".join(out)
+
+
+def with_heading(kept, unit, units):
+    chosen = dict(kept)
+    chosen[unit.index] = unit
+    if unit.heading is not None:
+        chosen[unit.heading] = units[unit.heading]
+    return chosen
+
+
+def cue_score(unit):
+    return len(CUES.findall(unit.text))
+
+
+def cue_rank(units):
+    body = [u for u in units if u.kind == "sentence"]
+    return sorted(body, key=lambda u: (-cue_score(u), u.index))
+
+
+def random_rank(seed):
+    def rank(units):
+        body = [u for u in units if u.kind == "sentence"]
+        random.Random(seed).shuffle(body)
+        return body
+    return rank
+
+
+def result(method, text, kept, cap, count, source_tokens):
+    out = render(kept.values())
+    tokens = count(out)
+    return {
+        "method": method,
+        "text": out,
+        "tokens": tokens,
+        "source_tokens": source_tokens,
+        "cap": cap,
+        "fits": tokens <= cap,
+        "kept": sorted(kept),
+    }
+
+
+def head(text, cap=None, count=None):
+    count = count or default_counter()
+    units = segment(text)
+    source_tokens = count(text)
+    cap = source_tokens // 2 if cap is None else cap
+    kept = {}
+    for u in units:
+        if u.kind == "heading":
+            continue
+        proposed = with_heading(kept, u, units)
+        if count(render(proposed.values())) > cap:
+            break
+        kept = proposed
+    return result("head", text, kept, cap, count, source_tokens)
+
+
+def extract(text, cap=None, count=None, rank=cue_rank, method="extract"):
+    count = count or default_counter()
+    units = segment(text)
+    source_tokens = count(text)
+    cap = source_tokens // 2 if cap is None else cap
+    kept = {}
+    for u in rank(units):
+        proposed = with_heading(kept, u, units)
+        if count(render(proposed.values())) <= cap:
+            kept = proposed
+    return result(method, text, kept, cap, count, source_tokens)
+
+
+def compress(text, method, cap=None, count=None, seed=0):
+    if method == "head":
+        return head(text, cap, count)
+    if method == "extract":
+        return extract(text, cap, count)
+    if method == "random":
+        return extract(text, cap, count, rank=random_rank(seed), method="random")
+    raise ValueError(f"unknown method {method}")
+
+
+METHODS = ("head", "extract", "random")
