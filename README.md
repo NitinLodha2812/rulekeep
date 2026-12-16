@@ -31,7 +31,20 @@ rulekeep compress --method extract --out extract.jsonl
 rulekeep compress --method head --ratio 0.3 --out head30.jsonl
 ```
 
-Build prompts and run your model
+Run a model on the test tasks with the full skill, no skill and each shortened version
+
+```bash
+pip install -e ".[anthropic]"
+ant auth login   # or set ANTHROPIC_API_KEY
+
+rulekeep run --compressed extract.jsonl head30.jsonl --out runs/opus.jsonl --dry-run
+rulekeep run --compressed extract.jsonl head30.jsonl --out runs/opus.jsonl
+rulekeep score runs/opus.jsonl
+```
+
+`--dry-run` counts the calls and shows one prompt without sending anything. `--per-skill 1` runs one task per skill for a quick check. The default model is `claude-opus-5-5` and `--model` and `--effort` change it. Answers are saved as they come back, so running the same command again only does what is missing.
+
+To use some other model, build the prompts yourself
 
 ```python
 from rulekeep import load_skills, load_tasks
@@ -43,11 +56,7 @@ for task in load_tasks("test"):
     output = my_model(prompt)
 ```
 
-Save one line per answer with `task_id`, `condition` and `output`, then score
-
-```bash
-rulekeep score outputs.jsonl
-```
+and save one line per answer with `task_id`, `condition` and `output` for `rulekeep score`.
 
 `accuracy` averages over skills so each skill counts the same. `rule_drop_share` is the share of wrong answers that match the naive answer. `benefit_kept` is how much of the full skill's gain over no skill a shortened version keeps, and it needs conditions named `full` and `none`.
 
