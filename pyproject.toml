@@ -10,19 +10,35 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Nitin Lodha" }]
-dependencies = []
+keywords = ["llm", "agents", "agent skills", "prompt compression", "benchmark", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["tiktoken"]
+
+[project.urls]
+Homepage = "https://github.com/NitinLodha2812/rulekeep"
+Results = "https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md"
+Issues = "https://github.com/NitinLodha2812/rulekeep/issues"
 
 [project.optional-dependencies]
-tokens = ["tiktoken"]
 anthropic = ["anthropic"]
 lingua = ["llmlingua"]
-dev = ["pytest", "tiktoken"]
+dev = ["pytest"]
 
 [project.scripts]
 rulekeep = "rulekeep.cli:main"
 
-[tool.setuptools]
-packages = ["rulekeep"]
+[tool.setuptools.packages.find]
+include = ["rulekeep", "rulekeep.*"]
 
 [tool.setuptools.package-data]
 rulekeep = ["data/*/*.jsonl"]

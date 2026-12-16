@@ -1,4 +1,5 @@
 import re
+import sys
 
 
 def tiktoken_counter(encoding="o200k_base"):
@@ -15,5 +16,6 @@ def word_counter(text):
 def default_counter():
     try:
         return tiktoken_counter()
-    except Exception:
+    except Exception as e:
+        print(f"warning: tiktoken failed ({e}), counting words instead, so caps will not match saved results", file=sys.stderr)
         return word_counter
