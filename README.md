@@ -65,10 +65,15 @@ and save one line per answer with `task_id`, `condition` and `output` for `rulek
 | Method | What it keeps |
 |---|---|
 | `head` | Sentences from the top until the next one would go over the cap |
-| `extract` | Sentences with the most rule cues first (numbers, "not", "only", "skip" and so on) |
+| `extract` | Sentences with the most rule words first ("not", "only", "must" and so on) |
+| `extract_tuned` | The same with a longer word list picked after reading these 24 skills. Use it as a ceiling, not a method |
 | `random` | Random sentences with a fixed seed, as a control |
 
 None of them rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
+
+## Results
+
+First run on Claude Opus 5.5 is in [RESULTS.md](RESULTS.md). With no skill it gets 24% and 91% of its wrong answers are exactly the naive answer. Keeping the top half of each skill keeps half the benefit, and picking sentences by generic rule words does no better than picking them at random.
 
 ## Data
 
