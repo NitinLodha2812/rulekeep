@@ -1,6 +1,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .compress import METHODS, compress
 from .data import load_skills, load_tasks, read_jsonl, rebuild, write_jsonl
@@ -25,6 +26,32 @@ def cmd_compress(args):
     write_jsonl(args.out, rows)
     fits = sum(r["fits"] for r in rows)
     print(f"{args.method}: {fits} of {len(rows)} skills fit the cap, saved to {args.out}")
+
+
+def cmd_run(args):
+    from .run import Stop, anthropic_ask, conditions, finished, jobs, pick_tasks, run
+
+    conds = conditions(args.compressed, baselines=not args.no_baselines)
+    tasks = pick_tasks(args.split, args.per_skill)
+    done = finished(args.out)
+    todo = list(jobs(conds, tasks, done))
+    print(f"{len(todo)} calls to make, {len(done)} already in {args.out}")
+    print(f"conditions: {', '.join(conds)}")
+    if args.dry_run:
+        name, task, skill = todo[0] if todo else (None, tasks[0], None)
+        if isinstance(skill, dict):
+            skill = skill["text"]
+        print("\nfirst prompt:\n")
+        from .prompt import build_prompt
+        print(build_prompt(task, skill))
+        return
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    ask = anthropic_ask(args.model, args.effort)
+    try:
+        wrote, failed = run(todo, ask, args.out, args.workers)
+    except Stop as e:
+        sys.exit(f"stopped: {e}")
+    print(f"wrote {wrote}, failed {failed}" + (", run again to retry those" if failed else ""))
 
 
 def cmd_score(args):
@@ -57,6 +84,18 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_compress)
+
+    p = sub.add_parser("run", help="ask a model every task")
+    p.add_argument("--model", default="claude-opus-5-5")
+    p.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"))
+    p.add_argument("--split", default="test")
+    p.add_argument("--compressed", nargs="*", default=[], help="files from rulekeep compress")
+    p.add_argument("--no-baselines", action="store_true", help="skip the full and none conditions")
+    p.add_argument("--per-skill", type=int, help="only the first n tasks of each skill")
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--out", required=True)
+    p.add_argument("--dry-run", action="store_true", help="count the calls and show one prompt")
+    p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("score", help="grade model outputs")
     p.add_argument("outputs", help="jsonl with task_id, condition and output")
