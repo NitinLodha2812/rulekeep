@@ -12,7 +12,9 @@ from .tokens import default_counter
 
 SENTENCE_END = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9])")
 LIST_ITEM = re.compile(r"^(\d+[.)]|[-*])\s")
-CUES = re.compile(
+CUES = re.compile(r"\b(not|never|only|always|must|unless|except)\b", re.I)
+# picked after reading these 24 skills so it is fit to them, see RESULTS.md
+TUNED_CUES = re.compile(
     r"\b(not|never|only|always|must|unless|except|exclude|excluded|include|included|"
     r"skip|instead|before|after|blank|treat|counts?|starts?|ends?)\b|\d",
     re.I,
@@ -82,13 +84,13 @@ def with_heading(kept, unit, units):
     return chosen
 
 
-def cue_score(unit):
-    return len(CUES.findall(unit.text))
-
-
-def cue_rank(units):
+def cue_rank(units, cues=CUES):
     body = [u for u in units if u.kind == "sentence"]
-    return sorted(body, key=lambda u: (-cue_score(u), u.index))
+    return sorted(body, key=lambda u: (-len(cues.findall(u.text)), u.index))
+
+
+def tuned_rank(units):
+    return cue_rank(units, TUNED_CUES)
 
 
 def random_rank(seed):
@@ -147,9 +149,11 @@ def compress(text, method, cap=None, count=None, seed=0):
         return head(text, cap, count)
     if method == "extract":
         return extract(text, cap, count)
+    if method == "extract_tuned":
+        return extract(text, cap, count, rank=tuned_rank, method="extract_tuned")
     if method == "random":
         return extract(text, cap, count, rank=random_rank(seed), method="random")
     raise ValueError(f"unknown method {method}")
 
 
-METHODS = ("head", "extract", "random")
+METHODS = ("head", "extract", "extract_tuned", "random")
