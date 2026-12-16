@@ -5,3 +5,6 @@ __pycache__/
 build/
 dist/
 runs/
+
+huggingface/v1/
+huggingface/v2/

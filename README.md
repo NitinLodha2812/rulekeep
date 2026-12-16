@@ -6,21 +6,42 @@ Agents load skills into their prompt. A skill is a short written procedure like 
 
 rulekeep is a small benchmark and toolkit for testing this.
 
-- 24 skills, each hiding one rule you can't guess from the task
+- 24 skills, each holding one house rule you can't guess from the task
 - 288 tasks, each with the right answer and the answer you get by ignoring the rule
-- compressors that cut a skill to a token cap by keeping its own sentences
+- six ways to shorten a skill, from keeping whole sentences to a full rewrite
 - a scorer that tells a dropped rule apart from any other mistake
 
 That last part is the point. Most compression benchmarks only say whether the answer was right. Here every task has a known "naive" answer, so when a model gets it wrong you can see whether it was because the rule went missing.
 
+## Results at a glance
+
+Each skill cut to at most half its tokens, 144 test tasks, accuracy averaged over skills.
+
+| Method | Claude Opus 5.5 | Claude Haiku 5.5 |
+|---|---|---|
+| full skill | 1.000 | 0.993 |
+| `lingua` (LLMLingua-2) | 0.986 | 0.819 |
+| `rewrite` (by Opus 5.5) | 0.917 | 0.917 |
+| `extract` | 0.743 | 0.660 |
+| `random` | 0.694 | 0.625 |
+| `head` | 0.611 | 0.604 |
+| no skill | 0.000 | 0.000 |
+
+- Cutting from the top loses the whole rule. Picking sentences keeps pieces of it and the model makes up the rest.
+- LLMLingua-2 keeps the most, but every "not" it drops turns a rule around, and the smaller model is much worse at filling the gaps.
+- A rewrite lost nothing when it fit, but no rewrite fit on the first try and 2 of 24 never did.
+
+Intervals, failure types and every saved answer are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
+
 ## Install
 
 ```bash
-pip install -e .
-pip install -e ".[tokens]"   # adds tiktoken for real token counts
+pip install rulekeep
+pip install "rulekeep[anthropic]"   # to run Claude models
+pip install "rulekeep[lingua]"      # for the LLMLingua-2 method
 ```
 
-Python 3.10 or newer. No other dependencies.
+Python 3.10 or newer. The only required dependency is tiktoken, which counts tokens with the `o200k_base` encoding so caps match the saved results. To work on the code, clone the repo and run `pip install -e ".[dev]"`.
 
 ## Quick start
 
@@ -31,10 +52,9 @@ rulekeep compress --method extract --out extract.jsonl
 rulekeep compress --method head --ratio 0.3 --out head30.jsonl
 ```
 
-Run a model on the test tasks with the full skill, no skill and each shortened version
+Run a model on the test tasks with the full skill, no skill and each shortened version, then score
 
 ```bash
-pip install -e ".[anthropic]"
 ant auth login   # or set ANTHROPIC_API_KEY
 
 rulekeep run --compressed extract.jsonl head30.jsonl --out runs/opus.jsonl --dry-run
@@ -42,7 +62,9 @@ rulekeep run --compressed extract.jsonl head30.jsonl --out runs/opus.jsonl
 rulekeep score runs/opus.jsonl
 ```
 
-`--dry-run` counts the calls and shows one prompt without sending anything. `--per-skill 1` runs one task per skill for a quick check. The default model is `claude-opus-5-5` and `--model` and `--effort` change it. Answers are saved as they come back, so running the same command again only does what is missing.
+`--dry-run` counts the calls and shows one prompt without sending anything. `--per-skill 1` runs one task per skill for a quick check and `--skills` picks skills by id. The default model is `claude-opus-5-5` and `--model` and `--effort` change it. Answers are saved as they come back, so running the same command again only does what is missing.
+
+`rulekeep compare a.jsonl b.jsonl` compares two runs skill by skill, for example two models on the same shortened skills.
 
 To use some other model, build the prompts yourself
 
@@ -56,13 +78,13 @@ for task in load_tasks("test"):
     output = my_model(prompt)
 ```
 
-and save one line per answer with `task_id`, `condition` and `output` for `rulekeep score`.
+and save one line per answer with `task_id`, `condition`, `output` and `"data": "v2"` for `rulekeep score`.
 
-`rulekeep compare a.jsonl b.jsonl` compares two runs skill by skill, for example two models on the same shortened skills.
+## What the scores mean
 
-`accuracy` averages over skills so each skill counts the same. `rule_drop_share` is the share of wrong answers that match the naive answer. `benefit_kept` is how much of the full skill's gain over no skill a shortened version keeps, and it needs conditions named `full` and `none`.
+`accuracy` averages over skills so each skill counts the same, and `ci_low` and `ci_high` are a 95% interval from resampling skills. `rule_dropped` counts wrong answers that are exactly the naive answer, and `rule_drop_share` is their share of all wrong answers. `benefit_kept` is how much of the full skill's gain over no skill a shortened version keeps, and it needs conditions named `full` and `none`.
 
-## Compressors
+## Methods
 
 | Method | What it keeps |
 |---|---|
@@ -75,17 +97,13 @@ and save one line per answer with `task_id`, `condition` and `output` for `rulek
 
 The first four keep whole sentences and never rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
 
-`lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from 50% down to 5% and takes the longest output under the cap. It needs `pip install -e ".[lingua]"` and downloads the model the first time.
+`lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from 50% down to 5% and takes the longest output under the cap. The model is downloaded the first time.
 
 `rewrite` calls a model, by default `claude-opus-5-5`, set with `--editor`. A rewrite that is still over the cap after three tries is kept but marked as not fitting, and `rulekeep run` scores it as wrong without asking the model.
 
-## Results
-
-Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left. LLMLingua-2, which keeps words rather than sentences, keeps 99% of the benefit with Opus but only 82% with Haiku, and every dropped "not" can turn a rule around. A rewrite by Opus 5.5 lost nothing when it fit the cap, but 2 of 24 never got under it.
-
 ## Data
 
-See [DATA.md](DATA.md). The default is data v2. It replaces five skills from v1 whose rules a strong model could guess. Pass `--data v1` to any command to use the first release. `rulekeep build` regenerates the latest version from seed 5300.
+See [DATA.md](https://github.com/NitinLodha2812/rulekeep/blob/main/DATA.md). The default is data v2. It replaces five skills from v1 whose rules a strong model could guess. Pass `--data v1` to any command to use the first release. `rulekeep build` regenerates the latest version from seed 5300.
 
 ## Tests
 
@@ -93,6 +111,14 @@ See [DATA.md](DATA.md). The default is data v2. It replaces five skills from v1 
 pip install -e ".[dev]"
 pytest
 ```
+
+## Citing
+
+If you use rulekeep, please cite it with the details in [CITATION.cff](https://github.com/NitinLodha2812/rulekeep/blob/main/CITATION.cff). GitHub shows them under "Cite this repository".
+
+## License
+
+MIT, for the code and the data.
 
 ## Background
 

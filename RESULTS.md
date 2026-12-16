@@ -30,7 +30,7 @@ Data v2, 144 test tasks, every shortened skill cut to at most half its tokens. A
 
 **The only failure was the length.** No first try fit. The editor always came in long, by 2% to 27%, and needed the length fed back. 22 skills fit after two or three tries and D09 and T10 were still over after three, at 126 tokens against 123 and 94 against 89. Those two count as wrong without asking the model, the same rule as every other method, which is where all 12 misses come from. As a side check we sent the two over-cap rewrites anyway and both models got all 12 tasks right. They are in [results/rewrite-over-cap-2026-12-16](results/rewrite-over-cap-2026-12-16) and are not used in any table.
 
-**This is the opposite of the course study.** There an LLM rewrite solved 2 of 19 tasks and was the worst method, mostly because rewrites missed the budget with one try and no feedback. Three things differ here and we have not tested which one matters: a stronger editor, the length fed back on each try, and much shorter skills with one clearly written rule each.
+**A rewrite needs the length fed back.** With one try, every rewrite here would have been over the cap and scored as wrong. Rewriting looks best or worst depending on whether the editor gets a second chance, so a comparison should say which it used. We have not tested how much the stronger editor or the short, clearly written skills help.
 
 ### Reproduce
 
