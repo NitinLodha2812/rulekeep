@@ -5,6 +5,7 @@ So a wrong answer that equals the naive answer means the rule was lost, and
 any other wrong answer is some other mistake.
 """
 
+import random
 import re
 from collections import defaultdict
 
@@ -42,18 +43,30 @@ def per_skill(rows):
     return by
 
 
+# resamples skills, not tasks, because tasks of one skill share a rule
+def bootstrap(acc, n=10000, seed=0):
+    rng = random.Random(seed)
+    ids = sorted(acc)
+    means = sorted(sum(acc[rng.choice(ids)] for _ in ids) / len(ids) for _ in range(n))
+    return means[int(n * 0.025)], means[int(n * 0.975) - 1]
+
+
 def summarize(rows, full="full", none="none"):
     by = per_skill(rows)
     table = {}
     for cond, skills in by.items():
         outcomes = [o for v in skills.values() for o in v]
         # every skill counts the same, however many tasks it has
-        macro = sum(v.count(RIGHT) / len(v) for v in skills.values()) / len(skills)
+        acc = {k: v.count(RIGHT) / len(v) for k, v in skills.items()}
+        macro = sum(acc.values()) / len(acc)
+        low, high = bootstrap(acc)
         wrong = len(outcomes) - outcomes.count(RIGHT)
         table[cond] = {
             "tasks": len(outcomes),
             "right": outcomes.count(RIGHT),
             "accuracy": macro,
+            "ci_low": low,
+            "ci_high": high,
             "rule_dropped": outcomes.count(RULE_DROPPED),
             "rule_drop_share": outcomes.count(RULE_DROPPED) / wrong if wrong else 0.0,
         }
@@ -65,8 +78,8 @@ def summarize(rows, full="full", none="none"):
 
 
 def format_table(table):
-    cols = ["condition", "tasks", "right", "accuracy", "rule_dropped", "rule_drop_share", "benefit_kept"]
-    lines = ["  ".join(f"{c:>15}" for c in cols)]
+    cols = ["condition", "tasks", "right", "accuracy", "ci_low", "ci_high", "rule_dropped", "rule_drop_share", "benefit_kept"]
+    lines = ["  ".join(f"{c:>13}" for c in cols)]
     order = sorted(table, key=lambda c: -table[c]["accuracy"])
     for cond in order:
         t = table[cond]
@@ -74,5 +87,5 @@ def format_table(table):
         for c in cols[1:]:
             v = t.get(c)
             cells.append("-" if v is None else f"{v:.3f}" if isinstance(v, float) else str(v))
-        lines.append("  ".join(f"{c:>15}" for c in cells))
+        lines.append("  ".join(f"{c:>13}" for c in cells))
     return "\n".join(lines)

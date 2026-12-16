@@ -29,3 +29,5 @@ def test_summarize_is_macro_and_gives_benefit_kept():
     assert t["head"]["accuracy"] == 0.75
     assert t["head"]["benefit_kept"] == 0.75
     assert t["none"]["rule_drop_share"] == 2 / 3
+    assert t["full"]["ci_low"] == t["full"]["ci_high"] == 1.0
+    assert 0.5 <= t["head"]["ci_low"] <= 0.75 <= t["head"]["ci_high"] <= 1.0
