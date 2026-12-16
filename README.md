@@ -58,6 +58,8 @@ for task in load_tasks("test"):
 
 and save one line per answer with `task_id`, `condition` and `output` for `rulekeep score`.
 
+`rulekeep compare a.jsonl b.jsonl` compares two runs skill by skill, for example two models on the same shortened skills.
+
 `accuracy` averages over skills so each skill counts the same. `rule_drop_share` is the share of wrong answers that match the naive answer. `benefit_kept` is how much of the full skill's gain over no skill a shortened version keeps, and it needs conditions named `full` and `none`.
 
 ## Compressors
@@ -73,7 +75,7 @@ None of them rewrite anything. A kept sentence brings its section heading along 
 
 ## Results
 
-Runs on Claude Opus 5.5 are in [RESULTS.md](RESULTS.md). On data v2 it gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest.
+Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left.
 
 ## Data
 

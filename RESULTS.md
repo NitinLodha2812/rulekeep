@@ -1,5 +1,41 @@
 # Results
 
+## Claude Haiku 5.5 on data v2, compared with Opus 5.5, December 16 2026
+
+Same data, same shortened skills and same settings as the Opus 5.5 v2 run below, with model `claude-haiku-5-5`. The run cost $0.12. Answers are in [results/haiku-5-5-v2-2026-12-16](results/haiku-5-5-v2-2026-12-16) and the shortened skills are the ones in the Opus v2 folder.
+
+| Condition | Haiku right of 144 | Haiku accuracy | 95% interval | Opus accuracy |
+|---|---|---|---|---|
+| full | 143 | 0.993 | 0.979 to 1.000 | 1.000 |
+| extract_tuned | 142 | 0.986 | 0.965 to 1.000 | 1.000 |
+| extract | 95 | 0.660 | 0.479 to 0.833 | 0.743 |
+| random | 90 | 0.625 | 0.458 to 0.785 | 0.694 |
+| head | 87 | 0.604 | 0.410 to 0.792 | 0.611 |
+| none | 0 | 0.000 | 0.000 to 0.000 | 0.000 |
+
+`rulekeep compare` puts the two runs side by side, skill by skill. Opus minus Haiku:
+
+| Condition | Difference | 95% interval | Skills where Opus is ahead | Skills where Haiku is ahead |
+|---|---|---|---|---|
+| head | +0.007 | -0.104 to +0.104 | 2 | 1 |
+| extract | +0.083 | +0.028 to +0.153 | 6 | 0 |
+| random | +0.069 | +0.007 to +0.139 | 5 | 1 |
+
+### What we found
+
+**A bigger model helps with pieces of a rule but not with a missing rule.** When `head` cuts the rule whole, both models fail on almost the same tasks. When `extract` or `random` leave fragments behind, Opus recovers more often, by about 7 to 8 points. We did not plan this comparison before the run, so treat it as something to test again rather than a settled result.
+
+**Haiku answers through a gap without saying so.** Opus said part of the procedure seemed to be missing in 18 answers. Haiku did it once. On those same 18 tasks Haiku just gave an answer, which was the naive one 6 times, some other wrong answer 9 times and right 3 times. In D02, for example, both models gave the calendar quarter when the fiscal year rule was cut, but only Opus added that the skill did not say when the fiscal year starts. In an agent, a caveat like that is something a check could catch.
+
+**The full skill is enough for both.** Haiku missed one task with the full skill, an arithmetic slip in D06, so the drops above come from the cuts and not from the tasks being too hard for the smaller model.
+
+### Reproduce
+
+```bash
+rulekeep run --model claude-haiku-5-5 --compressed runs/head.jsonl runs/extract.jsonl runs/extract_tuned.jsonl runs/random.jsonl --out runs/haiku-5-5-v2.jsonl
+rulekeep compare results/opus-5-5-v2-2026-12-16/outputs.jsonl results/haiku-5-5-v2-2026-12-16/outputs.jsonl
+```
+
 ## Claude Opus 5.5 on data v2, December 16 2026
 
 Data v2, which replaces the five v1 skills whose rules the model could guess. Model `claude-opus-5-5` at its default effort, one answer per task, 144 test tasks under 6 conditions, every shortened skill cut to half its tokens. The run cost $3.49. Files are in [results/opus-5-5-v2-2026-12-16](results/opus-5-5-v2-2026-12-16).

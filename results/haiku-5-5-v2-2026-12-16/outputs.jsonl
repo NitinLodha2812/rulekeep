@@ -1,0 +1,864 @@
+{"task_id": "D02-08", "condition": "full", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 75}
+{"task_id": "D02-07", "condition": "full", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 75}
+{"task_id": "D02-09", "condition": "full", "data": "v2", "output": "FY2025 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 73}
+{"task_id": "D02-10", "condition": "full", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 73}
+{"task_id": "D01-12", "condition": "full", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 279}
+{"task_id": "D01-09", "condition": "full", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 292}
+{"task_id": "D01-07", "condition": "full", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 344}
+{"task_id": "D01-08", "condition": "full", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 377}
+{"task_id": "D02-11", "condition": "full", "data": "v2", "output": "FY2025 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 75}
+{"task_id": "D01-11", "condition": "full", "data": "v2", "output": "10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 451}
+{"task_id": "D02-12", "condition": "full", "data": "v2", "output": "FY2028 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 479, "output_tokens": 79}
+{"task_id": "D01-10", "condition": "full", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 471, "output_tokens": 408}
+{"task_id": "D04-07", "condition": "full", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 160}
+{"task_id": "D04-08", "condition": "full", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 403, "output_tokens": 301}
+{"task_id": "D03-08", "condition": "full", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 536}
+{"task_id": "D03-12", "condition": "full", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 529}
+{"task_id": "D04-10", "condition": "full", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 135}
+{"task_id": "D03-07", "condition": "full", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 744}
+{"task_id": "D03-09", "condition": "full", "data": "v2", "output": "W23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 630}
+{"task_id": "D04-09", "condition": "full", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 403, "output_tokens": 297}
+{"task_id": "D04-11", "condition": "full", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 148}
+{"task_id": "D03-11", "condition": "full", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 700}
+{"task_id": "D05-07", "condition": "full", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 79}
+{"task_id": "D05-10", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 81}
+{"task_id": "D05-08", "condition": "full", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 116}
+{"task_id": "D05-11", "condition": "full", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 88}
+{"task_id": "D05-09", "condition": "full", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 135}
+{"task_id": "D05-12", "condition": "full", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 392, "output_tokens": 78}
+{"task_id": "D04-12", "condition": "full", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 403, "output_tokens": 307}
+{"task_id": "D06-09", "condition": "full", "data": "v2", "output": "4h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 457, "output_tokens": 111}
+{"task_id": "D06-07", "condition": "full", "data": "v2", "output": "5h 30m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 489, "output_tokens": 205}
+{"task_id": "D06-10", "condition": "full", "data": "v2", "output": "3h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 457, "output_tokens": 120}
+{"task_id": "D06-08", "condition": "full", "data": "v2", "output": "6h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 489, "output_tokens": 165}
+{"task_id": "D06-12", "condition": "full", "data": "v2", "output": "2h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 457, "output_tokens": 109}
+{"task_id": "D06-11", "condition": "full", "data": "v2", "output": "3h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 489, "output_tokens": 159}
+{"task_id": "D07-07", "condition": "full", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 485, "output_tokens": 126}
+{"task_id": "D07-08", "condition": "full", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 483, "output_tokens": 58}
+{"task_id": "D07-09", "condition": "full", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 485, "output_tokens": 68}
+{"task_id": "D07-11", "condition": "full", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 483, "output_tokens": 108}
+{"task_id": "D07-10", "condition": "full", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 503, "output_tokens": 134}
+{"task_id": "D03-10", "condition": "full", "data": "v2", "output": "W40", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 1194}
+{"task_id": "D07-12", "condition": "full", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 503, "output_tokens": 141}
+{"task_id": "D08-07", "condition": "full", "data": "v2", "output": "2026-12-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 143}
+{"task_id": "D09-07", "condition": "full", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 6}
+{"task_id": "D08-09", "condition": "full", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 166}
+{"task_id": "D08-10", "condition": "full", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 137}
+{"task_id": "D08-12", "condition": "full", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 88}
+{"task_id": "D09-08", "condition": "full", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 6}
+{"task_id": "D09-11", "condition": "full", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 6}
+{"task_id": "D08-08", "condition": "full", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 193}
+{"task_id": "D09-10", "condition": "full", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 47}
+{"task_id": "D09-09", "condition": "full", "data": "v2", "output": "2026-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 88}
+{"task_id": "D09-12", "condition": "full", "data": "v2", "output": "2027-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 47}
+{"task_id": "D10-07", "condition": "full", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 528, "output_tokens": 54}
+{"task_id": "D08-11", "condition": "full", "data": "v2", "output": "2028-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 418, "output_tokens": 224}
+{"task_id": "D10-09", "condition": "full", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 502, "output_tokens": 89}
+{"task_id": "D10-08", "condition": "full", "data": "v2", "output": "10.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 554, "output_tokens": 115}
+{"task_id": "D10-12", "condition": "full", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 528, "output_tokens": 51}
+{"task_id": "D10-10", "condition": "full", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 502, "output_tokens": 83}
+{"task_id": "D10-11", "condition": "full", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 502, "output_tokens": 84}
+{"task_id": "D11-07", "condition": "full", "data": "v2", "output": "2026-07-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 216}
+{"task_id": "D12-07", "condition": "full", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 177}
+{"task_id": "D11-10", "condition": "full", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 195}
+{"task_id": "D12-08", "condition": "full", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 238}
+{"task_id": "D11-09", "condition": "full", "data": "v2", "output": "2026-08-21", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 311}
+{"task_id": "D11-12", "condition": "full", "data": "v2", "output": "2026-10-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 318}
+{"task_id": "D11-08", "condition": "full", "data": "v2", "output": "2026-11-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 427}
+{"task_id": "D11-11", "condition": "full", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 313}
+{"task_id": "D12-09", "condition": "full", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 222}
+{"task_id": "T01-07", "condition": "full", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 430, "output_tokens": 128}
+{"task_id": "D12-12", "condition": "full", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 153}
+{"task_id": "D12-11", "condition": "full", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 240}
+{"task_id": "T01-09", "condition": "full", "data": "v2", "output": "333.47", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 444, "output_tokens": 75}
+{"task_id": "T01-08", "condition": "full", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 462, "output_tokens": 125}
+{"task_id": "T01-10", "condition": "full", "data": "v2", "output": "524.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 463, "output_tokens": 91}
+{"task_id": "T01-12", "condition": "full", "data": "v2", "output": "536.44", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 431, "output_tokens": 75}
+{"task_id": "D12-10", "condition": "full", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 409, "output_tokens": 335}
+{"task_id": "T01-11", "condition": "full", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 464, "output_tokens": 126}
+{"task_id": "T02-08", "condition": "full", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 414, "output_tokens": 132}
+{"task_id": "T02-07", "condition": "full", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 408, "output_tokens": 140}
+{"task_id": "T02-09", "condition": "full", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 408, "output_tokens": 110}
+{"task_id": "T02-10", "condition": "full", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 415, "output_tokens": 103}
+{"task_id": "T02-11", "condition": "full", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 402, "output_tokens": 162}
+{"task_id": "T02-12", "condition": "full", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 396, "output_tokens": 99}
+{"task_id": "T03-07", "condition": "full", "data": "v2", "output": "260", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 474, "output_tokens": 106}
+{"task_id": "T03-08", "condition": "full", "data": "v2", "output": "323", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 434, "output_tokens": 97}
+{"task_id": "T03-09", "condition": "full", "data": "v2", "output": "326", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 433, "output_tokens": 82}
+{"task_id": "T03-11", "condition": "full", "data": "v2", "output": "304", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 454, "output_tokens": 79}
+{"task_id": "T04-07", "condition": "full", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 469, "output_tokens": 50}
+{"task_id": "T03-10", "condition": "full", "data": "v2", "output": "347", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 447, "output_tokens": 121}
+{"task_id": "T04-08", "condition": "full", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 508, "output_tokens": 103}
+{"task_id": "T03-12", "condition": "full", "data": "v2", "output": "232", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 419, "output_tokens": 90}
+{"task_id": "T04-09", "condition": "full", "data": "v2", "output": "56.70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 508, "output_tokens": 67}
+{"task_id": "T04-11", "condition": "full", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 469, "output_tokens": 116}
+{"task_id": "T04-10", "condition": "full", "data": "v2", "output": "61.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 482, "output_tokens": 124}
+{"task_id": "T04-12", "condition": "full", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 495, "output_tokens": 104}
+{"task_id": "T06-07", "condition": "full", "data": "v2", "output": "1564.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 415, "output_tokens": 134}
+{"task_id": "T06-08", "condition": "full", "data": "v2", "output": "1001.15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 415, "output_tokens": 107}
+{"task_id": "T05-10", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 486, "output_tokens": 463}
+{"task_id": "T05-08", "condition": "full", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 496, "output_tokens": 530}
+{"task_id": "T05-07", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 517, "output_tokens": 500}
+{"task_id": "T05-09", "condition": "full", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 577, "output_tokens": 527}
+{"task_id": "T05-11", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 455, "output_tokens": 444}
+{"task_id": "T06-10", "condition": "full", "data": "v2", "output": "1109.37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 438, "output_tokens": 122}
+{"task_id": "T06-09", "condition": "full", "data": "v2", "output": "1674.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 435, "output_tokens": 205}
+{"task_id": "T05-12", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 508, "output_tokens": 461}
+{"task_id": "T06-11", "condition": "full", "data": "v2", "output": "1537.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 427, "output_tokens": 107}
+{"task_id": "T07-07", "condition": "full", "data": "v2", "output": "Fig, Cherry, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 407, "output_tokens": 152}
+{"task_id": "T06-12", "condition": "full", "data": "v2", "output": "1266.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 411, "output_tokens": 190}
+{"task_id": "T07-08", "condition": "full", "data": "v2", "output": "Apple, Banana, Date", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 398, "output_tokens": 139}
+{"task_id": "T07-11", "condition": "full", "data": "v2", "output": "Banana, Kiwi, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 395, "output_tokens": 145}
+{"task_id": "T07-12", "condition": "full", "data": "v2", "output": "Date, Grape, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 88}
+{"task_id": "T07-10", "condition": "full", "data": "v2", "output": "Pear, Apple, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 406, "output_tokens": 141}
+{"task_id": "T07-09", "condition": "full", "data": "v2", "output": "Plum, Date, Fig", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 405, "output_tokens": 152}
+{"task_id": "T08-07", "condition": "full", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 475, "output_tokens": 147}
+{"task_id": "T08-08", "condition": "full", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 449, "output_tokens": 114}
+{"task_id": "T08-10", "condition": "full", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 448, "output_tokens": 97}
+{"task_id": "T08-11", "condition": "full", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 439, "output_tokens": 107}
+{"task_id": "T09-07", "condition": "full", "data": "v2", "output": "33", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 345, "output_tokens": 84}
+{"task_id": "T09-08", "condition": "full", "data": "v2", "output": "50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 345, "output_tokens": 79}
+{"task_id": "T08-09", "condition": "full", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 475, "output_tokens": 152}
+{"task_id": "T08-12", "condition": "full", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 476, "output_tokens": 140}
+{"task_id": "T09-09", "condition": "full", "data": "v2", "output": "102", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 355, "output_tokens": 107}
+{"task_id": "T09-10", "condition": "full", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 365, "output_tokens": 96}
+{"task_id": "T09-12", "condition": "full", "data": "v2", "output": "89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 335, "output_tokens": 69}
+{"task_id": "T09-11", "condition": "full", "data": "v2", "output": "59", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 331, "output_tokens": 63}
+{"task_id": "T10-09", "condition": "full", "data": "v2", "output": "157.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 360, "output_tokens": 163}
+{"task_id": "T10-07", "condition": "full", "data": "v2", "output": "191.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 393, "output_tokens": 227}
+{"task_id": "T11-08", "condition": "full", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 383, "output_tokens": 76}
+{"task_id": "T10-08", "condition": "full", "data": "v2", "output": "128.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 271}
+{"task_id": "T10-11", "condition": "full", "data": "v2", "output": "103.89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 349, "output_tokens": 170}
+{"task_id": "T11-07", "condition": "full", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 428, "output_tokens": 148}
+{"task_id": "T10-12", "condition": "full", "data": "v2", "output": "137.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 349, "output_tokens": 152}
+{"task_id": "T10-10", "condition": "full", "data": "v2", "output": "133.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 404, "output_tokens": 194}
+{"task_id": "T11-10", "condition": "full", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 433, "output_tokens": 147}
+{"task_id": "T11-09", "condition": "full", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 383, "output_tokens": 114}
+{"task_id": "T12-07", "condition": "full", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 379, "output_tokens": 85}
+{"task_id": "T12-08", "condition": "full", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 394, "output_tokens": 82}
+{"task_id": "T12-09", "condition": "full", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 391, "output_tokens": 99}
+{"task_id": "T12-10", "condition": "full", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 388, "output_tokens": 96}
+{"task_id": "T11-11", "condition": "full", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 445, "output_tokens": 158}
+{"task_id": "T11-12", "condition": "full", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 393, "output_tokens": 125}
+{"task_id": "T12-11", "condition": "full", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 364, "output_tokens": 69}
+{"task_id": "T12-12", "condition": "full", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 394, "output_tokens": 111}
+{"task_id": "D02-07", "condition": "none", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 69}
+{"task_id": "D01-09", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 279}
+{"task_id": "D01-07", "condition": "none", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 341}
+{"task_id": "D02-08", "condition": "none", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 137}
+{"task_id": "D02-10", "condition": "none", "data": "v2", "output": "FY2026 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 75}
+{"task_id": "D02-09", "condition": "none", "data": "v2", "output": "FY2025 Q1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 93}
+{"task_id": "D01-12", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 482}
+{"task_id": "D01-11", "condition": "none", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 513}
+{"task_id": "D02-12", "condition": "none", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 72}
+{"task_id": "D01-10", "condition": "none", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 562}
+{"task_id": "D02-11", "condition": "none", "data": "v2", "output": "FY2025 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 87, "output_tokens": 79}
+{"task_id": "D01-08", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 92, "output_tokens": 662}
+{"task_id": "D04-07", "condition": "none", "data": "v2", "output": "2026-08-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 81, "output_tokens": 8}
+{"task_id": "D03-08", "condition": "none", "data": "v2", "output": "W13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 309}
+{"task_id": "D04-10", "condition": "none", "data": "v2", "output": "2026-08-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 81, "output_tokens": 8}
+{"task_id": "D04-09", "condition": "none", "data": "v2", "output": "Monday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 79, "output_tokens": 262}
+{"task_id": "D04-08", "condition": "none", "data": "v2", "output": "Sunday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 79, "output_tokens": 274}
+{"task_id": "D04-11", "condition": "none", "data": "v2", "output": "2026-12-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 81, "output_tokens": 8}
+{"task_id": "D05-07", "condition": "none", "data": "v2", "output": "10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 3}
+{"task_id": "D03-09", "condition": "none", "data": "v2", "output": "W22", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 485}
+{"task_id": "D03-07", "condition": "none", "data": "v2", "output": "W37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 573}
+{"task_id": "D05-08", "condition": "none", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 3}
+{"task_id": "D03-10", "condition": "none", "data": "v2", "output": "W39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 546}
+{"task_id": "D05-09", "condition": "none", "data": "v2", "output": "9", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 52}
+{"task_id": "D03-12", "condition": "none", "data": "v2", "output": "W13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 575}
+{"task_id": "D05-10", "condition": "none", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 3}
+{"task_id": "D03-11", "condition": "none", "data": "v2", "output": "W24", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 73, "output_tokens": 547}
+{"task_id": "D05-11", "condition": "none", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 3}
+{"task_id": "D05-12", "condition": "none", "data": "v2", "output": "14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 78, "output_tokens": 3}
+{"task_id": "D04-12", "condition": "none", "data": "v2", "output": "Monday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 79, "output_tokens": 200}
+{"task_id": "D06-10", "condition": "none", "data": "v2", "output": "2h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 111, "output_tokens": 104}
+{"task_id": "D06-12", "condition": "none", "data": "v2", "output": "1h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 111, "output_tokens": 78}
+{"task_id": "D07-07", "condition": "none", "data": "v2", "output": "2026-07-20 11:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 140, "output_tokens": 63}
+{"task_id": "D06-09", "condition": "none", "data": "v2", "output": "3h 35m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 111, "output_tokens": 112}
+{"task_id": "D07-08", "condition": "none", "data": "v2", "output": "2026-07-15 21:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 138, "output_tokens": 68}
+{"task_id": "D07-09", "condition": "none", "data": "v2", "output": "2026-05-03 02:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 140, "output_tokens": 75}
+{"task_id": "D07-12", "condition": "none", "data": "v2", "output": "2026-06-14 05:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 158, "output_tokens": 66}
+{"task_id": "D07-11", "condition": "none", "data": "v2", "output": "2026-08-11 14:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 138, "output_tokens": 66}
+{"task_id": "D07-10", "condition": "none", "data": "v2", "output": "2026-09-14 05:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 158, "output_tokens": 84}
+{"task_id": "D08-07", "condition": "none", "data": "v2", "output": "2026-11-30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 133}
+{"task_id": "D06-08", "condition": "none", "data": "v2", "output": "6h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 143, "output_tokens": 388}
+{"task_id": "D06-07", "condition": "none", "data": "v2", "output": "3h 50m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 143, "output_tokens": 544}
+{"task_id": "D08-08", "condition": "none", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 116}
+{"task_id": "D08-09", "condition": "none", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 144}
+{"task_id": "D08-11", "condition": "none", "data": "v2", "output": "2028-02-29", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 138}
+{"task_id": "D08-10", "condition": "none", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 161}
+{"task_id": "D09-07", "condition": "none", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 112}
+{"task_id": "D06-11", "condition": "none", "data": "v2", "output": "3h 10m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 143, "output_tokens": 539}
+{"task_id": "D08-12", "condition": "none", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 195}
+{"task_id": "D09-08", "condition": "none", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 94}
+{"task_id": "D09-09", "condition": "none", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 95}
+{"task_id": "D09-11", "condition": "none", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 71}
+{"task_id": "D09-10", "condition": "none", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 100}
+{"task_id": "D09-12", "condition": "none", "data": "v2", "output": "2026-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 103}
+{"task_id": "D11-07", "condition": "none", "data": "v2", "output": "2026-07-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 28}
+{"task_id": "D10-07", "condition": "none", "data": "v2", "output": "1.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 197, "output_tokens": 195}
+{"task_id": "D10-08", "condition": "none", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 223, "output_tokens": 231}
+{"task_id": "D10-09", "condition": "none", "data": "v2", "output": "9.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 171, "output_tokens": 195}
+{"task_id": "D11-08", "condition": "none", "data": "v2", "output": "2026-11-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 152}
+{"task_id": "D10-10", "condition": "none", "data": "v2", "output": "3.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 171, "output_tokens": 214}
+{"task_id": "D11-09", "condition": "none", "data": "v2", "output": "2026-08-23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 56}
+{"task_id": "D10-12", "condition": "none", "data": "v2", "output": "4.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 197, "output_tokens": 174}
+{"task_id": "D10-11", "condition": "none", "data": "v2", "output": "3.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 171, "output_tokens": 198}
+{"task_id": "D11-12", "condition": "none", "data": "v2", "output": "2026-10-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 8}
+{"task_id": "D12-07", "condition": "none", "data": "v2", "output": "2026-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "D12-08", "condition": "none", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "D12-10", "condition": "none", "data": "v2", "output": "2026-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "D12-09", "condition": "none", "data": "v2", "output": "2026-05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "D11-11", "condition": "none", "data": "v2", "output": "2026-03-15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 72}
+{"task_id": "D11-10", "condition": "none", "data": "v2", "output": "2026-03-14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 83, "output_tokens": 82}
+{"task_id": "D12-12", "condition": "none", "data": "v2", "output": "2026-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "D12-11", "condition": "none", "data": "v2", "output": "2026-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 74, "output_tokens": 6}
+{"task_id": "T01-07", "condition": "none", "data": "v2", "output": "947.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 124, "output_tokens": 60}
+{"task_id": "T01-08", "condition": "none", "data": "v2", "output": "1088.18", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 156, "output_tokens": 108}
+{"task_id": "T01-09", "condition": "none", "data": "v2", "output": "818.74", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 138, "output_tokens": 82}
+{"task_id": "T01-12", "condition": "none", "data": "v2", "output": "931.09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 125, "output_tokens": 76}
+{"task_id": "T01-10", "condition": "none", "data": "v2", "output": "1032.31", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 157, "output_tokens": 93}
+{"task_id": "T02-07", "condition": "none", "data": "v2", "output": "71.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 112, "output_tokens": 100}
+{"task_id": "T01-11", "condition": "none", "data": "v2", "output": "1408.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 158, "output_tokens": 111}
+{"task_id": "T02-09", "condition": "none", "data": "v2", "output": "67.00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 112, "output_tokens": 151}
+{"task_id": "T03-07", "condition": "none", "data": "v2", "output": "179", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 187, "output_tokens": 60}
+{"task_id": "T03-08", "condition": "none", "data": "v2", "output": "273", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 147, "output_tokens": 65}
+{"task_id": "T02-12", "condition": "none", "data": "v2", "output": "63.83", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 100, "output_tokens": 127}
+{"task_id": "T02-10", "condition": "none", "data": "v2", "output": "66.56", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 119, "output_tokens": 147}
+{"task_id": "T03-09", "condition": "none", "data": "v2", "output": "241", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 146, "output_tokens": 64}
+{"task_id": "T02-08", "condition": "none", "data": "v2", "output": "75.38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 118, "output_tokens": 268}
+{"task_id": "T02-11", "condition": "none", "data": "v2", "output": "65.00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 106, "output_tokens": 196}
+{"task_id": "T03-12", "condition": "none", "data": "v2", "output": "153", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 132, "output_tokens": 53}
+{"task_id": "T03-11", "condition": "none", "data": "v2", "output": "162", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 167, "output_tokens": 52}
+{"task_id": "T03-10", "condition": "none", "data": "v2", "output": "240", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 160, "output_tokens": 75}
+{"task_id": "T04-07", "condition": "none", "data": "v2", "output": "South region rows: O305 with amount 323.20. Only that row has region South.\n\n323.20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 148, "output_tokens": 30}
+{"task_id": "T04-09", "condition": "none", "data": "v2", "output": "199.36", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 187, "output_tokens": 35}
+{"task_id": "T04-08", "condition": "none", "data": "v2", "output": "464.53", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 187, "output_tokens": 72}
+{"task_id": "T04-11", "condition": "none", "data": "v2", "output": "338.99", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 148, "output_tokens": 37}
+{"task_id": "T04-10", "condition": "none", "data": "v2", "output": "281.04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 161, "output_tokens": 60}
+{"task_id": "T04-12", "condition": "none", "data": "v2", "output": "849.85", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 174, "output_tokens": 66}
+{"task_id": "T06-07", "condition": "none", "data": "v2", "output": "Ops rows: furniture 262.34 and software 836.29.\n262.34 + 836.29 = 1098.63\n\n1098.63", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 115, "output_tokens": 45}
+{"task_id": "T06-08", "condition": "none", "data": "v2", "output": "209.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 115, "output_tokens": 5}
+{"task_id": "T06-09", "condition": "none", "data": "v2", "output": "995.32", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 135, "output_tokens": 77}
+{"task_id": "T06-10", "condition": "none", "data": "v2", "output": "1097.36", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 138, "output_tokens": 62}
+{"task_id": "T06-11", "condition": "none", "data": "v2", "output": "1437.72", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 127, "output_tokens": 64}
+{"task_id": "T05-11", "condition": "none", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 177, "output_tokens": 392}
+{"task_id": "T06-12", "condition": "none", "data": "v2", "output": "459.97", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 111, "output_tokens": 5}
+{"task_id": "T05-07", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 433}
+{"task_id": "T05-09", "condition": "none", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 299, "output_tokens": 555}
+{"task_id": "T05-10", "condition": "none", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 208, "output_tokens": 542}
+{"task_id": "T05-12", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 460}
+{"task_id": "T05-08", "condition": "none", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 659}
+{"task_id": "T07-08", "condition": "none", "data": "v2", "output": "Apple, Banana, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 101, "output_tokens": 158}
+{"task_id": "T07-11", "condition": "none", "data": "v2", "output": "Kiwi, Banana, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 98, "output_tokens": 115}
+{"task_id": "T07-09", "condition": "none", "data": "v2", "output": "Plum, Fig, Grape", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 108, "output_tokens": 221}
+{"task_id": "T07-12", "condition": "none", "data": "v2", "output": "Grape, Date, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 108, "output_tokens": 164}
+{"task_id": "T08-07", "condition": "none", "data": "v2", "output": "2409.37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 174, "output_tokens": 113}
+{"task_id": "T07-10", "condition": "none", "data": "v2", "output": "Pear, Plum, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 109, "output_tokens": 287}
+{"task_id": "T08-10", "condition": "none", "data": "v2", "output": "883.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 147, "output_tokens": 82}
+{"task_id": "T07-07", "condition": "none", "data": "v2", "output": "Fig, Plum, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 110, "output_tokens": 365}
+{"task_id": "T08-08", "condition": "none", "data": "v2", "output": "1544.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 148, "output_tokens": 90}
+{"task_id": "T08-09", "condition": "none", "data": "v2", "output": "1539.92", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 174, "output_tokens": 112}
+{"task_id": "T08-11", "condition": "none", "data": "v2", "output": "929.18", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 138, "output_tokens": 71}
+{"task_id": "T09-08", "condition": "none", "data": "v2", "output": "86", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 96, "output_tokens": 81}
+{"task_id": "T09-07", "condition": "none", "data": "v2", "output": "38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 96, "output_tokens": 79}
+{"task_id": "T08-12", "condition": "none", "data": "v2", "output": "1767.19", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 175, "output_tokens": 111}
+{"task_id": "T09-09", "condition": "none", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 106, "output_tokens": 105}
+{"task_id": "T09-10", "condition": "none", "data": "v2", "output": "127", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 116, "output_tokens": 89}
+{"task_id": "T09-12", "condition": "none", "data": "v2", "output": "111", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 86, "output_tokens": 72}
+{"task_id": "T09-11", "condition": "none", "data": "v2", "output": "93", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 82, "output_tokens": 64}
+{"task_id": "T10-07", "condition": "none", "data": "v2", "output": "179.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 147, "output_tokens": 120}
+{"task_id": "T10-09", "condition": "none", "data": "v2", "output": "128.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 114, "output_tokens": 77}
+{"task_id": "T10-08", "condition": "none", "data": "v2", "output": "**141.12**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 191, "output_tokens": 174}
+{"task_id": "T11-07", "condition": "none", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 162, "output_tokens": 88}
+{"task_id": "T10-11", "condition": "none", "data": "v2", "output": "83.26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 103, "output_tokens": 80}
+{"task_id": "T11-08", "condition": "none", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 117, "output_tokens": 94}
+{"task_id": "T10-10", "condition": "none", "data": "v2", "output": "139.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 158, "output_tokens": 149}
+{"task_id": "T10-12", "condition": "none", "data": "v2", "output": "128.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 103, "output_tokens": 133}
+{"task_id": "T11-09", "condition": "none", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 117, "output_tokens": 68}
+{"task_id": "T12-07", "condition": "none", "data": "v2", "output": "48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 124, "output_tokens": 33}
+{"task_id": "T11-10", "condition": "none", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 167, "output_tokens": 91}
+{"task_id": "T12-08", "condition": "none", "data": "v2", "output": "83", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 139, "output_tokens": 73}
+{"task_id": "T11-12", "condition": "none", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 127, "output_tokens": 90}
+{"task_id": "T11-11", "condition": "none", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 179, "output_tokens": 98}
+{"task_id": "T12-09", "condition": "none", "data": "v2", "output": "80", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 136, "output_tokens": 54}
+{"task_id": "T12-10", "condition": "none", "data": "v2", "output": "88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 133, "output_tokens": 73}
+{"task_id": "T12-11", "condition": "none", "data": "v2", "output": "45", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 109, "output_tokens": 29}
+{"task_id": "T12-12", "condition": "none", "data": "v2", "output": "74", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 139, "output_tokens": 108}
+{"task_id": "D02-07", "condition": "head", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 124}
+{"task_id": "D01-07", "condition": "head", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 260}
+{"task_id": "D01-09", "condition": "head", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 272}
+{"task_id": "D01-12", "condition": "head", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 337}
+{"task_id": "D02-09", "condition": "head", "data": "v2", "output": "FY2025 Q1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 116}
+{"task_id": "D02-10", "condition": "head", "data": "v2", "output": "FY2026 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 121}
+{"task_id": "D01-08", "condition": "head", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 444}
+{"task_id": "D02-08", "condition": "head", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 261}
+{"task_id": "D01-11", "condition": "head", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 455}
+{"task_id": "D01-10", "condition": "head", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 498}
+{"task_id": "D02-11", "condition": "head", "data": "v2", "output": "FY2025 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 125}
+{"task_id": "D02-12", "condition": "head", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 107}
+{"task_id": "D04-07", "condition": "head", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 232, "output_tokens": 137}
+{"task_id": "D03-08", "condition": "head", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 507}
+{"task_id": "D04-08", "condition": "head", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 399}
+{"task_id": "D03-12", "condition": "head", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 526}
+{"task_id": "D03-11", "condition": "head", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 515}
+{"task_id": "D03-07", "condition": "head", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 632}
+{"task_id": "D03-10", "condition": "head", "data": "v2", "output": "W40", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 565}
+{"task_id": "D04-09", "condition": "head", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 268}
+{"task_id": "D03-09", "condition": "head", "data": "v2", "output": "W23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 595}
+{"task_id": "D05-08", "condition": "head", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 102}
+{"task_id": "D04-11", "condition": "head", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 232, "output_tokens": 183}
+{"task_id": "D04-10", "condition": "head", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 232, "output_tokens": 251}
+{"task_id": "D05-10", "condition": "head", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 225}
+{"task_id": "D06-07", "condition": "head", "data": "v2", "output": "5h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 250, "output_tokens": 150}
+{"task_id": "D06-08", "condition": "head", "data": "v2", "output": "6h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 250, "output_tokens": 170}
+{"task_id": "D05-09", "condition": "head", "data": "v2", "output": "9", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 286}
+{"task_id": "D05-11", "condition": "head", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 299}
+{"task_id": "D06-09", "condition": "head", "data": "v2", "output": "3h 35m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 113}
+{"task_id": "D05-07", "condition": "head", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 331}
+{"task_id": "D06-10", "condition": "head", "data": "v2", "output": "2h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 90}
+{"task_id": "D06-12", "condition": "head", "data": "v2", "output": "1h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 93}
+{"task_id": "D04-12", "condition": "head", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 456}
+{"task_id": "D05-12", "condition": "head", "data": "v2", "output": "14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 314}
+{"task_id": "D06-11", "condition": "head", "data": "v2", "output": "3h 25m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 250, "output_tokens": 132}
+{"task_id": "D07-07", "condition": "head", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 139}
+{"task_id": "D07-10", "condition": "head", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 290, "output_tokens": 140}
+{"task_id": "D07-08", "condition": "head", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 153}
+{"task_id": "D07-09", "condition": "head", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 156}
+{"task_id": "D07-11", "condition": "head", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 136}
+{"task_id": "D07-12", "condition": "head", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 290, "output_tokens": 141}
+{"task_id": "D08-08", "condition": "head", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 93}
+{"task_id": "D08-07", "condition": "head", "data": "v2", "output": "2026-11-30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 101}
+{"task_id": "D08-09", "condition": "head", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 161}
+{"task_id": "D08-12", "condition": "head", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 116}
+{"task_id": "D09-08", "condition": "head", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 99}
+{"task_id": "D09-07", "condition": "head", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 91}
+{"task_id": "D08-10", "condition": "head", "data": "v2", "output": "2027-02-28", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 175}
+{"task_id": "D08-11", "condition": "head", "data": "v2", "output": "2028-02-29", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 127}
+{"task_id": "D09-09", "condition": "head", "data": "v2", "output": "2026-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 95}
+{"task_id": "D09-10", "condition": "head", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 100}
+{"task_id": "D09-12", "condition": "head", "data": "v2", "output": "2027-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 78}
+{"task_id": "D09-11", "condition": "head", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 91}
+{"task_id": "D10-09", "condition": "head", "data": "v2", "output": "9.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 178}
+{"task_id": "D11-07", "condition": "head", "data": "v2", "output": "2026-07-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 58}
+{"task_id": "D10-07", "condition": "head", "data": "v2", "output": "1.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 306, "output_tokens": 189}
+{"task_id": "D11-08", "condition": "head", "data": "v2", "output": "2026-11-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 102}
+{"task_id": "D11-09", "condition": "head", "data": "v2", "output": "2026-08-23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 47}
+{"task_id": "D10-11", "condition": "head", "data": "v2", "output": "3.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 275}
+{"task_id": "D10-12", "condition": "head", "data": "v2", "output": "4.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 306, "output_tokens": 243}
+{"task_id": "D10-10", "condition": "head", "data": "v2", "output": "3.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 294}
+{"task_id": "D10-08", "condition": "head", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 332, "output_tokens": 304}
+{"task_id": "D11-11", "condition": "head", "data": "v2", "output": "2026-03-15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 76}
+{"task_id": "D11-12", "condition": "head", "data": "v2", "output": "2026-10-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 32}
+{"task_id": "D11-10", "condition": "head", "data": "v2", "output": "2026-03-14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 206, "output_tokens": 85}
+{"task_id": "T01-07", "condition": "head", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 276, "output_tokens": 59}
+{"task_id": "D12-07", "condition": "head", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 213}
+{"task_id": "T01-08", "condition": "head", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 308, "output_tokens": 113}
+{"task_id": "D12-08", "condition": "head", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 248}
+{"task_id": "D12-09", "condition": "head", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 225}
+{"task_id": "D12-10", "condition": "head", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 234}
+{"task_id": "D12-11", "condition": "head", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 222}
+{"task_id": "D12-12", "condition": "head", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 249}
+{"task_id": "T01-09", "condition": "head", "data": "v2", "output": "333.47", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 290, "output_tokens": 75}
+{"task_id": "T01-10", "condition": "head", "data": "v2", "output": "524.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 91}
+{"task_id": "T01-11", "condition": "head", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 126}
+{"task_id": "T01-12", "condition": "head", "data": "v2", "output": "536.44", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 277, "output_tokens": 75}
+{"task_id": "T02-07", "condition": "head", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 116}
+{"task_id": "T02-09", "condition": "head", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 97}
+{"task_id": "T02-10", "condition": "head", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 96}
+{"task_id": "T02-08", "condition": "head", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 127}
+{"task_id": "T02-12", "condition": "head", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 99}
+{"task_id": "T02-11", "condition": "head", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 233, "output_tokens": 172}
+{"task_id": "T04-07", "condition": "head", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 301, "output_tokens": 145}
+{"task_id": "T04-08", "condition": "head", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 340, "output_tokens": 145}
+{"task_id": "T03-12", "condition": "head", "data": "v2", "output": "153", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 240, "output_tokens": 148}
+{"task_id": "T03-08", "condition": "head", "data": "v2", "output": "273", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 272}
+{"task_id": "T03-10", "condition": "head", "data": "v2", "output": "240", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 268, "output_tokens": 244}
+{"task_id": "T03-09", "condition": "head", "data": "v2", "output": "241", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 270}
+{"task_id": "T04-09", "condition": "head", "data": "v2", "output": "**56.70**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 340, "output_tokens": 139}
+{"task_id": "T04-11", "condition": "head", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 301, "output_tokens": 137}
+{"task_id": "T04-10", "condition": "head", "data": "v2", "output": "**61.50**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 314, "output_tokens": 116}
+{"task_id": "T03-07", "condition": "head", "data": "v2", "output": "260", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 295, "output_tokens": 444}
+{"task_id": "T03-11", "condition": "head", "data": "v2", "output": "**270**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 402}
+{"task_id": "T04-12", "condition": "head", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 327, "output_tokens": 160}
+{"task_id": "T06-07", "condition": "head", "data": "v2", "output": "1564.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 112}
+{"task_id": "T06-08", "condition": "head", "data": "v2", "output": "1001.15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 140}
+{"task_id": "T05-11", "condition": "head", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 314, "output_tokens": 389}
+{"task_id": "T05-08", "condition": "head", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 355, "output_tokens": 526}
+{"task_id": "T05-07", "condition": "head", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 376, "output_tokens": 526}
+{"task_id": "T06-09", "condition": "head", "data": "v2", "output": "1674.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 278, "output_tokens": 222}
+{"task_id": "T05-09", "condition": "head", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 436, "output_tokens": 520}
+{"task_id": "T06-10", "condition": "head", "data": "v2", "output": "1109.37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 150}
+{"task_id": "T05-10", "condition": "head", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 345, "output_tokens": 475}
+{"task_id": "T07-08", "condition": "head", "data": "v2", "output": "Apple, Banana, Date", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 85}
+{"task_id": "T06-11", "condition": "head", "data": "v2", "output": "1537.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 104}
+{"task_id": "T05-12", "condition": "head", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 367, "output_tokens": 591}
+{"task_id": "T07-09", "condition": "head", "data": "v2", "output": "Plum, Date, Fig", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 77}
+{"task_id": "T07-07", "condition": "head", "data": "v2", "output": "Fig, Cherry, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 147}
+{"task_id": "T06-12", "condition": "head", "data": "v2", "output": "1266.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 189}
+{"task_id": "T07-10", "condition": "head", "data": "v2", "output": "Pear, Apple, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 74}
+{"task_id": "T07-11", "condition": "head", "data": "v2", "output": "Banana, Kiwi, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 226, "output_tokens": 100}
+{"task_id": "T07-12", "condition": "head", "data": "v2", "output": "Date, Grape, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 72}
+{"task_id": "T08-07", "condition": "head", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 315, "output_tokens": 167}
+{"task_id": "T08-10", "condition": "head", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 288, "output_tokens": 106}
+{"task_id": "T08-08", "condition": "head", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 289, "output_tokens": 119}
+{"task_id": "T08-09", "condition": "head", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 315, "output_tokens": 198}
+{"task_id": "T08-12", "condition": "head", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 316, "output_tokens": 127}
+{"task_id": "T08-11", "condition": "head", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 279, "output_tokens": 140}
+{"task_id": "T09-07", "condition": "head", "data": "v2", "output": "38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 124}
+{"task_id": "T09-08", "condition": "head", "data": "v2", "output": "86", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 218, "output_tokens": 148}
+{"task_id": "T09-10", "condition": "head", "data": "v2", "output": "127", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 147}
+{"task_id": "T09-09", "condition": "head", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 153}
+{"task_id": "T09-11", "condition": "head", "data": "v2", "output": "93", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 204, "output_tokens": 129}
+{"task_id": "T09-12", "condition": "head", "data": "v2", "output": "111", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 208, "output_tokens": 140}
+{"task_id": "T10-09", "condition": "head", "data": "v2", "output": "157.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 235, "output_tokens": 163}
+{"task_id": "T10-07", "condition": "head", "data": "v2", "output": "191.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 268, "output_tokens": 260}
+{"task_id": "T10-10", "condition": "head", "data": "v2", "output": "133.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 279, "output_tokens": 197}
+{"task_id": "T10-08", "condition": "head", "data": "v2", "output": "128.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 312, "output_tokens": 260}
+{"task_id": "T11-08", "condition": "head", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 252, "output_tokens": 102}
+{"task_id": "T10-12", "condition": "head", "data": "v2", "output": "137.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 224, "output_tokens": 178}
+{"task_id": "T11-07", "condition": "head", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 297, "output_tokens": 172}
+{"task_id": "T10-11", "condition": "head", "data": "v2", "output": "103.89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 224, "output_tokens": 213}
+{"task_id": "T11-09", "condition": "head", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 252, "output_tokens": 115}
+{"task_id": "T11-10", "condition": "head", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 302, "output_tokens": 148}
+{"task_id": "T11-12", "condition": "head", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 147}
+{"task_id": "T12-11", "condition": "head", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 66}
+{"task_id": "T12-07", "condition": "head", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 116}
+{"task_id": "T12-10", "condition": "head", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 130}
+{"task_id": "T12-09", "condition": "head", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 126}
+{"task_id": "T12-08", "condition": "head", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 159}
+{"task_id": "T11-11", "condition": "head", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 314, "output_tokens": 275}
+{"task_id": "T12-12", "condition": "head", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 105}
+{"task_id": "D01-07", "condition": "extract", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 257}
+{"task_id": "D01-09", "condition": "extract", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 261}
+{"task_id": "D01-12", "condition": "extract", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 334}
+{"task_id": "D01-10", "condition": "extract", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 464}
+{"task_id": "D01-11", "condition": "extract", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 468}
+{"task_id": "D01-08", "condition": "extract", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 496}
+{"task_id": "D02-08", "condition": "extract", "data": "v2", "output": "FY2027 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 469}
+{"task_id": "D02-09", "condition": "extract", "data": "v2", "output": "FY2025 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 351}
+{"task_id": "D02-11", "condition": "extract", "data": "v2", "output": "FY2025 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 357}
+{"task_id": "D03-08", "condition": "extract", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 359}
+{"task_id": "D02-07", "condition": "extract", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 864}
+{"task_id": "D03-07", "condition": "extract", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 550}
+{"task_id": "D02-10", "condition": "extract", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 783}
+{"task_id": "D03-09", "condition": "extract", "data": "v2", "output": "W23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 503}
+{"task_id": "D03-10", "condition": "extract", "data": "v2", "output": "W40", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 514}
+{"task_id": "D02-12", "condition": "extract", "data": "v2", "output": "FY2028 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 727}
+{"task_id": "D04-07", "condition": "extract", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 221}
+{"task_id": "D03-11", "condition": "extract", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 524}
+{"task_id": "D04-10", "condition": "extract", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 122}
+{"task_id": "D04-09", "condition": "extract", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 378}
+{"task_id": "D04-08", "condition": "extract", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 410}
+{"task_id": "D03-12", "condition": "extract", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 566}
+{"task_id": "D05-07", "condition": "extract", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 110}
+{"task_id": "D04-11", "condition": "extract", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 237}
+{"task_id": "D05-08", "condition": "extract", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 128}
+{"task_id": "D04-12", "condition": "extract", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 335}
+{"task_id": "D05-09", "condition": "extract", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 172}
+{"task_id": "D05-12", "condition": "extract", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 88}
+{"task_id": "D05-11", "condition": "extract", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 141}
+{"task_id": "D05-10", "condition": "extract", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 131}
+{"task_id": "D06-08", "condition": "extract", "data": "v2", "output": "6h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 258}
+{"task_id": "D06-09", "condition": "extract", "data": "v2", "output": "3h 35m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 201}
+{"task_id": "D06-07", "condition": "extract", "data": "v2", "output": "5h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 239}
+{"task_id": "D06-10", "condition": "extract", "data": "v2", "output": "2h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 146}
+{"task_id": "D06-11", "condition": "extract", "data": "v2", "output": "3h 25m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 238}
+{"task_id": "D07-07", "condition": "extract", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 319, "output_tokens": 221}
+{"task_id": "D07-08", "condition": "extract", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 249}
+{"task_id": "D07-09", "condition": "extract", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 319, "output_tokens": 200}
+{"task_id": "D07-11", "condition": "extract", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 158}
+{"task_id": "D06-12", "condition": "extract", "data": "v2", "output": "1h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 323}
+{"task_id": "D07-10", "condition": "extract", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 337, "output_tokens": 175}
+{"task_id": "D07-12", "condition": "extract", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 337, "output_tokens": 183}
+{"task_id": "D08-07", "condition": "extract", "data": "v2", "output": "2026-12-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 166}
+{"task_id": "D08-08", "condition": "extract", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 146}
+{"task_id": "D09-07", "condition": "extract", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 146}
+{"task_id": "D08-09", "condition": "extract", "data": "v2", "output": "2027-03-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 163}
+{"task_id": "D08-10", "condition": "extract", "data": "v2", "output": "2027-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 173}
+{"task_id": "D09-08", "condition": "extract", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 177}
+{"task_id": "D09-09", "condition": "extract", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 142}
+{"task_id": "D08-11", "condition": "extract", "data": "v2", "output": "2028-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 247}
+{"task_id": "D08-12", "condition": "extract", "data": "v2", "output": "2027-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 281}
+{"task_id": "D10-07", "condition": "extract", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 350, "output_tokens": 94}
+{"task_id": "D09-12", "condition": "extract", "data": "v2", "output": "2026-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 158}
+{"task_id": "D10-08", "condition": "extract", "data": "v2", "output": "10.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 376, "output_tokens": 140}
+{"task_id": "D09-10", "condition": "extract", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 141}
+{"task_id": "D09-11", "condition": "extract", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 155}
+{"task_id": "D10-09", "condition": "extract", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 324, "output_tokens": 108}
+{"task_id": "D10-10", "condition": "extract", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 324, "output_tokens": 98}
+{"task_id": "D10-12", "condition": "extract", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 350, "output_tokens": 63}
+{"task_id": "D10-11", "condition": "extract", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 324, "output_tokens": 135}
+{"task_id": "D11-10", "condition": "extract", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 243}
+{"task_id": "D11-11", "condition": "extract", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 234}
+{"task_id": "D11-09", "condition": "extract", "data": "v2", "output": "2026-08-21", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 306}
+{"task_id": "D11-08", "condition": "extract", "data": "v2", "output": "2026-11-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 341}
+{"task_id": "D11-07", "condition": "extract", "data": "v2", "output": "2026-07-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 350}
+{"task_id": "D11-12", "condition": "extract", "data": "v2", "output": "2026-10-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 274}
+{"task_id": "D12-08", "condition": "extract", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 288}
+{"task_id": "D12-07", "condition": "extract", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 282}
+{"task_id": "T01-07", "condition": "extract", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 265, "output_tokens": 71}
+{"task_id": "T01-08", "condition": "extract", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 297, "output_tokens": 117}
+{"task_id": "T01-09", "condition": "extract", "data": "v2", "output": "333.47", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 279, "output_tokens": 87}
+{"task_id": "T01-10", "condition": "extract", "data": "v2", "output": "524.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 112}
+{"task_id": "D12-12", "condition": "extract", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 229}
+{"task_id": "D12-09", "condition": "extract", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 278}
+{"task_id": "D12-10", "condition": "extract", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 267}
+{"task_id": "D12-11", "condition": "extract", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 291}
+{"task_id": "T01-11", "condition": "extract", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 299, "output_tokens": 135}
+{"task_id": "T01-12", "condition": "extract", "data": "v2", "output": "536.44", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 102}
+{"task_id": "T02-07", "condition": "extract", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 128}
+{"task_id": "T02-08", "condition": "extract", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 265, "output_tokens": 157}
+{"task_id": "T02-09", "condition": "extract", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 118}
+{"task_id": "T02-12", "condition": "extract", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 247, "output_tokens": 112}
+{"task_id": "T02-11", "condition": "extract", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 253, "output_tokens": 135}
+{"task_id": "T02-10", "condition": "extract", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 119}
+{"task_id": "T03-07", "condition": "extract", "data": "v2", "output": "179", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 320, "output_tokens": 89}
+{"task_id": "T03-10", "condition": "extract", "data": "v2", "output": "240", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 101}
+{"task_id": "T03-12", "condition": "extract", "data": "v2", "output": "153", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 265, "output_tokens": 77}
+{"task_id": "T03-09", "condition": "extract", "data": "v2", "output": "241", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 279, "output_tokens": 146}
+{"task_id": "T03-08", "condition": "extract", "data": "v2", "output": "273", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 149}
+{"task_id": "T03-11", "condition": "extract", "data": "v2", "output": "162", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 300, "output_tokens": 150}
+{"task_id": "T04-07", "condition": "extract", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 160}
+{"task_id": "T04-08", "condition": "extract", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 169}
+{"task_id": "T04-09", "condition": "extract", "data": "v2", "output": "56.70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 129}
+{"task_id": "T04-10", "condition": "extract", "data": "v2", "output": "61.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 159}
+{"task_id": "T04-11", "condition": "extract", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 114}
+{"task_id": "T04-12", "condition": "extract", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 330, "output_tokens": 201}
+{"task_id": "T06-07", "condition": "extract", "data": "v2", "output": "1875.35", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 177}
+{"task_id": "T05-10", "condition": "extract", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 350, "output_tokens": 454}
+{"task_id": "T06-08", "condition": "extract", "data": "v2", "output": "1529.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 156}
+{"task_id": "T05-07", "condition": "extract", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 381, "output_tokens": 638}
+{"task_id": "T05-08", "condition": "extract", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 360, "output_tokens": 688}
+{"task_id": "T06-09", "condition": "extract", "data": "v2", "output": "2692.16", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 307}
+{"task_id": "T05-09", "condition": "extract", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 441, "output_tokens": 732}
+{"task_id": "T06-10", "condition": "extract", "data": "v2", "output": "1127.39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 283, "output_tokens": 202}
+{"task_id": "T06-11", "condition": "extract", "data": "v2", "output": "1687.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 225}
+{"task_id": "T05-12", "condition": "extract", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 372, "output_tokens": 661}
+{"task_id": "T05-11", "condition": "extract", "data": "v2", "output": "The skill doesn't define the window (steps 1-2 are missing), so I can't give a definitive count. Assuming a 90-day window ending 2026-10-13, the answer is **3**.", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 319, "output_tokens": 774}
+{"task_id": "T06-12", "condition": "extract", "data": "v2", "output": "2475.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 267}
+{"task_id": "T07-11", "condition": "extract", "data": "v2", "output": "Banana, Kiwi, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 151}
+{"task_id": "T07-07", "condition": "extract", "data": "v2", "output": "Fig, Cherry, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 265}
+{"task_id": "T07-12", "condition": "extract", "data": "v2", "output": "Date, Grape, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 244, "output_tokens": 176}
+{"task_id": "T07-08", "condition": "extract", "data": "v2", "output": "Apple, Banana, Date", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 289}
+{"task_id": "T07-09", "condition": "extract", "data": "v2", "output": "Plum, Date, Fig", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 244, "output_tokens": 276}
+{"task_id": "T07-10", "condition": "extract", "data": "v2", "output": "Pear, Apple, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 258}
+{"task_id": "T08-10", "condition": "extract", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 289, "output_tokens": 168}
+{"task_id": "T08-08", "condition": "extract", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 290, "output_tokens": 228}
+{"task_id": "T09-07", "condition": "extract", "data": "v2", "output": "33", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 210, "output_tokens": 87}
+{"task_id": "T09-08", "condition": "extract", "data": "v2", "output": "50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 210, "output_tokens": 85}
+{"task_id": "T08-07", "condition": "extract", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 316, "output_tokens": 290}
+{"task_id": "T08-12", "condition": "extract", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 227}
+{"task_id": "T08-11", "condition": "extract", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 205}
+{"task_id": "T08-09", "condition": "extract", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 316, "output_tokens": 312}
+{"task_id": "T09-11", "condition": "extract", "data": "v2", "output": "59", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 196, "output_tokens": 57}
+{"task_id": "T09-09", "condition": "extract", "data": "v2", "output": "102", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 220, "output_tokens": 103}
+{"task_id": "T09-12", "condition": "extract", "data": "v2", "output": "89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 200, "output_tokens": 53}
+{"task_id": "T09-10", "condition": "extract", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 230, "output_tokens": 95}
+{"task_id": "T11-07", "condition": "extract", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 287, "output_tokens": 45}
+{"task_id": "T11-08", "condition": "extract", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 40}
+{"task_id": "T11-09", "condition": "extract", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 37}
+{"task_id": "T11-10", "condition": "extract", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 43}
+{"task_id": "T10-07", "condition": "extract", "data": "v2", "output": "191.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 265, "output_tokens": 248}
+{"task_id": "T10-08", "condition": "extract", "data": "v2", "output": "128.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 292}
+{"task_id": "T11-11", "condition": "extract", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 32}
+{"task_id": "T10-09", "condition": "extract", "data": "v2", "output": "214.17", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 232, "output_tokens": 351}
+{"task_id": "T11-12", "condition": "extract", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 252, "output_tokens": 44}
+{"task_id": "T12-07", "condition": "extract", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 115}
+{"task_id": "T12-08", "condition": "extract", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 135}
+{"task_id": "T12-11", "condition": "extract", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 240, "output_tokens": 70}
+{"task_id": "T12-10", "condition": "extract", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 134}
+{"task_id": "T10-12", "condition": "extract", "data": "v2", "output": "137.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 450}
+{"task_id": "T12-09", "condition": "extract", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 172}
+{"task_id": "T10-10", "condition": "extract", "data": "v2", "output": "133.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 276, "output_tokens": 623}
+{"task_id": "T12-12", "condition": "extract", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 117}
+{"task_id": "T10-11", "condition": "extract", "data": "v2", "output": "103.89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 221, "output_tokens": 591}
+{"task_id": "D02-07", "condition": "extract_tuned", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 72}
+{"task_id": "D02-08", "condition": "extract_tuned", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 74}
+{"task_id": "D01-07", "condition": "extract_tuned", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 420}
+{"task_id": "D01-09", "condition": "extract_tuned", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 326}
+{"task_id": "D02-10", "condition": "extract_tuned", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 75}
+{"task_id": "D02-09", "condition": "extract_tuned", "data": "v2", "output": "FY2025 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 100}
+{"task_id": "D01-12", "condition": "extract_tuned", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 301}
+{"task_id": "D02-11", "condition": "extract_tuned", "data": "v2", "output": "FY2025 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 73}
+{"task_id": "D02-12", "condition": "extract_tuned", "data": "v2", "output": "FY2028 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 80}
+{"task_id": "D01-08", "condition": "extract_tuned", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 523}
+{"task_id": "D01-11", "condition": "extract_tuned", "data": "v2", "output": "10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 501}
+{"task_id": "D01-10", "condition": "extract_tuned", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 438}
+{"task_id": "D04-07", "condition": "extract_tuned", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 129}
+{"task_id": "D03-08", "condition": "extract_tuned", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 450}
+{"task_id": "D04-08", "condition": "extract_tuned", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 226, "output_tokens": 385}
+{"task_id": "D03-10", "condition": "extract_tuned", "data": "v2", "output": "W40", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 533}
+{"task_id": "D03-12", "condition": "extract_tuned", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 550}
+{"task_id": "D04-09", "condition": "extract_tuned", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 226, "output_tokens": 312}
+{"task_id": "D03-07", "condition": "extract_tuned", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 692}
+{"task_id": "D03-09", "condition": "extract_tuned", "data": "v2", "output": "W23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 717}
+{"task_id": "D03-11", "condition": "extract_tuned", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 596}
+{"task_id": "D05-08", "condition": "extract_tuned", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 99}
+{"task_id": "D04-11", "condition": "extract_tuned", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 239}
+{"task_id": "D05-07", "condition": "extract_tuned", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 141}
+{"task_id": "D05-10", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 93}
+{"task_id": "D05-09", "condition": "extract_tuned", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 164}
+{"task_id": "D05-11", "condition": "extract_tuned", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 126}
+{"task_id": "D04-10", "condition": "extract_tuned", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 228, "output_tokens": 273}
+{"task_id": "D04-12", "condition": "extract_tuned", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 226, "output_tokens": 317}
+{"task_id": "D06-08", "condition": "extract_tuned", "data": "v2", "output": "6h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 178}
+{"task_id": "D06-09", "condition": "extract_tuned", "data": "v2", "output": "4h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 148}
+{"task_id": "D06-10", "condition": "extract_tuned", "data": "v2", "output": "3h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 132}
+{"task_id": "D05-12", "condition": "extract_tuned", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 231, "output_tokens": 173}
+{"task_id": "D06-07", "condition": "extract_tuned", "data": "v2", "output": "5h 30m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 245}
+{"task_id": "D06-12", "condition": "extract_tuned", "data": "v2", "output": "2h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 115}
+{"task_id": "D06-11", "condition": "extract_tuned", "data": "v2", "output": "3h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 155}
+{"task_id": "D07-07", "condition": "extract_tuned", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 312, "output_tokens": 180}
+{"task_id": "D08-08", "condition": "extract_tuned", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 128}
+{"task_id": "D07-08", "condition": "extract_tuned", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 226}
+{"task_id": "D07-09", "condition": "extract_tuned", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 312, "output_tokens": 209}
+{"task_id": "D08-07", "condition": "extract_tuned", "data": "v2", "output": "2026-12-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 192}
+{"task_id": "D07-11", "condition": "extract_tuned", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 219}
+{"task_id": "D07-12", "condition": "extract_tuned", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 330, "output_tokens": 208}
+{"task_id": "D07-10", "condition": "extract_tuned", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 330, "output_tokens": 230}
+{"task_id": "D08-10", "condition": "extract_tuned", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 124}
+{"task_id": "D09-08", "condition": "extract_tuned", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 6}
+{"task_id": "D09-07", "condition": "extract_tuned", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 47}
+{"task_id": "D09-10", "condition": "extract_tuned", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 47}
+{"task_id": "D08-09", "condition": "extract_tuned", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 155}
+{"task_id": "D09-09", "condition": "extract_tuned", "data": "v2", "output": "2026-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 87}
+{"task_id": "D08-11", "condition": "extract_tuned", "data": "v2", "output": "2028-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 144}
+{"task_id": "D09-11", "condition": "extract_tuned", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 47}
+{"task_id": "D08-12", "condition": "extract_tuned", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 137}
+{"task_id": "D09-12", "condition": "extract_tuned", "data": "v2", "output": "2027-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 100}
+{"task_id": "D10-09", "condition": "extract_tuned", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 322, "output_tokens": 104}
+{"task_id": "D10-12", "condition": "extract_tuned", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 348, "output_tokens": 5}
+{"task_id": "D10-08", "condition": "extract_tuned", "data": "v2", "output": "10.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 374, "output_tokens": 144}
+{"task_id": "D10-10", "condition": "extract_tuned", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 322, "output_tokens": 105}
+{"task_id": "D10-07", "condition": "extract_tuned", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 348, "output_tokens": 129}
+{"task_id": "D10-11", "condition": "extract_tuned", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 322, "output_tokens": 93}
+{"task_id": "D11-10", "condition": "extract_tuned", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 240}
+{"task_id": "D11-07", "condition": "extract_tuned", "data": "v2", "output": "2026-07-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 359}
+{"task_id": "D11-11", "condition": "extract_tuned", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 217}
+{"task_id": "D11-08", "condition": "extract_tuned", "data": "v2", "output": "2026-11-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 377}
+{"task_id": "D11-12", "condition": "extract_tuned", "data": "v2", "output": "2026-10-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 295}
+{"task_id": "D12-07", "condition": "extract_tuned", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 231}
+{"task_id": "D11-09", "condition": "extract_tuned", "data": "v2", "output": "2026-08-21", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 349}
+{"task_id": "D12-08", "condition": "extract_tuned", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 293}
+{"task_id": "T01-07", "condition": "extract_tuned", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 64}
+{"task_id": "T01-08", "condition": "extract_tuned", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 307, "output_tokens": 90}
+{"task_id": "D12-11", "condition": "extract_tuned", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 214}
+{"task_id": "D12-10", "condition": "extract_tuned", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 237}
+{"task_id": "T01-09", "condition": "extract_tuned", "data": "v2", "output": "333.47", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 289, "output_tokens": 75}
+{"task_id": "T01-10", "condition": "extract_tuned", "data": "v2", "output": "524.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 308, "output_tokens": 91}
+{"task_id": "T01-12", "condition": "extract_tuned", "data": "v2", "output": "536.44", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 276, "output_tokens": 75}
+{"task_id": "D12-09", "condition": "extract_tuned", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 291}
+{"task_id": "D12-12", "condition": "extract_tuned", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 232}
+{"task_id": "T01-11", "condition": "extract_tuned", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 133}
+{"task_id": "T02-08", "condition": "extract_tuned", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 261, "output_tokens": 133}
+{"task_id": "T02-09", "condition": "extract_tuned", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 99}
+{"task_id": "T02-07", "condition": "extract_tuned", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 137}
+{"task_id": "T02-10", "condition": "extract_tuned", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 114}
+{"task_id": "T02-12", "condition": "extract_tuned", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 243, "output_tokens": 97}
+{"task_id": "T03-08", "condition": "extract_tuned", "data": "v2", "output": "323", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 89}
+{"task_id": "T03-07", "condition": "extract_tuned", "data": "v2", "output": "260", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 325, "output_tokens": 87}
+{"task_id": "T02-11", "condition": "extract_tuned", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 164}
+{"task_id": "T03-09", "condition": "extract_tuned", "data": "v2", "output": "326", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 284, "output_tokens": 89}
+{"task_id": "T03-11", "condition": "extract_tuned", "data": "v2", "output": "304", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 305, "output_tokens": 94}
+{"task_id": "T03-12", "condition": "extract_tuned", "data": "v2", "output": "232", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 91}
+{"task_id": "T04-07", "condition": "extract_tuned", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 52}
+{"task_id": "T03-10", "condition": "extract_tuned", "data": "v2", "output": "347", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 128}
+{"task_id": "T04-08", "condition": "extract_tuned", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 104}
+{"task_id": "T04-09", "condition": "extract_tuned", "data": "v2", "output": "56.70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 77}
+{"task_id": "T04-10", "condition": "extract_tuned", "data": "v2", "output": "61.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 140}
+{"task_id": "T04-11", "condition": "extract_tuned", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 131}
+{"task_id": "T04-12", "condition": "extract_tuned", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 330, "output_tokens": 128}
+{"task_id": "T06-07", "condition": "extract_tuned", "data": "v2", "output": "1564.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 145}
+{"task_id": "T06-08", "condition": "extract_tuned", "data": "v2", "output": "1001.15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 209}
+{"task_id": "T05-07", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 363, "output_tokens": 454}
+{"task_id": "T05-08", "condition": "extract_tuned", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 342, "output_tokens": 517}
+{"task_id": "T05-11", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 301, "output_tokens": 447}
+{"task_id": "T05-10", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 332, "output_tokens": 488}
+{"task_id": "T06-10", "condition": "extract_tuned", "data": "v2", "output": "1109.37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 142}
+{"task_id": "T05-09", "condition": "extract_tuned", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 423, "output_tokens": 585}
+{"task_id": "T06-09", "condition": "extract_tuned", "data": "v2", "output": "1674.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 211}
+{"task_id": "T06-11", "condition": "extract_tuned", "data": "v2", "output": "1537.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 274, "output_tokens": 116}
+{"task_id": "T07-11", "condition": "extract_tuned", "data": "v2", "output": "Banana, Kiwi, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 16}
+{"task_id": "T05-12", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 354, "output_tokens": 555}
+{"task_id": "T07-10", "condition": "extract_tuned", "data": "v2", "output": "Pear, Apple, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 74}
+{"task_id": "T07-08", "condition": "extract_tuned", "data": "v2", "output": "Apple, Banana, Date", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 120}
+{"task_id": "T06-12", "condition": "extract_tuned", "data": "v2", "output": "1266.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 230}
+{"task_id": "T07-09", "condition": "extract_tuned", "data": "v2", "output": "Plum, Date, Fig", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 248, "output_tokens": 168}
+{"task_id": "T07-07", "condition": "extract_tuned", "data": "v2", "output": "Fig, Cherry, Plum", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 250, "output_tokens": 130}
+{"task_id": "T07-12", "condition": "extract_tuned", "data": "v2", "output": "Date, Grape, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 248, "output_tokens": 129}
+{"task_id": "T08-10", "condition": "extract_tuned", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 291, "output_tokens": 77}
+{"task_id": "T08-08", "condition": "extract_tuned", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 123}
+{"task_id": "T08-07", "condition": "extract_tuned", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 318, "output_tokens": 106}
+{"task_id": "T08-09", "condition": "extract_tuned", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 318, "output_tokens": 140}
+{"task_id": "T08-11", "condition": "extract_tuned", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 112}
+{"task_id": "T09-07", "condition": "extract_tuned", "data": "v2", "output": "33", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 212, "output_tokens": 81}
+{"task_id": "T09-08", "condition": "extract_tuned", "data": "v2", "output": "50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 212, "output_tokens": 63}
+{"task_id": "T08-12", "condition": "extract_tuned", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 319, "output_tokens": 135}
+{"task_id": "T09-11", "condition": "extract_tuned", "data": "v2", "output": "59", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 198, "output_tokens": 57}
+{"task_id": "T09-09", "condition": "extract_tuned", "data": "v2", "output": "102", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 222, "output_tokens": 87}
+{"task_id": "T09-10", "condition": "extract_tuned", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 232, "output_tokens": 106}
+{"task_id": "T09-12", "condition": "extract_tuned", "data": "v2", "output": "89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 202, "output_tokens": 62}
+{"task_id": "T10-10", "condition": "extract_tuned", "data": "v2", "output": "133.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 194}
+{"task_id": "T10-07", "condition": "extract_tuned", "data": "v2", "output": "191.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 271, "output_tokens": 216}
+{"task_id": "T10-09", "condition": "extract_tuned", "data": "v2", "output": "157.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 208}
+{"task_id": "T10-12", "condition": "extract_tuned", "data": "v2", "output": "137.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 145}
+{"task_id": "T11-08", "condition": "extract_tuned", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 248, "output_tokens": 86}
+{"task_id": "T10-08", "condition": "extract_tuned", "data": "v2", "output": "128.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 315, "output_tokens": 263}
+{"task_id": "T10-11", "condition": "extract_tuned", "data": "v2", "output": "103.89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 227, "output_tokens": 193}
+{"task_id": "T11-07", "condition": "extract_tuned", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 189}
+{"task_id": "T12-09", "condition": "extract_tuned", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 253, "output_tokens": 83}
+{"task_id": "T12-08", "condition": "extract_tuned", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 103}
+{"task_id": "T12-07", "condition": "extract_tuned", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 83}
+{"task_id": "T11-09", "condition": "extract_tuned", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 248, "output_tokens": 152}
+{"task_id": "T11-10", "condition": "extract_tuned", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 191}
+{"task_id": "T12-10", "condition": "extract_tuned", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 250, "output_tokens": 106}
+{"task_id": "T11-12", "condition": "extract_tuned", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 187}
+{"task_id": "T11-11", "condition": "extract_tuned", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 192}
+{"task_id": "T12-11", "condition": "extract_tuned", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 226, "output_tokens": 68}
+{"task_id": "T12-12", "condition": "extract_tuned", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 87}
+{"task_id": "D01-07", "condition": "random", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 267}
+{"task_id": "D01-09", "condition": "random", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 273}
+{"task_id": "D01-12", "condition": "random", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 283}
+{"task_id": "D01-08", "condition": "random", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 445}
+{"task_id": "D01-11", "condition": "random", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 496}
+{"task_id": "D01-10", "condition": "random", "data": "v2", "output": "12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 474}
+{"task_id": "D02-07", "condition": "random", "data": "v2", "output": "FY2027 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 760}
+{"task_id": "D02-08", "condition": "random", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 823}
+{"task_id": "D02-11", "condition": "random", "data": "v2", "output": "FY2025 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 568}
+{"task_id": "D03-08", "condition": "random", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 690}
+{"task_id": "D02-10", "condition": "random", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 763}
+{"task_id": "D02-09", "condition": "random", "data": "v2", "output": "FY2025 Q1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 780}
+{"task_id": "D02-12", "condition": "random", "data": "v2", "output": "FY2028 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 676}
+{"task_id": "D04-07", "condition": "random", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 177}
+{"task_id": "D04-09", "condition": "random", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 240, "output_tokens": 260}
+{"task_id": "D04-08", "condition": "random", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 240, "output_tokens": 383}
+{"task_id": "D04-10", "condition": "random", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 188}
+{"task_id": "D03-07", "condition": "random", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 1164}
+{"task_id": "D03-12", "condition": "random", "data": "v2", "output": "W13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 595}
+{"task_id": "D04-11", "condition": "random", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 242, "output_tokens": 249}
+{"task_id": "D05-08", "condition": "random", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 88}
+{"task_id": "D03-11", "condition": "random", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 913}
+{"task_id": "D04-12", "condition": "random", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 240, "output_tokens": 429}
+{"task_id": "D03-09", "condition": "random", "data": "v2", "output": "W22", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 1205}
+{"task_id": "D05-11", "condition": "random", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 232}
+{"task_id": "D05-12", "condition": "random", "data": "v2", "output": "14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 275}
+{"task_id": "D05-10", "condition": "random", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 311}
+{"task_id": "D05-07", "condition": "random", "data": "v2", "output": "10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 452}
+{"task_id": "D03-10", "condition": "random", "data": "v2", "output": "W39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 1335}
+{"task_id": "D05-09", "condition": "random", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 241, "output_tokens": 399}
+{"task_id": "D06-08", "condition": "random", "data": "v2", "output": "6h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 158}
+{"task_id": "D06-09", "condition": "random", "data": "v2", "output": "3h 35m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 113}
+{"task_id": "D06-07", "condition": "random", "data": "v2", "output": "5h 20m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 163}
+{"task_id": "D06-12", "condition": "random", "data": "v2", "output": "1h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 77}
+{"task_id": "D06-10", "condition": "random", "data": "v2", "output": "2h 40m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 272, "output_tokens": 93}
+{"task_id": "D07-07", "condition": "random", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 318, "output_tokens": 114}
+{"task_id": "D06-11", "condition": "random", "data": "v2", "output": "3h 25m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 304, "output_tokens": 158}
+{"task_id": "D07-08", "condition": "random", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 316, "output_tokens": 128}
+{"task_id": "D07-09", "condition": "random", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 318, "output_tokens": 124}
+{"task_id": "D07-11", "condition": "random", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 316, "output_tokens": 117}
+{"task_id": "D07-12", "condition": "random", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 336, "output_tokens": 92}
+{"task_id": "D07-10", "condition": "random", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 336, "output_tokens": 99}
+{"task_id": "D09-08", "condition": "random", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 69}
+{"task_id": "D08-08", "condition": "random", "data": "v2", "output": "2027-02-29 does not exist, since 2027 is not a leap year. The rule says not to pull back to the last day of the short month, so the date should keep day 29 and move to February. February 2027 has only 28 days, so day 29 would overflow. The instructions explicitly say not to pull back to the last day, which implies rolling forward, but the steps only specify keeping the same day of the month. Following the steps literally, the result is 2027-02-29, which is invalid. The most sensible interpretation of \"keep the same day\" with a nonexistent date is to roll forward to March 1, 2027.\n\n2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 198}
+{"task_id": "D09-07", "condition": "random", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 88}
+{"task_id": "D08-07", "condition": "random", "data": "v2", "output": "2026-12-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 256}
+{"task_id": "D08-09", "condition": "random", "data": "v2", "output": "2027-03-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 294}
+{"task_id": "D08-10", "condition": "random", "data": "v2", "output": "2027-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 267}
+{"task_id": "D08-12", "condition": "random", "data": "v2", "output": "2027-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 231}
+{"task_id": "D09-11", "condition": "random", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 79}
+{"task_id": "D09-10", "condition": "random", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 89}
+{"task_id": "D09-09", "condition": "random", "data": "v2", "output": "2026-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 87}
+{"task_id": "D09-12", "condition": "random", "data": "v2", "output": "2027-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 259, "output_tokens": 82}
+{"task_id": "D08-11", "condition": "random", "data": "v2", "output": "2028-03-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 245, "output_tokens": 309}
+{"task_id": "D10-07", "condition": "random", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 368, "output_tokens": 65}
+{"task_id": "D10-08", "condition": "random", "data": "v2", "output": "10.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 394, "output_tokens": 118}
+{"task_id": "D10-10", "condition": "random", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 342, "output_tokens": 71}
+{"task_id": "D10-09", "condition": "random", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 342, "output_tokens": 102}
+{"task_id": "D10-11", "condition": "random", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 342, "output_tokens": 99}
+{"task_id": "D10-12", "condition": "random", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 368, "output_tokens": 64}
+{"task_id": "D11-07", "condition": "random", "data": "v2", "output": "2026-07-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 277}
+{"task_id": "D11-10", "condition": "random", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 209}
+{"task_id": "D11-12", "condition": "random", "data": "v2", "output": "2026-10-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 232}
+{"task_id": "D11-11", "condition": "random", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 210}
+{"task_id": "D11-09", "condition": "random", "data": "v2", "output": "2026-08-21", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 321}
+{"task_id": "D11-08", "condition": "random", "data": "v2", "output": "2026-11-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 283}
+{"task_id": "D12-08", "condition": "random", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 255}
+{"task_id": "D12-07", "condition": "random", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 216}
+{"task_id": "D12-09", "condition": "random", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 230}
+{"task_id": "T01-07", "condition": "random", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 279, "output_tokens": 131}
+{"task_id": "D12-11", "condition": "random", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 217}
+{"task_id": "D12-12", "condition": "random", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 193}
+{"task_id": "D12-10", "condition": "random", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 238, "output_tokens": 223}
+{"task_id": "T01-10", "condition": "random", "data": "v2", "output": "419.94", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 312, "output_tokens": 248}
+{"task_id": "T01-08", "condition": "random", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 311, "output_tokens": 364}
+{"task_id": "T02-08", "condition": "random", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 143}
+{"task_id": "T02-09", "condition": "random", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 261, "output_tokens": 132}
+{"task_id": "T02-07", "condition": "random", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 261, "output_tokens": 165}
+{"task_id": "T01-12", "condition": "random", "data": "v2", "output": "493.96", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 313}
+{"task_id": "T02-10", "condition": "random", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 268, "output_tokens": 134}
+{"task_id": "T02-11", "condition": "random", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 205}
+{"task_id": "T01-09", "condition": "random", "data": "v2", "output": "776.15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 624}
+{"task_id": "T02-12", "condition": "random", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 134}
+{"task_id": "T01-11", "condition": "random", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 503}
+{"task_id": "T03-07", "condition": "random", "data": "v2", "output": "**251**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 315, "output_tokens": 316}
+{"task_id": "T03-08", "condition": "random", "data": "v2", "output": "411", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 275, "output_tokens": 331}
+{"task_id": "T03-09", "condition": "random", "data": "v2", "output": "**378**", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 274, "output_tokens": 426}
+{"task_id": "T04-08", "condition": "random", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 340, "output_tokens": 305}
+{"task_id": "T03-12", "condition": "random", "data": "v2", "output": "232", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 391}
+{"task_id": "T04-07", "condition": "random", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 301, "output_tokens": 359}
+{"task_id": "T03-11", "condition": "random", "data": "v2", "output": "270", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 295, "output_tokens": 414}
+{"task_id": "T04-09", "condition": "random", "data": "v2", "output": "56.70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 340, "output_tokens": 177}
+{"task_id": "T04-10", "condition": "random", "data": "v2", "output": "61.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 314, "output_tokens": 273}
+{"task_id": "T03-10", "condition": "random", "data": "v2", "output": "347", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 288, "output_tokens": 649}
+{"task_id": "T04-12", "condition": "random", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 327, "output_tokens": 260}
+{"task_id": "T04-11", "condition": "random", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 301, "output_tokens": 256}
+{"task_id": "T05-07", "condition": "random", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 375, "output_tokens": 625}
+{"task_id": "T05-10", "condition": "random", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 344, "output_tokens": 635}
+{"task_id": "T05-08", "condition": "random", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 354, "output_tokens": 696}
+{"task_id": "T06-07", "condition": "random", "data": "v2", "output": "1486.99", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 325}
+{"task_id": "T05-11", "condition": "random", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 645}
+{"task_id": "T05-09", "condition": "random", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 435, "output_tokens": 765}
+{"task_id": "T05-12", "condition": "random", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 366, "output_tokens": 731}
+{"task_id": "T06-11", "condition": "random", "data": "v2", "output": "1562.42", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 274, "output_tokens": 330}
+{"task_id": "T06-09", "condition": "random", "data": "v2", "output": "1843.74", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 422}
+{"task_id": "T06-12", "condition": "random", "data": "v2", "output": "1467.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 360}
+{"task_id": "T06-08", "condition": "random", "data": "v2", "output": "I can't compute this yet. The data has no rule for splitting the shared rows (cloud 759.97 and software 559.78) between teams, and step 3 depends on that split. Please provide the allocation rule, such as an equal split or specific percentages. The Ops team's direct cost is 209.30 (phones).", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 734}
+{"task_id": "T06-10", "condition": "random", "data": "v2", "output": "1097.36", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 426}
+{"task_id": "T07-09", "condition": "random", "data": "v2", "output": "Plum, Fig, Grape", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 298}
+{"task_id": "T07-11", "condition": "random", "data": "v2", "output": "Kiwi, Banana, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 217}
+{"task_id": "T07-12", "condition": "random", "data": "v2", "output": "Grape, Date, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 195}
+{"task_id": "T07-08", "condition": "random", "data": "v2", "output": "Apple, Banana, Date, Fig, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 553}
+{"task_id": "T08-08", "condition": "random", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 295, "output_tokens": 247}
+{"task_id": "T07-07", "condition": "random", "data": "v2", "output": "Fig, Cherry, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 258, "output_tokens": 719}
+{"task_id": "T08-07", "condition": "random", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 321, "output_tokens": 305}
+{"task_id": "T08-12", "condition": "random", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 322, "output_tokens": 153}
+{"task_id": "T08-10", "condition": "random", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 286}
+{"task_id": "T09-07", "condition": "random", "data": "v2", "output": "33", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 214, "output_tokens": 133}
+{"task_id": "T08-09", "condition": "random", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 321, "output_tokens": 302}
+{"task_id": "T09-09", "condition": "random", "data": "v2", "output": "102", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 224, "output_tokens": 137}
+{"task_id": "T08-11", "condition": "random", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 322}
+{"task_id": "T09-08", "condition": "random", "data": "v2", "output": "50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 214, "output_tokens": 232}
+{"task_id": "T09-12", "condition": "random", "data": "v2", "output": "89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 204, "output_tokens": 111}
+{"task_id": "T09-10", "condition": "random", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 234, "output_tokens": 178}
+{"task_id": "T09-11", "condition": "random", "data": "v2", "output": "59", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 200, "output_tokens": 135}
+{"task_id": "T07-10", "condition": "random", "data": "v2", "output": "Pear, Apple, Kiwi, Plum", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 694}
+{"task_id": "T11-08", "condition": "random", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 120}
+{"task_id": "T11-07", "condition": "random", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 291, "output_tokens": 191}
+{"task_id": "T11-09", "condition": "random", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 114}
+{"task_id": "T10-11", "condition": "random", "data": "v2", "output": "83.26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 375}
+{"task_id": "T10-10", "condition": "random", "data": "v2", "output": "139.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 479}
+{"task_id": "T11-10", "condition": "random", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 296, "output_tokens": 185}
+{"task_id": "T10-09", "condition": "random", "data": "v2", "output": "128.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 562}
+{"task_id": "T10-07", "condition": "random", "data": "v2", "output": "179.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 269, "output_tokens": 664}
+{"task_id": "T10-12", "condition": "random", "data": "v2", "output": "128.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 225, "output_tokens": 465}
+{"task_id": "T11-11", "condition": "random", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 308, "output_tokens": 207}
+{"task_id": "T10-08", "condition": "random", "data": "v2", "output": "141.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 658}
+{"task_id": "T12-07", "condition": "random", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 251, "output_tokens": 113}
+{"task_id": "T12-11", "condition": "random", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 73}
+{"task_id": "T12-10", "condition": "random", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 260, "output_tokens": 124}
+{"task_id": "T12-09", "condition": "random", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 119}
+{"task_id": "T12-08", "condition": "random", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 136}
+{"task_id": "T11-12", "condition": "random", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 256, "output_tokens": 234}
+{"task_id": "T12-12", "condition": "random", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 111}
