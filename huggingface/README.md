@@ -24,7 +24,7 @@ configs:
         path: v2/test.jsonl
   - config_name: skills
     data_files:
-      - split: all
+      - split: train
         path: v2/skills.jsonl
   - config_name: tasks_v1
     data_files:
@@ -36,7 +36,7 @@ configs:
         path: v1/test.jsonl
   - config_name: skills_v1
     data_files:
-      - split: all
+      - split: train
         path: v1/skills.jsonl
 ---
 
@@ -53,14 +53,14 @@ Use it to test whether a compressed, summarized or rewritten skill still carries
 | Config | What it holds |
 |---|---|
 | `tasks` | The v2 tasks, split into train (96), validation (48) and test (144) |
-| `skills` | The 24 v2 skills |
+| `skills` | The 24 v2 skills, in one split named train |
 | `tasks_v1`, `skills_v1` | The first release. v2 replaces five skills whose rules a strong model could guess |
 
 ```python
 from datasets import load_dataset
 
 tasks = load_dataset("Nitinn/rulekeep", "tasks", split="test")
-skills = load_dataset("Nitinn/rulekeep", "skills", split="all")
+skills = load_dataset("Nitinn/rulekeep", "skills", split="train")
 ```
 
 ## Fields
