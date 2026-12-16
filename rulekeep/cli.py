@@ -21,7 +21,7 @@ def cmd_compress(args):
     for skill_id, skill in load_skills(args.data).items():
         cap = None if args.ratio is None else int(count(skill["text"]) * args.ratio)
         r = compress(skill["text"], args.method, cap, count, args.seed)
-        r.pop("kept")
+        r.pop("kept", None)
         rows.append({"skill_id": skill_id, "data": args.data, **r})
     write_jsonl(args.out, rows)
     fits = sum(r["fits"] for r in rows)

@@ -15,6 +15,7 @@ dependencies = []
 [project.optional-dependencies]
 tokens = ["tiktoken"]
 anthropic = ["anthropic"]
+lingua = ["llmlingua"]
 dev = ["pytest", "tiktoken"]
 
 [project.scripts]

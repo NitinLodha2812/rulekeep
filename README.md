@@ -70,8 +70,11 @@ and save one line per answer with `task_id`, `condition` and `output` for `rulek
 | `extract` | Sentences with the most rule words first ("not", "only", "must" and so on) |
 | `extract_tuned` | The same with a longer word list picked after reading these 24 skills. Use it as a ceiling, not a method |
 | `random` | Random sentences with a fixed seed, as a control |
+| `lingua` | Single words chosen by LLMLingua-2, which drops the words it scores as least useful |
 
-None of them rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
+The first four keep whole sentences and never rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
+
+`lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from 50% down to 5% and takes the longest output under the cap. It needs `pip install -e ".[lingua]"` and downloads the model the first time.
 
 ## Results
 

@@ -144,6 +144,51 @@ def extract(text, cap=None, count=None, rank=cue_rank, method="extract"):
     return result(method, text, kept, cap, count, source_tokens)
 
 
+LINGUA_MODEL = "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank"
+LINGUA_REVISION = "5f0c82792b7ea14c6484e015b6a072009496b7f2"
+LINGUA_RATES = tuple(x / 100 for x in range(50, 0, -5))
+_lingua = None
+
+
+def lingua_compressor():
+    global _lingua
+    if _lingua is None:
+        from llmlingua import PromptCompressor
+        _lingua = PromptCompressor(model_name=LINGUA_MODEL, use_llmlingua2=True, device_map="cpu",
+                                   model_config={"revision": LINGUA_REVISION})
+    return _lingua
+
+
+# tries every rate and keeps the longest output under the cap, the earlier rate on a tie
+def lingua(text, cap=None, count=None, compressor=None):
+    count = count or default_counter()
+    compressor = compressor or lingua_compressor()
+    source_tokens = count(text)
+    cap = source_tokens // 2 if cap is None else cap
+    best = None
+    for rate in LINGUA_RATES:
+        out = compressor.compress_prompt(
+            text, rate=rate, force_tokens=["\n"], use_context_level_filter=False,
+            use_token_level_filter=True, target_token=-1, force_reserve_digit=False,
+            drop_consecutive=False,
+        )["compressed_prompt"]
+        tokens = count(out)
+        if out.strip() and tokens <= cap and (best is None or tokens > best[1]):
+            best = (out, tokens, rate)
+    out, tokens, rate = best or ("", 0, None)
+    return {
+        "method": "lingua",
+        "text": out,
+        "tokens": tokens,
+        "source_tokens": source_tokens,
+        "cap": cap,
+        "fits": best is not None,
+        "rate": rate,
+        "model": LINGUA_MODEL,
+        "revision": LINGUA_REVISION,
+    }
+
+
 def compress(text, method, cap=None, count=None, seed=0):
     if method == "head":
         return head(text, cap, count)
@@ -153,7 +198,9 @@ def compress(text, method, cap=None, count=None, seed=0):
         return extract(text, cap, count, rank=tuned_rank, method="extract_tuned")
     if method == "random":
         return extract(text, cap, count, rank=random_rank(seed), method="random")
+    if method == "lingua":
+        return lingua(text, cap, count)
     raise ValueError(f"unknown method {method}")
 
 
-METHODS = ("head", "extract", "extract_tuned", "random")
+METHODS = ("head", "extract", "extract_tuned", "random", "lingua")
