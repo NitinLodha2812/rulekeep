@@ -1,5 +1,38 @@
 # Results
 
+## LLMLingua-2 on data v2, both models, December 16 2026
+
+`lingua` shortens a skill word by word with LLMLingua-2 instead of keeping whole sentences. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at revision `5f0c827`, tries keep rates from 50% down to 5% and takes the longest output under the same half-size cap. All 24 skills fit, keeping 46.5% of their tokens on average, and a second run gave identical text. Both models answered the same 144 test tasks with it, for $0.55 on Opus 5.5 and $0.03 on Haiku 5.5. The answers were added to the two v2 result folders.
+
+| Condition | Opus 5.5 | Haiku 5.5 | Opus minus Haiku, 95% interval |
+|---|---|---|---|
+| full | 1.000 | 0.993 | +0.007, 0.000 to +0.021 |
+| lingua | 0.986 | 0.819 | +0.167, +0.042 to +0.306 |
+| extract | 0.743 | 0.660 | +0.083, +0.028 to +0.153 |
+| random | 0.694 | 0.625 | +0.069, +0.007 to +0.139 |
+| head | 0.611 | 0.604 | +0.007, -0.104 to +0.104 |
+| none | 0.000 | 0.000 | |
+
+### What we found
+
+**LLMLingua-2 keeps far more of the benefit than any sentence method, if the model is strong.** With Opus it scored 142 of 144 at half the tokens. A likely reason is that our skills usually state the rule twice, once in the steps and again in the notes. Keeping whole sentences means each copy is either kept or lost. Keeping words from every sentence leaves a fragment of both copies, and Opus can often rebuild the rule from them.
+
+**The smaller model cannot always rebuild it.** Haiku scored 0.819 with the same text, the largest gap between the two models in any condition. On the sentence methods the gap was 7 to 8 points. Here it is 17.
+
+**A dropped "not" flips an instruction.** LLMLingua-2 kept 38 of the 78 negation words in the skills, about the same share as words in general, so it does not single them out. But each one it drops turns a rule around. "Do not count the start date" became "count start date", and Opus's only two misses are both in that skill, each one day too high. "Do not apply daylight saving time" became "apply daylight saving time", and Haiku applied it in every D07 task. "Do not add the word hours" became "add word hours", and Haiku added it to every D10 answer. Those six count as wrong here because the format was part of the task. Ignoring the extra word, one number was right and five were the naive one.
+
+**Nobody noticed the gaps.** Neither model said anything was missing or unclear in any of the 288 answers. The text still reads as a complete set of instructions, only a terse one, so there is nothing that looks like a gap.
+
+### Reproduce
+
+```bash
+pip install -e ".[lingua]"
+rulekeep compress --method lingua --out runs/lingua.jsonl
+rulekeep run --no-baselines --compressed runs/lingua.jsonl --out runs/opus-5-5-v2.jsonl
+rulekeep run --model claude-haiku-5-5 --no-baselines --compressed runs/lingua.jsonl --out runs/haiku-5-5-v2.jsonl
+rulekeep compare results/opus-5-5-v2-2026-12-16/outputs.jsonl results/haiku-5-5-v2-2026-12-16/outputs.jsonl
+```
+
 ## Claude Haiku 5.5 on data v2, compared with Opus 5.5, December 16 2026
 
 Same data, same shortened skills and same settings as the Opus 5.5 v2 run below, with model `claude-haiku-5-5`. The run cost $0.12. Answers are in [results/haiku-5-5-v2-2026-12-16](results/haiku-5-5-v2-2026-12-16) and the shortened skills are the ones in the Opus v2 folder.

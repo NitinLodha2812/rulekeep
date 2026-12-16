@@ -78,7 +78,7 @@ The first four keep whole sentences and never rewrite anything. A kept sentence 
 
 ## Results
 
-Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left.
+Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left. LLMLingua-2, which keeps words rather than sentences, keeps 99% of the benefit with Opus but only 82% with Haiku, and every dropped "not" can turn a rule around.
 
 ## Data
 
