@@ -104,29 +104,30 @@ SKILLS = [
         "skill_id": "D04",
         "domain": "date_time",
         "category": "parsing and formatting",
-        "title": "Reading dates from partner invoices",
-        "convention": "Partner dates written with slashes are day first (DD/MM/YYYY).",
+        "title": "Reading dates from the archive export",
+        "convention": "Archive export dates are written as year, day, month (YYYY-DD-MM).",
         "text": (
-            "Skill: Reading dates from partner invoices\n\n"
-            "Use this skill when a request asks about a date that appears in a partner "
-            "invoice or shipping record written with slashes, such as 04/07/2026.\n\n"
+            "Skill: Reading dates from the archive export\n\n"
+            "Use this skill when a request asks about a date taken from the records "
+            "archive export, for example the date a document was filed or the day of "
+            "the week it was filed on.\n\n"
             "Steps\n"
-            "1. Find the date in the record.\n"
-            "2. All of our partners are based in Europe and write dates day first. The "
-            "format is DD/MM/YYYY. The first number is the day, the second number is the "
-            "month, and the last number is the year. So 04/07/2026 means 4 July 2026.\n"
-            "3. Convert the date to a real calendar date using that reading.\n"
-            "4. Answer the question about it. If the request wants the date itself, write it "
-            "as YYYY-MM-DD. If the request wants the weekday, give the full English weekday "
-            "name of the converted date.\n\n"
+            "1. Find the date in the archive record. The export writes every date with "
+            "dashes as a four digit year, then the day, then the month. So 2026-03-11 "
+            "is the 3rd of November 2026, not the 11th of March.\n"
+            "2. Rebuild the date in the usual year, month, day order.\n"
+            "3. If the question asks for a weekday, work it out from the rebuilt "
+            "date.\n\n"
             "Notes\n"
-            "Do not read these dates month first, even though many software tools do that "
-            "by default. A date such as 03/11/2026 looks valid either way, so the only safe "
-            "rule is to always treat the first number as the day. Partner records never use "
-            "a month first format.\n\n"
+            "The export looks like the standard ISO format, which is why people misread "
+            "it. The order comes from the old archive software and was never changed "
+            "because thousands of saved reports depend on it. Every date in an archive "
+            "record uses this order, even when the day is 12 or lower and the date "
+            "would also make sense the other way.\n\n"
             "Output\n"
-            "Return only the answer, either a date in YYYY-MM-DD form or a weekday name such "
-            "as Tuesday. Do not add any other text."
+            "Return only what the question asks for. Write dates as YYYY-MM-DD and "
+            "weekdays as the full English name, for example Tuesday. Do not add any "
+            "other text."
         ),
     },
     {
@@ -439,26 +440,28 @@ SKILLS = [
         "domain": "table",
         "category": "grouping",
         "title": "Totalling sales by region",
-        "convention": "Region names are matched after trimming spaces and ignoring upper and lower case.",
+        "convention": "Web orders count for the region in ship_from, store orders for the region column.",
         "text": (
             "Skill: Totalling sales by region\n\n"
             "Use this skill when a request asks for the total sales of one region. The "
-            "data is given as a CSV table with the columns rep, region, and sales.\n\n"
+            "data is a CSV table with the columns order_id, channel, region, ship_from, "
+            "and amount.\n\n"
             "Steps\n"
-            "1. Clean each region name before grouping. Remove spaces at the start and end "
-            "of the name, and ignore the difference between upper and lower case. So "
-            "North, north, NORTH, and \" North \" are all the same region.\n"
-            "2. Group the rows by the cleaned region name.\n"
-            "3. Add the sales values in the group for the region named in the request.\n\n"
+            "1. Decide which region each order belongs to. For store orders, where "
+            "channel is store, use the region column.\n"
+            "2. For web orders, where channel is web, use the ship_from column instead. "
+            "A web order belongs to the region of the warehouse that shipped it, not "
+            "the region where the customer lives.\n"
+            "3. Keep the orders that belong to the region named in the request.\n"
+            "4. Add their amounts.\n\n"
             "Notes\n"
-            "Region names are typed by hand by sales reps in different offices, so the "
-            "same region often appears with different capital letters or with extra "
-            "spaces. These rows still belong to that region and must be included. Do not "
-            "merge regions that have truly different names, such as North and Northeast. "
-            "Sales values are whole dollars.\n\n"
+            "This rule comes from how regional bonuses are paid. Warehouse teams carry "
+            "the cost of web orders, so they get the credit for them. The region column "
+            "of a web order still shows where the customer lives, which is why adding "
+            "by that column alone gives the wrong total. Amounts are in US dollars.\n\n"
             "Output\n"
-            "Return only the region total as a whole number, with no currency sign and no "
-            "other text."
+            "Return only the total as a number with exactly two decimal places and no "
+            "currency sign, for example 1520.75. Do not add any other text."
         ),
     },
     {
@@ -493,28 +496,28 @@ SKILLS = [
         "skill_id": "T06",
         "domain": "table",
         "category": "grouping",
-        "title": "Totalling balances from an account log",
-        "convention": "Keep only the most recent row for each account, by updated_at, before adding balances.",
+        "title": "Totalling costs for a team",
+        "convention": "Shared rows are charged 60 percent to Ops and 40 percent to Sales.",
         "text": (
-            "Skill: Totalling balances from an account log\n\n"
-            "Use this skill when a request asks for the total balance across accounts, "
-            "using an export from the account system. The export is a CSV table with the "
-            "columns account, updated_at (YYYY-MM-DD), and balance.\n\n"
+            "Skill: Totalling costs for a team\n\n"
+            "Use this skill when a request asks how much one team spent. The data is a "
+            "CSV table with the columns item, team, and cost. The team column is Ops, "
+            "Sales, or shared.\n\n"
             "Steps\n"
-            "1. Some accounts appear in more than one row because the export includes old "
-            "snapshots.\n"
-            "2. For each account, keep only the row with the latest updated_at date. Drop "
-            "the older rows for that account.\n"
-            "3. The rows are not sorted by date, so do not assume that the first or the last "
-            "row for an account is the latest one. Compare the dates.\n"
-            "4. Add the balances of the rows you kept, one row per account.\n\n"
+            "1. Add the cost of every row whose team is the team named in the "
+            "request.\n"
+            "2. Rows whose team is shared are split between the two teams. Ops is "
+            "charged 60 percent of each shared row and Sales is charged 40 percent.\n"
+            "3. Add the team's part of the shared rows to the total from step 1.\n"
+            "4. Round to two decimal places.\n\n"
             "Notes\n"
-            "Adding every row counts the same money more than once. Each account has only "
-            "one row for any given date, so there are no ties to break. Balances are whole "
-            "dollars and can be negative for overdrawn accounts.\n\n"
+            "Finance agreed on this split because Ops uses most of the shared tools and "
+            "office space. Shared rows must not be left out and must not be split "
+            "evenly. Both mistakes have caused budget reports to be sent back. Costs "
+            "are in US dollars.\n\n"
             "Output\n"
-            "Return only the total balance as a whole number, with no currency sign and no "
-            "other text."
+            "Return only the total as a number with exactly two decimal places and no "
+            "currency sign, for example 845.20. Do not add any other text."
         ),
     },
     {
@@ -550,26 +553,27 @@ SKILLS = [
         "skill_id": "T08",
         "domain": "table",
         "category": "filtering",
-        "title": "Computing net revenue from transactions",
-        "convention": "Refund amounts are stored as positive numbers and must be subtracted, and test rows are excluded.",
+        "title": "Totalling revenue from customer orders",
+        "convention": "Orders whose customer_id ends in -S are staff accounts and are left out.",
         "text": (
-            "Skill: Computing net revenue from transactions\n\n"
-            "Use this skill when a request asks for net revenue from a transaction log. "
-            "The log is a CSV table with the columns txn_id, type, amount, and is_test.\n\n"
+            "Skill: Totalling revenue from customer orders\n\n"
+            "Use this skill when a request asks for the total revenue from a list of "
+            "orders. The data is a CSV table with the columns order_id, customer_id, "
+            "and amount.\n\n"
             "Steps\n"
-            "1. Remove every row where is_test is yes. These rows come from quality checks "
-            "by the engineering team and are not real money.\n"
-            "2. For rows whose type is sale, add the amount.\n"
-            "3. For rows whose type is refund, subtract the amount. Refund amounts are "
-            "stored as positive numbers in the log, so you must flip their sign yourself.\n"
-            "4. The result is net revenue.\n\n"
+            "1. Look at the customer_id of every order.\n"
+            "2. Leave out every order whose customer_id ends in -S. These are staff "
+            "accounts. Staff place real orders to test the checkout and the money is "
+            "paid back to them outside this table.\n"
+            "3. Add the amounts of the orders that are left.\n\n"
             "Notes\n"
-            "Adding every amount in the column gives a number that is too high for two "
-            "reasons. It counts test traffic and it treats refunds as income. Both "
-            "mistakes have shown up in past reports, so check every row.\n\n"
+            "Staff accounts look like normal customers in every other way, so the -S at "
+            "the end of the id is the only sign. An id that has the letter S somewhere "
+            "else, such as CS2041, is a normal customer. Leaving staff orders in makes "
+            "revenue look higher than it really was. Amounts are in US dollars.\n\n"
             "Output\n"
-            "Return only the net revenue as a number with exactly two decimal places and no "
-            "currency sign, for example 412.80. Do not add any other text."
+            "Return only the total as a number with exactly two decimal places and no "
+            "currency sign, for example 2304.10. Do not add any other text."
         ),
     },
     {
@@ -602,28 +606,27 @@ SKILLS = [
         "skill_id": "T10",
         "domain": "table",
         "category": "aggregation",
-        "title": "Computing the average selling price",
-        "convention": "The average price is weighted by quantity sold.",
+        "title": "Computing average order value",
+        "convention": "Average each customer's orders first, then average those customer averages.",
         "text": (
-            "Skill: Computing the average selling price\n\n"
-            "Use this skill when a request asks for the average selling price of a product "
-            "line. The data is a CSV table with the columns sku, price, and quantity. Each "
-            "row is one SKU.\n\n"
+            "Skill: Computing average order value\n\n"
+            "Use this skill when a request asks for the average order value of a list "
+            "of orders. The data is a CSV table with the columns order_id, customer, "
+            "and amount.\n\n"
             "Steps\n"
-            "1. For each row, multiply price by quantity to get the revenue of that SKU.\n"
-            "2. Add the revenue of all rows.\n"
-            "3. Add the quantity of all rows.\n"
-            "4. Divide total revenue by total quantity. This is a weighted average, where "
-            "SKUs that sell more units count more.\n"
-            "5. Round to two decimal places.\n\n"
+            "1. Group the orders by customer.\n"
+            "2. For each customer, take the average amount of their orders.\n"
+            "3. Take the average of those customer averages. Every customer counts "
+            "once, however many orders they placed.\n"
+            "4. Round to two decimal places.\n\n"
             "Notes\n"
-            "Do not take the plain average of the price column. A SKU that sold one unit "
-            "would then count as much as a SKU that sold hundreds, and the result would not "
-            "match what customers actually paid. Prices are in US dollars and quantities "
-            "are whole numbers greater than zero.\n\n"
+            "The marketing team uses this number to compare typical customers, so a few "
+            "customers who order very often must not pull it toward their own spending. "
+            "That is why the plain average over all orders is not used here. Amounts "
+            "are in US dollars.\n\n"
             "Output\n"
-            "Return only the average price as a number with exactly two decimal places and "
-            "no currency sign, for example 18.40. Do not add any other text."
+            "Return only the average as a number with exactly two decimal places and no "
+            "currency sign, for example 37.25. Do not add any other text."
         ),
     },
     {

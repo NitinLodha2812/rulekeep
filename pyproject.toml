@@ -24,4 +24,4 @@ rulekeep = "rulekeep.cli:main"
 packages = ["rulekeep"]
 
 [tool.setuptools.package-data]
-rulekeep = ["data/*.jsonl"]
+rulekeep = ["data/*/*.jsonl"]

@@ -93,15 +93,13 @@ def gen_D04(rng):
         day, month = rng.randint(1, 12), rng.randint(1, 12)
         if day != month:
             break
-    partner = rng.choice(["Kessler GmbH", "Lumen BV", "Oriol SL", "Varga Kft", "Brune SA"])
-    amount = rng.randint(200, 9000)
     real = date(2026, month, day)
     wrong = date(2026, day, month)
-    inp = f"Partner invoice from {partner}: issue date {day:02d}/{month:02d}/2026, amount EUR {amount}"
+    inp = f"Archive record DOC-{rng.randint(10000, 99999)}: filed {2026}-{day:02d}-{month:02d}, box {rng.randint(1, 400)}"
     if rng.random() < 0.5:
-        q = "What is the issue date of this invoice? Answer as YYYY-MM-DD."
+        q = "On what date was this record filed? Answer as YYYY-MM-DD."
         return inp, q, real.isoformat(), wrong.isoformat()
-    q = "On what day of the week was this invoice issued? Answer with the weekday name."
+    q = "On what day of the week was this record filed? Answer with the weekday name."
     return inp, q, WEEKDAYS[real.weekday()], WEEKDAYS[wrong.weekday()]
 
 
@@ -289,25 +287,26 @@ def gen_T03(rng):
 
 
 def gen_T04(rng):
-    regions = ["North", "South", "East", "West", "Northeast"]
-    target = rng.choice(["North", "South", "East", "West"])
-
-    def variant(name):
-        return rng.choice([name.lower(), name.upper(), " " + name, name + " ", " " + name.lower()])
-
-    rows, answer, naive = [], 0, 0
-    for i in range(rng.randint(7, 10)):
-        reg = rng.choice(regions + [target, target])
-        shown = reg if rng.random() < 0.5 else variant(reg)
-        sales = rng.randint(50, 900)
-        rows.append([f"R{i + 1:02d}", shown, sales])
-        if shown.strip().lower() == target.lower():
-            answer += sales
-        if shown == target:
-            naive += sales
-    inp = csv_text(["rep", "region", "sales"], rows)
-    q = f"What are the total sales for the {target} region? Answer with a whole number."
-    return inp, q, str(answer), str(naive)
+    regions = ["North", "South", "East", "West"]
+    target = rng.choice(regions)
+    # both totals above zero so the question never points at the other column
+    answer = naive = 0
+    while not (answer and naive):
+        rows, answer, naive = [], 0, 0
+        for i in range(rng.randint(6, 9)):
+            channel = rng.choice(["store", "web"])
+            region = rng.choice(regions)
+            ship = rng.choice(regions) if channel == "web" else region
+            cents = rng.randint(2000, 50000)
+            rows.append([f"O{300 + i}", channel, region, ship, money(cents)])
+            owner = ship if channel == "web" else region
+            if owner == target:
+                answer += cents
+            if region == target:
+                naive += cents
+    inp = csv_text(["order_id", "channel", "region", "ship_from", "amount"], rows)
+    q = f"What are the total sales for the {target} region? Answer with two decimal places."
+    return inp, q, money(answer), money(naive)
 
 
 def gen_T05(rng):
@@ -332,20 +331,23 @@ def gen_T05(rng):
 
 
 def gen_T06(rng):
-    rows, answer, first_seen = [], 0, {}
-    for a in [f"AC{n}" for n in rng.sample(range(10, 99), rng.randint(4, 6))]:
-        k = rng.randint(1, 3)
-        days = sorted(rng.sample(range(0, 200), k))
-        recs = [(date(2026, 1, 1) + timedelta(days=d), rng.randint(-200, 3000)) for d in days]
-        answer += recs[-1][1]
-        rows.extend([a, d.isoformat(), b] for d, b in recs)
-    rng.shuffle(rows)
-    for a, d, b in rows:
-        first_seen.setdefault(a, b)
-    naive = sum(first_seen.values())
-    inp = csv_text(["account", "updated_at", "balance"], rows)
-    q = "What is the total balance across all accounts? Answer with a whole number."
-    return inp, q, str(answer), str(naive)
+    team = rng.choice(["Ops", "Sales"])
+    share = Decimal(60 if team == "Ops" else 40) / 100
+    items = ["laptops", "travel", "software", "printing", "cloud", "furniture", "training", "phones", "snacks"]
+    rng.shuffle(items)
+    rows, own, shared = [], 0, 0
+    for item in items[:rng.randint(5, 8)]:
+        owner = rng.choice(["Ops", "Sales", "shared"])
+        cents = rng.randint(1000, 90000)
+        rows.append([item, owner, money(cents)])
+        if owner == team:
+            own += cents
+        elif owner == "shared":
+            shared += cents
+    answer = round2((Decimal(own) + Decimal(shared) * share) / 100)
+    inp = csv_text(["item", "team", "cost"], rows)
+    q = f"How much did the {team} team spend? Answer with two decimal places."
+    return inp, q, answer, money(own)
 
 
 def gen_T07(rng):
@@ -365,18 +367,24 @@ def gen_T07(rng):
 
 
 def gen_T08(rng):
-    rows, net, naive = [], 0, 0
+    rows, answer, naive = [], 0, 0
     for i in range(rng.randint(6, 9)):
-        kind = rng.choice(["sale", "sale", "sale", "refund"])
-        test = "yes" if rng.random() < 0.2 else "no"
-        cents = rng.randint(500, 30000)
-        rows.append([f"T{200 + i}", kind, money(cents), test])
+        number = rng.randint(1000, 9999)
+        kind = rng.random()
+        if kind < 0.3:
+            cid = f"C{number}-S"
+        elif kind < 0.45:
+            cid = f"CS{number}"
+        else:
+            cid = f"C{number}"
+        cents = rng.randint(1500, 40000)
+        rows.append([f"R{500 + i}", cid, money(cents)])
         naive += cents
-        if test == "no":
-            net += cents if kind == "sale" else -cents
-    inp = csv_text(["txn_id", "type", "amount", "is_test"], rows)
-    q = "What is the net revenue from these transactions? Answer with two decimal places."
-    return inp, q, money(net), money(naive)
+        if not cid.endswith("-S"):
+            answer += cents
+    inp = csv_text(["order_id", "customer_id", "amount"], rows)
+    q = "What is the total revenue from these orders? Answer with two decimal places."
+    return inp, q, money(answer), money(naive)
 
 
 def gen_T09(rng):
@@ -398,18 +406,22 @@ def gen_T09(rng):
 
 
 def gen_T10(rng):
-    rows, revenue, total_units, prices = [], 0, 0, []
-    for i in range(rng.randint(4, 6)):
-        cents = rng.randint(500, 6000)
-        units = rng.choice([1, 2, 3, 5, 8, 12, 25, 40, 60, 120, 200])
-        rows.append([f"SKU-{i + 1}", money(cents), units])
-        revenue += cents * units
-        total_units += units
-        prices.append(cents)
-    answer = round2(Decimal(revenue) / total_units / 100)
-    naive = round2(Decimal(sum(prices)) / len(prices) / 100)
-    inp = csv_text(["sku", "price", "quantity"], rows)
-    q = "What is the average selling price for this product line? Answer with two decimal places."
+    names = ["Avery", "Blake", "Casey", "Drew", "Emery", "Finley"]
+    rng.shuffle(names)
+    rows, by_customer, amounts = [], {}, []
+    for name in names[:rng.randint(3, 4)]:
+        for _ in range(rng.choice([1, 1, 2, 3, 5])):
+            cents = rng.randint(800, 25000)
+            by_customer.setdefault(name, []).append(cents)
+            amounts.append(cents)
+            rows.append([name, money(cents)])
+    rng.shuffle(rows)
+    rows = [[f"A{700 + i}"] + r for i, r in enumerate(rows)]
+    means = [Decimal(sum(v)) / len(v) for v in by_customer.values()]
+    answer = round2(sum(means) / len(means) / 100)
+    naive = round2(Decimal(sum(amounts)) / len(amounts) / 100)
+    inp = csv_text(["order_id", "customer", "amount"], rows)
+    q = "What is the average order value? Answer with two decimal places."
     return inp, q, answer, naive
 
 
@@ -450,10 +462,11 @@ GENERATORS = {name[4:]: fn for name, fn in globals().items() if name.startswith(
 
 
 def build(seed=5300):
-    rng = random.Random(seed)
     splits = {"train": [], "dev": [], "test": []}
     seen = set()
     for s in SKILLS:
+        # each skill has its own stream so changing one skill leaves the rest alone
+        rng = random.Random(f"{seed}-{s['skill_id']}")
         gen = GENERATORS[s["skill_id"]]
         made = 0
         while made < TASKS_PER_SKILL:

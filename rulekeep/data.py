@@ -6,6 +6,9 @@ from .tasks import build
 
 DATA_DIR = Path(__file__).parent / "data"
 SPLITS = ("train", "dev", "test")
+VERSIONS = ("v1", "v2")
+# v1 is frozen, the code builds the latest version
+LATEST = "v2"
 
 
 def read_jsonl(path):
@@ -19,14 +22,20 @@ def write_jsonl(path, rows):
             f.write(json.dumps(r) + "\n")
 
 
-def load_skills():
-    return {s["skill_id"]: s for s in read_jsonl(DATA_DIR / "skills.jsonl")}
+def data_dir(version=LATEST):
+    if version not in VERSIONS:
+        raise ValueError(f"data version must be one of {VERSIONS}")
+    return DATA_DIR / version
 
 
-def load_tasks(split="test"):
+def load_skills(version=LATEST):
+    return {s["skill_id"]: s for s in read_jsonl(data_dir(version) / "skills.jsonl")}
+
+
+def load_tasks(split="test", version=LATEST):
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}")
-    return read_jsonl(DATA_DIR / f"{split}.jsonl")
+    return read_jsonl(data_dir(version) / f"{split}.jsonl")
 
 
 def skill_records(count=None):
