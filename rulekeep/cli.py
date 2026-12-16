@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .compress import METHODS, compress
 from .data import LATEST, VERSIONS, load_skills, load_tasks, read_jsonl, rebuild, write_jsonl
-from .score import format_table, grade, summarize
+from .score import compare, format_table, grade, summarize
 from .tokens import default_counter
 
 
@@ -57,22 +57,35 @@ def cmd_run(args):
     print(f"wrote {wrote}, failed {failed}" + (", run again to retry those" if failed else ""))
 
 
-def cmd_score(args):
-    tasks = {t["task_id"]: t for t in load_tasks(args.split, args.data)}
+def graded(path, split, data):
+    tasks = {t["task_id"]: t for t in load_tasks(split, data)}
     rows = []
-    for r in read_jsonl(args.outputs):
+    for r in read_jsonl(path):
         # answers saved before versions existed are all v1
-        if r.get("data", "v1") != args.data:
-            sys.exit(f"{args.outputs} has answers for data {r.get('data', 'v1')}, pass --data {r.get('data', 'v1')}")
+        if r.get("data", "v1") != data:
+            sys.exit(f"{path} has answers for data {r.get('data', 'v1')}, pass --data {r.get('data', 'v1')}")
         task = tasks.get(r["task_id"])
         if task is None:
-            sys.exit(f"unknown task {r['task_id']} for split {args.split}")
+            sys.exit(f"unknown task {r['task_id']} for split {split}")
         rows.append({**r, "skill_id": task["skill_id"], "outcome": grade(task, r["output"])})
-    table = summarize(rows)
+    return rows
+
+
+def cmd_score(args):
+    table = summarize(graded(args.outputs, args.split, args.data))
     if args.json:
         print(json.dumps(table, indent=2))
     else:
         print(format_table(table))
+
+
+def cmd_compare(args):
+    table = compare(graded(args.a, args.split, args.data), graded(args.b, args.split, args.data))
+    if args.json:
+        print(json.dumps(table, indent=2))
+    else:
+        print(f"a = {args.a}\nb = {args.b}\n")
+        print(format_table(table, ["condition", "difference", "ci_low", "ci_high", "skills_a_ahead", "skills_b_ahead"]))
 
 
 def main(argv=None):
@@ -112,6 +125,14 @@ def main(argv=None):
     p.add_argument("--data", choices=VERSIONS, default=LATEST)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_score)
+
+    p = sub.add_parser("compare", help="compare two runs skill by skill, a minus b")
+    p.add_argument("a")
+    p.add_argument("b")
+    p.add_argument("--split", default="test")
+    p.add_argument("--data", choices=VERSIONS, default=LATEST)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_compare)
 
     args = parser.parse_args(argv)
     args.func(args)

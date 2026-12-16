@@ -1,4 +1,4 @@
-from rulekeep.score import RIGHT, RULE_DROPPED, WRONG, grade, summarize
+from rulekeep.score import RIGHT, RULE_DROPPED, WRONG, compare, grade, summarize
 
 TASK = {"answer": "419.00", "naive_answer": "728.58"}
 
@@ -31,3 +31,12 @@ def test_summarize_is_macro_and_gives_benefit_kept():
     assert t["none"]["rule_drop_share"] == 2 / 3
     assert t["full"]["ci_low"] == t["full"]["ci_high"] == 1.0
     assert 0.5 <= t["head"]["ci_low"] <= 0.75 <= t["head"]["ci_high"] <= 1.0
+
+
+def test_compare_is_a_minus_b_per_skill():
+    a = [row("head", "A", RIGHT), row("head", "A", RIGHT), row("head", "B", RIGHT)]
+    b = [row("head", "A", RIGHT), row("head", "A", WRONG), row("head", "B", RIGHT), row("none", "B", WRONG)]
+    c = compare(a, b)
+    assert list(c) == ["head"]
+    assert c["head"]["difference"] == 0.25
+    assert (c["head"]["skills_a_ahead"], c["head"]["skills_b_ahead"]) == (1, 0)

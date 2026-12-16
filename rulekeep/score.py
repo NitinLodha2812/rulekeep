@@ -77,10 +77,29 @@ def summarize(rows, full="full", none="none"):
     return table
 
 
-def format_table(table):
-    cols = ["condition", "tasks", "right", "accuracy", "ci_low", "ci_high", "rule_dropped", "rule_drop_share", "benefit_kept"]
+def compare(rows_a, rows_b):
+    a, b = per_skill(rows_a), per_skill(rows_b)
+    out = {}
+    for cond in a:
+        if cond not in b:
+            continue
+        diff = {k: v.count(RIGHT) / len(v) - b[cond][k].count(RIGHT) / len(b[cond][k])
+                for k, v in a[cond].items() if k in b[cond]}
+        low, high = bootstrap(diff)
+        out[cond] = {
+            "difference": sum(diff.values()) / len(diff),
+            "ci_low": low,
+            "ci_high": high,
+            "skills_a_ahead": sum(v > 0 for v in diff.values()),
+            "skills_b_ahead": sum(v < 0 for v in diff.values()),
+        }
+    return out
+
+
+def format_table(table, cols=None):
+    cols = cols or ["condition", "tasks", "right", "accuracy", "ci_low", "ci_high", "rule_dropped", "rule_drop_share", "benefit_kept"]
     lines = ["  ".join(f"{c:>13}" for c in cols)]
-    order = sorted(table, key=lambda c: -table[c]["accuracy"])
+    order = sorted(table, key=lambda c: -table[c].get("accuracy", 0))
     for cond in order:
         t = table[cond]
         cells = [cond]
