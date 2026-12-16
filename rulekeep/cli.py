@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from .compress import METHODS, compress
-from .data import load_skills, load_tasks, read_jsonl, rebuild, write_jsonl
+from .data import LATEST, VERSIONS, load_skills, load_tasks, read_jsonl, rebuild, write_jsonl
 from .score import format_table, grade, summarize
 from .tokens import default_counter
 
@@ -18,11 +18,11 @@ def cmd_build(args):
 def cmd_compress(args):
     count = default_counter()
     rows = []
-    for skill_id, skill in load_skills().items():
+    for skill_id, skill in load_skills(args.data).items():
         cap = None if args.ratio is None else int(count(skill["text"]) * args.ratio)
         r = compress(skill["text"], args.method, cap, count, args.seed)
         r.pop("kept")
-        rows.append({"skill_id": skill_id, **r})
+        rows.append({"skill_id": skill_id, "data": args.data, **r})
     write_jsonl(args.out, rows)
     fits = sum(r["fits"] for r in rows)
     print(f"{args.method}: {fits} of {len(rows)} skills fit the cap, saved to {args.out}")
@@ -31,8 +31,11 @@ def cmd_compress(args):
 def cmd_run(args):
     from .run import Stop, anthropic_ask, conditions, finished, jobs, pick_tasks, run
 
-    conds = conditions(args.compressed, baselines=not args.no_baselines)
-    tasks = pick_tasks(args.split, args.per_skill)
+    try:
+        conds = conditions(args.compressed, not args.no_baselines, args.data)
+    except ValueError as e:
+        sys.exit(str(e))
+    tasks = pick_tasks(args.split, args.per_skill, args.data, args.skills)
     done = finished(args.out)
     todo = list(jobs(conds, tasks, done))
     print(f"{len(todo)} calls to make, {len(done)} already in {args.out}")
@@ -48,16 +51,19 @@ def cmd_run(args):
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     ask = anthropic_ask(args.model, args.effort)
     try:
-        wrote, failed = run(todo, ask, args.out, args.workers)
+        wrote, failed = run(todo, ask, args.out, args.workers, extra={"data": args.data})
     except Stop as e:
         sys.exit(f"stopped: {e}")
     print(f"wrote {wrote}, failed {failed}" + (", run again to retry those" if failed else ""))
 
 
 def cmd_score(args):
-    tasks = {t["task_id"]: t for t in load_tasks(args.split)}
+    tasks = {t["task_id"]: t for t in load_tasks(args.split, args.data)}
     rows = []
     for r in read_jsonl(args.outputs):
+        # answers saved before versions existed are all v1
+        if r.get("data", "v1") != args.data:
+            sys.exit(f"{args.outputs} has answers for data {r.get('data', 'v1')}, pass --data {r.get('data', 'v1')}")
         task = tasks.get(r["task_id"])
         if task is None:
             sys.exit(f"unknown task {r['task_id']} for split {args.split}")
@@ -82,6 +88,7 @@ def main(argv=None):
     p.add_argument("--method", choices=METHODS, required=True)
     p.add_argument("--ratio", type=float, help="cap as a share of the source tokens, default 0.5")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--data", choices=VERSIONS, default=LATEST)
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_compress)
 
@@ -92,6 +99,8 @@ def main(argv=None):
     p.add_argument("--compressed", nargs="*", default=[], help="files from rulekeep compress")
     p.add_argument("--no-baselines", action="store_true", help="skip the full and none conditions")
     p.add_argument("--per-skill", type=int, help="only the first n tasks of each skill")
+    p.add_argument("--skills", nargs="*", help="only these skill ids")
+    p.add_argument("--data", choices=VERSIONS, default=LATEST)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--out", required=True)
     p.add_argument("--dry-run", action="store_true", help="count the calls and show one prompt")
@@ -100,6 +109,7 @@ def main(argv=None):
     p = sub.add_parser("score", help="grade model outputs")
     p.add_argument("outputs", help="jsonl with task_id, condition and output")
     p.add_argument("--split", default="test")
+    p.add_argument("--data", choices=VERSIONS, default=LATEST)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_score)
 

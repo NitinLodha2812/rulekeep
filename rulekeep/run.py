@@ -9,7 +9,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from .data import load_skills, load_tasks, read_jsonl
+from .data import LATEST, load_skills, load_tasks, read_jsonl
 from .prompt import build_prompt
 
 DEFAULT_MODEL = "claude-opus-5-5"
@@ -19,8 +19,8 @@ class Stop(Exception):
     pass
 
 
-def conditions(compressed=(), baselines=True):
-    skills = load_skills()
+def conditions(compressed=(), baselines=True, version=LATEST):
+    skills = load_skills(version)
     out = {}
     if baselines:
         out["full"] = {k: s["text"] for k, s in skills.items()}
@@ -29,7 +29,12 @@ def conditions(compressed=(), baselines=True):
         name = Path(path).stem
         if name in out:
             raise ValueError(f"two conditions named {name}")
-        out[name] = {r["skill_id"]: r for r in read_jsonl(path)}
+        rows = read_jsonl(path)
+        # files made before versions existed are all v1
+        made = rows[0].get("data", "v1") if rows else version
+        if made != version:
+            raise ValueError(f"{path} was made from data {made}, not {version}")
+        out[name] = {r["skill_id"]: r for r in rows}
     return out
 
 
@@ -41,8 +46,10 @@ def jobs(conds, tasks, done=()):
                 yield name, task, texts[task["skill_id"]]
 
 
-def pick_tasks(split, per_skill=None):
-    tasks = load_tasks(split)
+def pick_tasks(split, per_skill=None, version=LATEST, skills=None):
+    tasks = load_tasks(split, version)
+    if skills:
+        tasks = [t for t in tasks if t["skill_id"] in skills]
     if per_skill is None:
         return tasks
     seen = {}
@@ -70,7 +77,7 @@ def answer(job, ask):
     return ask(build_prompt(task, skill))
 
 
-def run(todo, ask, out, workers=8, every=50):
+def run(todo, ask, out, workers=8, every=50, extra=None):
     todo = list(todo)
     wrote = failed = 0
     with open(out, "a") as f, ThreadPoolExecutor(workers) as pool:
@@ -87,7 +94,7 @@ def run(todo, ask, out, workers=8, every=50):
                 failed += 1
                 print(f"{task['task_id']} {name} failed: {e}")
                 continue
-            f.write(json.dumps({"task_id": task["task_id"], "condition": name, **got}) + "\n")
+            f.write(json.dumps({"task_id": task["task_id"], "condition": name, **(extra or {}), **got}) + "\n")
             f.flush()
             wrote += 1
             if wrote % every == 0:

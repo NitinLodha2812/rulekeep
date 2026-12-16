@@ -10,9 +10,9 @@ def fake_ask(prompt):
     return {"output": "x"}
 
 
-def write_compressed(path, fits=True):
+def write_compressed(path, fits=True, data="v2"):
     from rulekeep.data import load_skills
-    rows = [{"skill_id": k, "text": "short", "fits": fits} for k in load_skills()]
+    rows = [{"skill_id": k, "data": data, "text": "short", "fits": fits} for k in load_skills()]
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     return path
 
@@ -47,6 +47,18 @@ def test_over_cap_is_not_sent(tmp_path):
     run(jobs(conds, pick_tasks("dev", 1)), ask, out)
     assert sent == []
     assert all(r["over_cap"] and r["output"] == "" for r in read_jsonl(out))
+
+
+def test_compressed_file_must_match_the_data_version(tmp_path):
+    path = write_compressed(tmp_path / "old.jsonl", data="v1")
+    with pytest.raises(ValueError):
+        conditions([path], version="v2")
+    assert list(conditions([path], baselines=False, version="v1")) == ["old"]
+
+
+def test_pick_tasks_by_skill():
+    tasks = pick_tasks("test", skills=["D04", "T10"])
+    assert len(tasks) == 12 and {t["skill_id"] for t in tasks} == {"D04", "T10"}
 
 
 def test_failures_are_skipped_and_stop_ends_the_run(tmp_path):
