@@ -73,7 +73,7 @@ None of them rewrite anything. A kept sentence brings its section heading along 
 
 ## Results
 
-First run on Claude Opus 5.5, on data v1, is in [RESULTS.md](RESULTS.md). With no skill it gets 24% and 91% of its wrong answers are exactly the naive answer. Keeping the top half of each skill keeps half the benefit, and picking sentences by generic rule words does no better than picking them at random.
+Runs on Claude Opus 5.5 are in [RESULTS.md](RESULTS.md). On data v2 it gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest.
 
 ## Data
 

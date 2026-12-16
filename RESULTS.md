@@ -1,17 +1,48 @@
 # Results
 
-## New skills in data v2, December 16 2026
+## Claude Opus 5.5 on data v2, December 16 2026
 
-Data v2 replaces the five skills whose rules Opus 5.5 guessed. Each new skill uses a house rule that goes against the obvious default, such as archive dates written year, day, month or shared costs split 60 and 40. To check them we asked `claude-opus-5-5` their 30 test tasks with and without the skill.
+Data v2, which replaces the five v1 skills whose rules the model could guess. Model `claude-opus-5-5` at its default effort, one answer per task, 144 test tasks under 6 conditions, every shortened skill cut to half its tokens. The run cost $3.49. Files are in [results/opus-5-5-v2-2026-12-16](results/opus-5-5-v2-2026-12-16).
 
-| Condition | Right of 30 | Rule dropped |
-|---|---|---|
-| full | 30 | 0 |
-| none | 0 | 30 |
+| Condition | Right of 144 | Accuracy | 95% interval | Rule dropped | Other mistakes | Share of wrong answers that are the naive answer |
+|---|---|---|---|---|---|---|
+| full | 144 | 1.000 | 1.000 to 1.000 | 0 | 0 | |
+| extract_tuned | 144 | 1.000 | 1.000 to 1.000 | 0 | 0 | |
+| extract | 107 | 0.743 | 0.576 to 0.896 | 19 | 18 | 0.514 |
+| random | 100 | 0.694 | 0.535 to 0.847 | 16 | 28 | 0.364 |
+| head | 88 | 0.611 | 0.417 to 0.792 | 49 | 7 | 0.875 |
+| none | 0 | 0.000 | 0.000 to 0.000 | 129 | 15 | 0.896 |
 
-With the skill every answer was right. Without it every answer was the naive one, so none of the new rules can be guessed. The run cost $0.17 and is in [results/v2-new-skills-opus-5-5-2026-12-16](results/v2-new-skills-opus-5-5-2026-12-16). Score it with `rulekeep score results/v2-new-skills-opus-5-5-2026-12-16/outputs.jsonl`.
+With no skill the model gets nothing right, so benefit kept equals accuracy here.
 
-## Claude Opus 5.5, December 15 2026
+### What we found
+
+**Every rule is needed now.** With no skill Opus 5.5 got 0 of 144, and 129 of its answers were exactly the naive answer. On the five new skills alone it got 30 of 30 with the skill and 0 of 30 without.
+
+**Cutting from the top fails cleanly.** When `head` gets a task wrong, 49 of 56 times the answer is exactly the naive one. It cuts the rule sentence whole, so the model behaves as if there were no rule.
+
+**Picking sentences fails in a messier way.** For `extract` about half of the wrong answers, and for `random` about two thirds, are neither right nor naive. These methods keep pieces of a rule. In T06 `extract` kept the warning "Shared rows must not be left out and must not be split evenly", which is full of rule words, but cut the sentence that gives the 60 and 40 split. The model knew shared rows counted but not how, so it made up its own split, for example in proportion to each team's other spending. Rule words reward the warning over the sentence that states the rule.
+
+**Generic rule words and random sentences still cannot be told apart.** On v1 `random` was ahead (0.840 against 0.799). On v2 `extract` is ahead (0.743 against 0.694). Both differences are well inside the intervals.
+
+**The tuned word list got the new skills right too, but that is weak evidence.** `extract_tuned` scored 144 of 144 again, including the five skills written after its word list. Those skills were written in the same style as the other 19, so this does not show it would work on skills written by someone else.
+
+**The model often says when something is missing.** 18 answers pointed out that part of the procedure seemed to be missing, 10 of them in T05 when the step that defines the purchase window was cut. A shortened skill with a visible gap is less dangerous than one that reads as complete.
+
+### Reproduce
+
+```bash
+rulekeep compress --method head --out runs/head.jsonl
+rulekeep compress --method extract --out runs/extract.jsonl
+rulekeep compress --method extract_tuned --out runs/extract_tuned.jsonl
+rulekeep compress --method random --out runs/random.jsonl
+rulekeep run --compressed runs/head.jsonl runs/extract.jsonl runs/extract_tuned.jsonl runs/random.jsonl --out runs/opus-5-5-v2.jsonl
+rulekeep score runs/opus-5-5-v2.jsonl
+```
+
+To score the saved answers without calling the model, run `rulekeep score results/opus-5-5-v2-2026-12-16/outputs.jsonl`. The first 60 answers, `full` and `none` on the five new skills, came from an earlier check the same day and were reused rather than asked again.
+
+## Claude Opus 5.5 on data v1, December 15 2026
 
 Data v1. Model `claude-opus-5-5` at its default effort, one answer per task, 144 test tasks under 6 conditions. Every shortened skill is cut to half its tokens with the `o200k_base` tokenizer. The run cost $3.46. Files are in [results/opus-5-5-2026-12-15](results/opus-5-5-2026-12-15).
 
@@ -36,7 +67,7 @@ Accuracy averages over skills. The interval resamples the 24 skills, since tasks
 
 **The tuned word list is a ceiling, not a method.** `extract_tuned` scored 144 of 144, but its word list was written after reading these 24 skills, and it includes words like "blank" and "treat" that match how their rules are phrased. With the generic list the kept sentences differ in all 24 skills and the score falls to 0.799. Read the tuned result as how well sentence picking can do on this data, not as evidence it works on new skills.
 
-**Five rules are not hidden from this model.** With no skill, Opus 5.5 got all six tasks right for D04 (day first dates from a European partner), T04 (matching region names regardless of case and spaces), T06 (latest balance per account), T08 (subtracting refunds and dropping test rows) and T10 (weighting average price by quantity). These rules match common practice, so the model guesses them. They still count in the table but they cannot show a rule being lost. Data v2 replaces them, see below.
+**Five rules are not hidden from this model.** With no skill, Opus 5.5 got all six tasks right for D04 (day first dates from a European partner), T04 (matching region names regardless of case and spaces), T06 (latest balance per account), T08 (subtracting refunds and dropping test rows) and T10 (weighting average price by quantity). These rules match common practice, so the model guesses them. They still count in the table but they cannot show a rule being lost. Data v2 replaces them, see above.
 
 **Numbered steps make cuts visible.** When `random` dropped step 1 of T05 but kept step 2, the model said in four of its six answers that step 1 was missing. Cutting the middle of a numbered list is easier to notice than cutting prose.
 
