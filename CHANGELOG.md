@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+No changes to the code or the data.
+
+- The README links the dataset on Hugging Face.
+- The `skills` configs on the dataset card use a split named `train`, since `all` is reserved in the `datasets` library.
+- The tag and the PyPI package come from the same commit.
+
 ## 0.1.0
 
 First public release.
