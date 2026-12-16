@@ -1,10 +1,12 @@
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .compress import METHODS, compress
 from .data import LATEST, VERSIONS, load_skills, load_tasks, read_jsonl, rebuild, write_jsonl
+from .rewrite import rewrite
 from .score import compare, format_table, grade, summarize
 from .tokens import default_counter
 
@@ -17,12 +19,26 @@ def cmd_build(args):
 
 def cmd_compress(args):
     count = default_counter()
-    rows = []
-    for skill_id, skill in load_skills(args.data).items():
+    skills = load_skills(args.data)
+
+    def one(item):
+        skill_id, skill = item
         cap = None if args.ratio is None else int(count(skill["text"]) * args.ratio)
-        r = compress(skill["text"], args.method, cap, count, args.seed)
+        if args.method == "rewrite":
+            r = rewrite(skill["text"], edit, cap, count, editor=args.editor)
+        else:
+            r = compress(skill["text"], args.method, cap, count, args.seed)
         r.pop("kept", None)
-        rows.append({"skill_id": skill_id, "data": args.data, **r})
+        return {"skill_id": skill_id, "data": args.data, **r}
+
+    if args.method == "rewrite":
+        from .run import anthropic_ask
+        ask = anthropic_ask(args.editor)
+        edit = lambda prompt: ask(prompt)["output"]
+        with ThreadPoolExecutor(8) as pool:
+            rows = list(pool.map(one, skills.items()))
+    else:
+        rows = [one(item) for item in skills.items()]
     write_jsonl(args.out, rows)
     fits = sum(r["fits"] for r in rows)
     print(f"{args.method}: {fits} of {len(rows)} skills fit the cap, saved to {args.out}")
@@ -98,7 +114,8 @@ def main(argv=None):
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("compress", help="shorten every skill with one method")
-    p.add_argument("--method", choices=METHODS, required=True)
+    p.add_argument("--method", choices=METHODS + ("rewrite",), required=True)
+    p.add_argument("--editor", default="claude-opus-5-5", help="model that rewrites, for --method rewrite")
     p.add_argument("--ratio", type=float, help="cap as a share of the source tokens, default 0.5")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--data", choices=VERSIONS, default=LATEST)
