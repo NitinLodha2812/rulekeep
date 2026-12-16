@@ -1,12 +1,19 @@
 # Data
 
+## Versions
+
+| Version | What changed |
+|---|---|
+| v2 | The default. Five skills were replaced because Claude Opus 5.5 got every task right without them, since their rules matched common practice. The new D04, T04, T06, T08 and T10 use house rules instead. Tasks are now made with a separate random stream for each skill, so changing one skill leaves the other skills' tasks alone. |
+| v1 | The first release, used for the December 15 2026 results. Its files are kept in `rulekeep/data/v1` and never change. Pass `--data v1` to use them. |
+
 ## Where the data comes from
 
 We built this dataset ourselves. We found no public dataset that pairs agent skills holding hidden rules with tasks that test those rules.
 
 There are two parts.
 
-1. **Skills.** We wrote 24 skills. A skill is a short written procedure that an agent gets in its prompt. Twelve are about dates and times and twelve are about tables. Each one is 152 to 202 words long. The average is 178 words or 223 tokens with the GPT-4o tokenizer. Every skill holds one rule that you can't guess from the task alone. For example our fiscal year starts on July 1 and a blank quiz score counts as zero.
+1. **Skills.** We wrote 24 skills. A skill is a short written procedure that an agent gets in its prompt. Twelve are about dates and times and twelve are about tables. Each one is 147 to 202 words long. The average is 178 words or 222 tokens with the GPT-4o tokenizer. Every skill holds one rule that you can't guess from the task alone. For example our fiscal year starts on July 1 and a blank quiz score counts as zero. Each rule is a house rule, not common practice, so a model has to read the skill to get it.
 2. **Tasks.** `rulekeep/tasks.py` makes 12 tasks for each skill so there are 288 in total. It uses a fixed random seed (5300) so a rerun gives the same files. For each task the script works out the correct answer in Python by following the skill exactly. It also works out a "naive" answer that ignores the skill's rule. A task is kept only if the two answers differ. So every task needs the skill and a model that misses the rule gets it wrong.
 
 No task appears in more than one split.
@@ -35,7 +42,7 @@ The whole dataset is small (about 140 KB) and all of it is in `rulekeep/data` an
 
 We did not use an 80/10/10 split because we don't train a model. The train split holds practice tasks for checking or repairing a shortened skill. The test split is the biggest because we report results on it. Every split has tasks from all 24 skills.
 
-Tasks are short. The input plus the question averages 74 tokens. The shortest is 27 and the longest is 217.
+Tasks are short. The input plus the question averages 71 tokens. The shortest is 26 and the longest is 244.
 
 ## Skill categories
 
@@ -43,12 +50,12 @@ Tasks are short. The input plus the question averages 74 tokens. The shortest is
 |---|---|---|
 | Date and time | Day counting | D01 business days and D05 days late |
 | Date and time | Calendar periods | D02 fiscal quarter, D03 week number, D09 billing cycle and D12 reporting month |
-| Date and time | Parsing and formatting | D04 day first dates, D06 billable time and D07 office time zone |
+| Date and time | Parsing and formatting | D04 archive dates, D06 billable time and D07 office time zone |
 | Date and time | Date arithmetic | D08 adding months, D10 hours per date and D11 due date |
-| Table | Filtering | T01 order total, T05 active customers and T08 net revenue |
-| Table | Grouping | T04 sales by region, T06 latest balance, T07 top products and T11 category summary |
+| Table | Filtering | T01 order total, T05 active customers and T08 staff orders |
+| Table | Grouping | T04 sales by region, T06 shared team costs, T07 top products and T11 category summary |
 | Table | Missing values | T02 average score, T03 meter gaps, T09 median and T12 units with blank price |
-| Table | Aggregation | T10 weighted average price |
+| Table | Aggregation | T10 average order value |
 
 ## File format
 
@@ -101,19 +108,19 @@ A task that uses this skill from `test.jsonl`
 
 ```json
 {
-  "task_id": "T01-10",
+  "task_id": "T01-07",
   "skill_id": "T01",
   "domain": "table",
   "category": "filtering",
   "split": "test",
-  "input": "order_id,status,amount\nA100,cancelled,170.07\nA101,pending,172.62\nA102,refunded,120.32\nA103,refunded,19.19\nA104,completed,181.50\nA105,pending,64.88",
+  "input": "order_id,status,amount\nA100,pending,169.72\nA101,pending,204.80\nA102,pending,113.85\nA103,completed,70.74\nA104,completed,238.68\nA105,cancelled,149.92",
   "question": "What is the total amount of these orders? Answer with two decimal places.",
-  "answer": "419.00",
-  "naive_answer": "728.58"
+  "answer": "797.79",
+  "naive_answer": "947.71"
 }
 ```
 
-The right answer adds only the pending and completed orders so 172.62 + 181.50 + 64.88 = 419.00. A model that ignores the rule and adds every row gets 728.58.
+The right answer adds only the pending and completed orders so 169.72 + 204.80 + 113.85 + 70.74 + 238.68 = 797.79. A model that ignores the rule and adds every row gets 947.71.
 
 A shorter date and time task from `train.jsonl` with some fields left out
 
@@ -121,14 +128,14 @@ A shorter date and time task from `train.jsonl` with some fields left out
 {
   "task_id": "D09-01",
   "skill_id": "D09",
-  "input": "Card charge of $106.60 posted on 2026-06-18",
+  "input": "Card charge of $220.33 posted on 2026-03-22",
   "question": "Which billing cycle does this charge belong to? Answer in the form YYYY-MM.",
-  "answer": "2026-07",
-  "naive_answer": "2026-06"
+  "answer": "2026-04",
+  "naive_answer": "2026-03"
 }
 ```
 
-The skill says billing cycles run from the 15th to the 14th and take the name of the month they end in. So June 18 belongs to the July cycle.
+The skill says billing cycles run from the 15th to the 14th and take the name of the month they end in. So March 22 belongs to the April cycle.
 
 ## How a prompt is built
 
@@ -153,4 +160,4 @@ For the no skill baseline we leave out the skill text.
 rulekeep build --out data --seed 5300
 ```
 
-The files come out the same as the ones in `rulekeep/data`. The `tiktoken` package is optional and only fills in `token_count`.
+This makes the latest version, and the files come out the same as the ones in `rulekeep/data/v2`. The `tiktoken` package is optional and only fills in `token_count`. The v1 files were made by the code at the `data-v1` tag.

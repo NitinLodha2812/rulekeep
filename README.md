@@ -73,11 +73,11 @@ None of them rewrite anything. A kept sentence brings its section heading along 
 
 ## Results
 
-First run on Claude Opus 5.5 is in [RESULTS.md](RESULTS.md). With no skill it gets 24% and 91% of its wrong answers are exactly the naive answer. Keeping the top half of each skill keeps half the benefit, and picking sentences by generic rule words does no better than picking them at random.
+First run on Claude Opus 5.5, on data v1, is in [RESULTS.md](RESULTS.md). With no skill it gets 24% and 91% of its wrong answers are exactly the naive answer. Keeping the top half of each skill keeps half the benefit, and picking sentences by generic rule words does no better than picking them at random.
 
 ## Data
 
-See [DATA.md](DATA.md). `rulekeep build` regenerates every file from seed 5300.
+See [DATA.md](DATA.md). The default is data v2. It replaces five skills from v1 whose rules a strong model could guess. Pass `--data v1` to any command to use the first release. `rulekeep build` regenerates the latest version from seed 5300.
 
 ## Tests
 

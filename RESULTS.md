@@ -1,8 +1,19 @@
 # Results
 
+## New skills in data v2, December 16 2026
+
+Data v2 replaces the five skills whose rules Opus 5.5 guessed. Each new skill uses a house rule that goes against the obvious default, such as archive dates written year, day, month or shared costs split 60 and 40. To check them we asked `claude-opus-5-5` their 30 test tasks with and without the skill.
+
+| Condition | Right of 30 | Rule dropped |
+|---|---|---|
+| full | 30 | 0 |
+| none | 0 | 30 |
+
+With the skill every answer was right. Without it every answer was the naive one, so none of the new rules can be guessed. The run cost $0.17 and is in [results/v2-new-skills-opus-5-5-2026-12-16](results/v2-new-skills-opus-5-5-2026-12-16). Score it with `rulekeep score results/v2-new-skills-opus-5-5-2026-12-16/outputs.jsonl`.
+
 ## Claude Opus 5.5, December 15 2026
 
-Model `claude-opus-5-5` at its default effort, one answer per task, 144 test tasks under 6 conditions. Every shortened skill is cut to half its tokens with the `o200k_base` tokenizer. The run cost $3.46. Files are in [results/opus-5-5-2026-12-15](results/opus-5-5-2026-12-15).
+Data v1. Model `claude-opus-5-5` at its default effort, one answer per task, 144 test tasks under 6 conditions. Every shortened skill is cut to half its tokens with the `o200k_base` tokenizer. The run cost $3.46. Files are in [results/opus-5-5-2026-12-15](results/opus-5-5-2026-12-15).
 
 | Condition | Right of 144 | Accuracy | 95% interval | Rule dropped | Share of wrong answers that are the naive answer | Benefit kept |
 |---|---|---|---|---|---|---|
@@ -25,7 +36,7 @@ Accuracy averages over skills. The interval resamples the 24 skills, since tasks
 
 **The tuned word list is a ceiling, not a method.** `extract_tuned` scored 144 of 144, but its word list was written after reading these 24 skills, and it includes words like "blank" and "treat" that match how their rules are phrased. With the generic list the kept sentences differ in all 24 skills and the score falls to 0.799. Read the tuned result as how well sentence picking can do on this data, not as evidence it works on new skills.
 
-**Five rules are not hidden from this model.** With no skill, Opus 5.5 got all six tasks right for D04 (day first dates from a European partner), T04 (matching region names regardless of case and spaces), T06 (latest balance per account), T08 (subtracting refunds and dropping test rows) and T10 (weighting average price by quantity). These rules match common practice, so the model guesses them. They still count in the table but they cannot show a rule being lost. A harder version of the dataset should replace them.
+**Five rules are not hidden from this model.** With no skill, Opus 5.5 got all six tasks right for D04 (day first dates from a European partner), T04 (matching region names regardless of case and spaces), T06 (latest balance per account), T08 (subtracting refunds and dropping test rows) and T10 (weighting average price by quantity). These rules match common practice, so the model guesses them. They still count in the table but they cannot show a rule being lost. Data v2 replaces them, see below.
 
 **Numbered steps make cuts visible.** When `random` dropped step 1 of T05 but kept step 2, the model said in four of its six answers that step 1 was missing. Cutting the middle of a numbered list is easier to notice than cutting prose.
 
@@ -40,12 +51,12 @@ One model, one answer per task, 24 skills and tasks made by a script. The interv
 ### Reproduce
 
 ```bash
-rulekeep compress --method head --out runs/head.jsonl
-rulekeep compress --method extract --out runs/extract.jsonl
-rulekeep compress --method extract_tuned --out runs/extract_tuned.jsonl
-rulekeep compress --method random --out runs/random.jsonl
-rulekeep run --compressed runs/head.jsonl runs/extract.jsonl runs/extract_tuned.jsonl runs/random.jsonl --out runs/opus-5-5.jsonl
-rulekeep score runs/opus-5-5.jsonl
+rulekeep compress --data v1 --method head --out runs/head.jsonl
+rulekeep compress --data v1 --method extract --out runs/extract.jsonl
+rulekeep compress --data v1 --method extract_tuned --out runs/extract_tuned.jsonl
+rulekeep compress --data v1 --method random --out runs/random.jsonl
+rulekeep run --data v1 --compressed runs/head.jsonl runs/extract.jsonl runs/extract_tuned.jsonl runs/random.jsonl --out runs/opus-5-5.jsonl
+rulekeep score --data v1 runs/opus-5-5.jsonl
 ```
 
-The compressed files this makes are identical to the ones in the results folder. To score the saved answers without calling the model, run `rulekeep score results/opus-5-5-2026-12-15/outputs.jsonl`.
+The compressed files this makes are identical to the ones in the results folder. To score the saved answers without calling the model, run `rulekeep score --data v1 results/opus-5-5-2026-12-15/outputs.jsonl`.
