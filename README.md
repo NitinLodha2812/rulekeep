@@ -71,14 +71,17 @@ and save one line per answer with `task_id`, `condition` and `output` for `rulek
 | `extract_tuned` | The same with a longer word list picked after reading these 24 skills. Use it as a ceiling, not a method |
 | `random` | Random sentences with a fixed seed, as a control |
 | `lingua` | Single words chosen by LLMLingua-2, which drops the words it scores as least useful |
+| `rewrite` | A rewrite by a model, told the size limit and to keep every rule, with up to two more tries if it comes in long |
 
 The first four keep whole sentences and never rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
 
 `lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from 50% down to 5% and takes the longest output under the cap. It needs `pip install -e ".[lingua]"` and downloads the model the first time.
 
+`rewrite` calls a model, by default `claude-opus-5-5`, set with `--editor`. A rewrite that is still over the cap after three tries is kept but marked as not fitting, and `rulekeep run` scores it as wrong without asking the model.
+
 ## Results
 
-Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left. LLMLingua-2, which keeps words rather than sentences, keeps 99% of the benefit with Opus but only 82% with Haiku, and every dropped "not" can turn a rule around.
+Runs on Claude Opus 5.5 and Haiku 5.5 are in [RESULTS.md](RESULTS.md). On data v2 Opus gets 0 of 144 tasks with no skill and all of them with the full skill. Cut to half its tokens with `head`, `random` or `extract`, a skill keeps 61% to 74% of that benefit. Cutting from the top tends to lose the whole rule, while picking sentences tends to keep pieces of it and lead the model to make up the rest. Claude Haiku 5.5 does about as well as Opus when the whole rule is cut, but worse when only pieces of it are left. LLMLingua-2, which keeps words rather than sentences, keeps 99% of the benefit with Opus but only 82% with Haiku, and every dropped "not" can turn a rule around. A rewrite by Opus 5.5 lost nothing when it fit the cap, but 2 of 24 never got under it.
 
 ## Data
 

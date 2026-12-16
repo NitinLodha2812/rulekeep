@@ -1,0 +1,12 @@
+{"task_id": "D09-11", "condition": "rewrite_over_cap", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 87}
+{"task_id": "D09-08", "condition": "rewrite_over_cap", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 42}
+{"task_id": "D09-10", "condition": "rewrite_over_cap", "data": "v2", "output": "2026-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 121}
+{"task_id": "D09-09", "condition": "rewrite_over_cap", "data": "v2", "output": "2026-11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 83}
+{"task_id": "D09-07", "condition": "rewrite_over_cap", "data": "v2", "output": "2026-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 135}
+{"task_id": "D09-12", "condition": "rewrite_over_cap", "data": "v2", "output": "2027-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 152}
+{"task_id": "T10-08", "condition": "rewrite_over_cap", "data": "v2", "output": "128.41", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 331, "output_tokens": 256}
+{"task_id": "T10-07", "condition": "rewrite_over_cap", "data": "v2", "output": "191.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 287, "output_tokens": 216}
+{"task_id": "T10-12", "condition": "rewrite_over_cap", "data": "v2", "output": "137.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 243, "output_tokens": 110}
+{"task_id": "T10-09", "condition": "rewrite_over_cap", "data": "v2", "output": "157.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 139}
+{"task_id": "T10-10", "condition": "rewrite_over_cap", "data": "v2", "output": "133.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 194}
+{"task_id": "T10-11", "condition": "rewrite_over_cap", "data": "v2", "output": "103.89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 243, "output_tokens": 187}

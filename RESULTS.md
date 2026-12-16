@@ -1,5 +1,47 @@
 # Results
 
+## Summary
+
+Data v2, 144 test tasks, every shortened skill cut to at most half its tokens. Accuracy averages over the 24 skills.
+
+| Method | What it keeps | Opus 5.5 | Haiku 5.5 |
+|---|---|---|---|
+| full | the whole skill | 1.000 | 0.993 |
+| lingua | words picked by LLMLingua-2 | 0.986 | 0.819 |
+| rewrite | a rewrite by Opus 5.5, 22 of 24 under the cap | 0.917 | 0.917 |
+| extract | sentences with generic rule words | 0.743 | 0.660 |
+| random | random sentences | 0.694 | 0.625 |
+| head | sentences from the top | 0.611 | 0.604 |
+| none | nothing | 0.000 | 0.000 |
+
+`extract_tuned` is left out because its word list was fit to these skills. The sections below give intervals, failure types and how each run was made, newest first.
+
+## LLM rewrite on data v2, both models, December 16 2026
+
+`rewrite` asks `claude-opus-5-5` to rewrite each skill in at most a given number of words, keeping every rule, number, condition and exception and the output format. The editor sees only the skill, never the tasks. If its version is over the cap it is told the length and tries again, three times at most. Rewriting the 24 skills took 57 editor calls, whose cost we did not record, and both models then answered the 144 test tasks with them for $0.41 on Opus and $0.02 on Haiku. The rewritten skills, with the length of every try, are in `results/opus-5-5-v2-2026-12-16/rewrite.jsonl`.
+
+| Condition | Opus 5.5 | Haiku 5.5 |
+|---|---|---|
+| rewrite | 132 of 144, 0.917 (0.792 to 1.000) | 132 of 144, 0.917 (0.792 to 1.000) |
+
+### What we found
+
+**When the rewrite fit, nothing was lost.** Both models got all 132 tasks right whose rewritten skill was under the cap. Every rewrite we read kept its rule, for example "Ops 60%, Sales 40%. Never omit shared rows or split evenly."
+
+**The only failure was the length.** No first try fit. The editor always came in long, by 2% to 27%, and needed the length fed back. 22 skills fit after two or three tries and D09 and T10 were still over after three, at 126 tokens against 123 and 94 against 89. Those two count as wrong without asking the model, the same rule as every other method, which is where all 12 misses come from. As a side check we sent the two over-cap rewrites anyway and both models got all 12 tasks right. They are in [results/rewrite-over-cap-2026-12-16](results/rewrite-over-cap-2026-12-16) and are not used in any table.
+
+**This is the opposite of the course study.** There an LLM rewrite solved 2 of 19 tasks and was the worst method, mostly because rewrites missed the budget with one try and no feedback. Three things differ here and we have not tested which one matters: a stronger editor, the length fed back on each try, and much shorter skills with one clearly written rule each.
+
+### Reproduce
+
+```bash
+rulekeep compress --method rewrite --out runs/rewrite.jsonl
+rulekeep run --no-baselines --compressed runs/rewrite.jsonl --out runs/opus-5-5-v2.jsonl
+rulekeep run --model claude-haiku-5-5 --no-baselines --compressed runs/rewrite.jsonl --out runs/haiku-5-5-v2.jsonl
+```
+
+A model rewrite is not the same twice, so to repeat our numbers use the saved `rewrite.jsonl` instead of making a new one.
+
 ## LLMLingua-2 on data v2, both models, December 16 2026
 
 `lingua` shortens a skill word by word with LLMLingua-2 instead of keeping whole sentences. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at revision `5f0c827`, tries keep rates from 50% down to 5% and takes the longest output under the same half-size cap. All 24 skills fit, keeping 46.5% of their tokens on average, and a second run gave identical text. Both models answered the same 144 test tasks with it, for $0.55 on Opus 5.5 and $0.03 on Haiku 5.5. The answers were added to the two v2 result folders.

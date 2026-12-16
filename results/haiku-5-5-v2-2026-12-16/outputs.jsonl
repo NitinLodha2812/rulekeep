@@ -1006,3 +1006,147 @@
 {"task_id": "T12-09", "condition": "lingua", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 289, "output_tokens": 179}
 {"task_id": "T12-12", "condition": "lingua", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 214}
 {"task_id": "T12-11", "condition": "lingua", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 274}
+{"task_id": "D02-07", "condition": "rewrite", "data": "v2", "output": "FY2027 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 10}
+{"task_id": "D02-08", "condition": "rewrite", "data": "v2", "output": "FY2027 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 73}
+{"task_id": "D02-09", "condition": "rewrite", "data": "v2", "output": "FY2025 Q3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 77}
+{"task_id": "D02-10", "condition": "rewrite", "data": "v2", "output": "FY2026 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 71}
+{"task_id": "D01-07", "condition": "rewrite", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 291}
+{"task_id": "D01-08", "condition": "rewrite", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 359}
+{"task_id": "D01-12", "condition": "rewrite", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 324}
+{"task_id": "D01-09", "condition": "rewrite", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 426}
+{"task_id": "D01-10", "condition": "rewrite", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 424}
+{"task_id": "D02-11", "condition": "rewrite", "data": "v2", "output": "FY2025 Q4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 60}
+{"task_id": "D02-12", "condition": "rewrite", "data": "v2", "output": "FY2028 Q2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 292, "output_tokens": 71}
+{"task_id": "D01-11", "condition": "rewrite", "data": "v2", "output": "10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 681}
+{"task_id": "D04-07", "condition": "rewrite", "data": "v2", "output": "2026-04-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 128}
+{"task_id": "D03-09", "condition": "rewrite", "data": "v2", "output": "W23", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 594}
+{"task_id": "D04-08", "condition": "rewrite", "data": "v2", "output": "Tuesday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 312}
+{"task_id": "D03-12", "condition": "rewrite", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 627}
+{"task_id": "D04-09", "condition": "rewrite", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 311}
+{"task_id": "D03-10", "condition": "rewrite", "data": "v2", "output": "W40", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 620}
+{"task_id": "D03-08", "condition": "rewrite", "data": "v2", "output": "W14", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 680}
+{"task_id": "D03-11", "condition": "rewrite", "data": "v2", "output": "W26", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 733}
+{"task_id": "D03-07", "condition": "rewrite", "data": "v2", "output": "W38", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 867}
+{"task_id": "D05-08", "condition": "rewrite", "data": "v2", "output": "0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 101}
+{"task_id": "D05-07", "condition": "rewrite", "data": "v2", "output": "7", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 95}
+{"task_id": "D04-11", "condition": "rewrite", "data": "v2", "output": "2026-08-12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 139}
+{"task_id": "D05-10", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 81}
+{"task_id": "D05-09", "condition": "rewrite", "data": "v2", "output": "6", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 190}
+{"task_id": "D04-10", "condition": "rewrite", "data": "v2", "output": "2026-06-08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 159}
+{"task_id": "D05-11", "condition": "rewrite", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 99}
+{"task_id": "D05-12", "condition": "rewrite", "data": "v2", "output": "11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 237, "output_tokens": 89}
+{"task_id": "D04-12", "condition": "rewrite", "data": "v2", "output": "Thursday", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 311}
+{"task_id": "D06-08", "condition": "rewrite", "data": "v2", "output": "6h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 182}
+{"task_id": "D06-09", "condition": "rewrite", "data": "v2", "output": "4h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 111}
+{"task_id": "D06-10", "condition": "rewrite", "data": "v2", "output": "2h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 137}
+{"task_id": "D06-07", "condition": "rewrite", "data": "v2", "output": "5h 30m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 216}
+{"task_id": "D06-12", "condition": "rewrite", "data": "v2", "output": "2h 00m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 285, "output_tokens": 104}
+{"task_id": "D06-11", "condition": "rewrite", "data": "v2", "output": "3h 45m", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 155}
+{"task_id": "D07-07", "condition": "rewrite", "data": "v2", "output": "2026-07-20 10:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 94}
+{"task_id": "D07-09", "condition": "rewrite", "data": "v2", "output": "2026-05-03 01:20", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 123}
+{"task_id": "D07-11", "condition": "rewrite", "data": "v2", "output": "2026-08-11 13:05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 307, "output_tokens": 108}
+{"task_id": "D07-10", "condition": "rewrite", "data": "v2", "output": "2026-09-14 04:00", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 327, "output_tokens": 154}
+{"task_id": "D07-12", "condition": "rewrite", "data": "v2", "output": "2026-06-14 04:30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 327, "output_tokens": 114}
+{"task_id": "D09-07", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D09-08", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D09-09", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D09-10", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D09-11", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D09-12", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "D08-07", "condition": "rewrite", "data": "v2", "output": "2026-12-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 134}
+{"task_id": "D08-08", "condition": "rewrite", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 107}
+{"task_id": "D08-09", "condition": "rewrite", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 151}
+{"task_id": "D07-08", "condition": "rewrite", "data": "v2", "output": "2026-07-15 20:10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 307, "output_tokens": 329}
+{"task_id": "D08-10", "condition": "rewrite", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 82}
+{"task_id": "D10-07", "condition": "rewrite", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 369, "output_tokens": 57}
+{"task_id": "D08-11", "condition": "rewrite", "data": "v2", "output": "2028-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 151}
+{"task_id": "D10-08", "condition": "rewrite", "data": "v2", "output": "10.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 395, "output_tokens": 89}
+{"task_id": "D10-09", "condition": "rewrite", "data": "v2", "output": "6.5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 74}
+{"task_id": "D08-12", "condition": "rewrite", "data": "v2", "output": "2027-03-01", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 257, "output_tokens": 145}
+{"task_id": "D10-12", "condition": "rewrite", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 369, "output_tokens": 5}
+{"task_id": "D10-10", "condition": "rewrite", "data": "v2", "output": "8.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 50}
+{"task_id": "D10-11", "condition": "rewrite", "data": "v2", "output": "6.0", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 343, "output_tokens": 55}
+{"task_id": "D12-07", "condition": "rewrite", "data": "v2", "output": "2026-02", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 158}
+{"task_id": "D11-12", "condition": "rewrite", "data": "v2", "output": "2026-10-09", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 225}
+{"task_id": "D11-10", "condition": "rewrite", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 202}
+{"task_id": "D11-11", "condition": "rewrite", "data": "v2", "output": "2026-03-13", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 246}
+{"task_id": "D12-08", "condition": "rewrite", "data": "v2", "output": "2026-10", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 240}
+{"task_id": "D11-07", "condition": "rewrite", "data": "v2", "output": "2026-07-03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 309}
+{"task_id": "D11-09", "condition": "rewrite", "data": "v2", "output": "2026-08-21", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 393}
+{"task_id": "T01-07", "condition": "rewrite", "data": "v2", "output": "797.79", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 280, "output_tokens": 94}
+{"task_id": "T01-08", "condition": "rewrite", "data": "v2", "output": "878.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 312, "output_tokens": 106}
+{"task_id": "D11-08", "condition": "rewrite", "data": "v2", "output": "2026-11-06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 525}
+{"task_id": "D12-09", "condition": "rewrite", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 205}
+{"task_id": "D12-11", "condition": "rewrite", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 201}
+{"task_id": "D12-12", "condition": "rewrite", "data": "v2", "output": "2026-04", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 189}
+{"task_id": "T01-10", "condition": "rewrite", "data": "v2", "output": "524.05", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 313, "output_tokens": 91}
+{"task_id": "D12-10", "condition": "rewrite", "data": "v2", "output": "2026-07", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 260}
+{"task_id": "T01-09", "condition": "rewrite", "data": "v2", "output": "333.47", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 294, "output_tokens": 75}
+{"task_id": "T01-11", "condition": "rewrite", "data": "v2", "output": "1269.12", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 314, "output_tokens": 133}
+{"task_id": "T01-12", "condition": "rewrite", "data": "v2", "output": "536.44", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 75}
+{"task_id": "T02-07", "condition": "rewrite", "data": "v2", "output": "55.78", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 261, "output_tokens": 119}
+{"task_id": "T02-08", "condition": "rewrite", "data": "v2", "output": "60.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 267, "output_tokens": 131}
+{"task_id": "T02-09", "condition": "rewrite", "data": "v2", "output": "52.11", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 261, "output_tokens": 97}
+{"task_id": "T02-10", "condition": "rewrite", "data": "v2", "output": "59.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 268, "output_tokens": 95}
+{"task_id": "T02-12", "condition": "rewrite", "data": "v2", "output": "54.71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 249, "output_tokens": 93}
+{"task_id": "T03-09", "condition": "rewrite", "data": "v2", "output": "326", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 296, "output_tokens": 79}
+{"task_id": "T03-08", "condition": "rewrite", "data": "v2", "output": "323", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 297, "output_tokens": 111}
+{"task_id": "T03-07", "condition": "rewrite", "data": "v2", "output": "260", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 337, "output_tokens": 105}
+{"task_id": "T02-11", "condition": "rewrite", "data": "v2", "output": "56.88", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 141}
+{"task_id": "T03-10", "condition": "rewrite", "data": "v2", "output": "347", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 123}
+{"task_id": "T03-11", "condition": "rewrite", "data": "v2", "output": "304", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 317, "output_tokens": 72}
+{"task_id": "T03-12", "condition": "rewrite", "data": "v2", "output": "232", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 90}
+{"task_id": "T04-09", "condition": "rewrite", "data": "v2", "output": "56.70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 349, "output_tokens": 76}
+{"task_id": "T04-10", "condition": "rewrite", "data": "v2", "output": "61.50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 323, "output_tokens": 118}
+{"task_id": "T04-11", "condition": "rewrite", "data": "v2", "output": "517.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 121}
+{"task_id": "T04-08", "condition": "rewrite", "data": "v2", "output": "560.08", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 349, "output_tokens": 142}
+{"task_id": "T04-07", "condition": "rewrite", "data": "v2", "output": "582.90", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 310, "output_tokens": 135}
+{"task_id": "T04-12", "condition": "rewrite", "data": "v2", "output": "617.68", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 336, "output_tokens": 173}
+{"task_id": "T06-07", "condition": "rewrite", "data": "v2", "output": "1564.66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 108}
+{"task_id": "T06-08", "condition": "rewrite", "data": "v2", "output": "1001.15", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 270, "output_tokens": 130}
+{"task_id": "T06-09", "condition": "rewrite", "data": "v2", "output": "1674.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 290, "output_tokens": 166}
+{"task_id": "T05-11", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 315, "output_tokens": 421}
+{"task_id": "T05-07", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 377, "output_tokens": 625}
+{"task_id": "T05-12", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 368, "output_tokens": 519}
+{"task_id": "T06-10", "condition": "rewrite", "data": "v2", "output": "1109.37", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 293, "output_tokens": 132}
+{"task_id": "T06-11", "condition": "rewrite", "data": "v2", "output": "1537.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 282, "output_tokens": 105}
+{"task_id": "T05-08", "condition": "rewrite", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 356, "output_tokens": 739}
+{"task_id": "T05-10", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 346, "output_tokens": 653}
+{"task_id": "T07-08", "condition": "rewrite", "data": "v2", "output": "Apple, Banana, Date", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 255, "output_tokens": 72}
+{"task_id": "T05-09", "condition": "rewrite", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 437, "output_tokens": 686}
+{"task_id": "T07-09", "condition": "rewrite", "data": "v2", "output": "Plum, Date, Fig", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 77}
+{"task_id": "T07-07", "condition": "rewrite", "data": "v2", "output": "Fig, Cherry, Pear", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 264, "output_tokens": 151}
+{"task_id": "T07-10", "condition": "rewrite", "data": "v2", "output": "Pear, Apple, Kiwi", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 125}
+{"task_id": "T06-12", "condition": "rewrite", "data": "v2", "output": "1266.03", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 213}
+{"task_id": "T07-12", "condition": "rewrite", "data": "v2", "output": "Date, Grape, Apple", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 262, "output_tokens": 92}
+{"task_id": "T08-07", "condition": "rewrite", "data": "v2", "output": "1165.49", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 335, "output_tokens": 136}
+{"task_id": "T08-08", "condition": "rewrite", "data": "v2", "output": "1092.48", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 309, "output_tokens": 112}
+{"task_id": "T08-10", "condition": "rewrite", "data": "v2", "output": "600.69", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 308, "output_tokens": 77}
+{"task_id": "T07-11", "condition": "rewrite", "data": "v2", "output": "Banana, Kiwi, Lemon", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 252, "output_tokens": 117}
+{"task_id": "T08-09", "condition": "rewrite", "data": "v2", "output": "1001.06", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 335, "output_tokens": 136}
+{"task_id": "T08-11", "condition": "rewrite", "data": "v2", "output": "718.54", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 299, "output_tokens": 96}
+{"task_id": "T10-07", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T10-08", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T10-09", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T10-10", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T10-11", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T10-12", "condition": "rewrite", "data": "v2", "output": "", "over_cap": true}
+{"task_id": "T09-07", "condition": "rewrite", "data": "v2", "output": "33", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 96}
+{"task_id": "T08-12", "condition": "rewrite", "data": "v2", "output": "900.30", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 336, "output_tokens": 105}
+{"task_id": "T09-09", "condition": "rewrite", "data": "v2", "output": "102", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 229, "output_tokens": 101}
+{"task_id": "T09-08", "condition": "rewrite", "data": "v2", "output": "50", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 219, "output_tokens": 106}
+{"task_id": "T09-11", "condition": "rewrite", "data": "v2", "output": "59", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 205, "output_tokens": 58}
+{"task_id": "T09-12", "condition": "rewrite", "data": "v2", "output": "89", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 209, "output_tokens": 68}
+{"task_id": "T09-10", "condition": "rewrite", "data": "v2", "output": "109", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 94}
+{"task_id": "T11-07", "condition": "rewrite", "data": "v2", "output": "3", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 281, "output_tokens": 160}
+{"task_id": "T12-07", "condition": "rewrite", "data": "v2", "output": "27", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 254, "output_tokens": 92}
+{"task_id": "T11-08", "condition": "rewrite", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 95}
+{"task_id": "T11-09", "condition": "rewrite", "data": "v2", "output": "2", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 236, "output_tokens": 127}
+{"task_id": "T12-08", "condition": "rewrite", "data": "v2", "output": "71", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 269, "output_tokens": 79}
+{"task_id": "T11-10", "condition": "rewrite", "data": "v2", "output": "4", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 286, "output_tokens": 166}
+{"task_id": "T11-12", "condition": "rewrite", "data": "v2", "output": "1", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 246, "output_tokens": 133}
+{"task_id": "T11-11", "condition": "rewrite", "data": "v2", "output": "5", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 298, "output_tokens": 147}
+{"task_id": "T12-10", "condition": "rewrite", "data": "v2", "output": "70", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 263, "output_tokens": 103}
+{"task_id": "T12-11", "condition": "rewrite", "data": "v2", "output": "39", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 239, "output_tokens": 69}
+{"task_id": "T12-09", "condition": "rewrite", "data": "v2", "output": "66", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 266, "output_tokens": 117}
+{"task_id": "T12-12", "condition": "rewrite", "data": "v2", "output": "60", "model": "claude-haiku-5-5", "effort": null, "stop_reason": "end_turn", "input_tokens": 269, "output_tokens": 137}
