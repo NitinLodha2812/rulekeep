@@ -14,19 +14,19 @@ WRONG = "wrong"
 
 
 def normalize(text):
-    text = text.strip().strip("`").strip()
+    text = text.strip().strip("`*_\"' ")
     text = re.sub(r"^(final answer|answer)\s*[:=]\s*", "", text, flags=re.I)
-    text = text.strip("\"'*").rstrip(".").strip()
+    text = text.strip("`*_\"' ").rstrip(".").strip()
     return re.sub(r"\s+", " ", text).lower()
 
 
-def last_line(output):
-    lines = [l for l in output.strip().splitlines() if l.strip()]
-    return lines[-1] if lines else ""
+def lines(output):
+    found = [l for l in output.strip().splitlines() if l.strip()]
+    return [found[0], found[-1]] if found else []
 
 
 def grade(task, output):
-    for candidate in (output, last_line(output)):
+    for candidate in [output] + lines(output):
         got = normalize(candidate)
         if got == normalize(task["answer"]):
             return RIGHT

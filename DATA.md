@@ -132,7 +132,7 @@ The skill says billing cycles run from the 15th to the 14th and take the name of
 
 ## How a prompt is built
 
-For each task the model sees the skill text (full or shortened) and then the task input and then the question.
+For each task the model sees the skill text (full or shortened) and then the task input and the question. The last line asks for the answer alone. It is the same in every condition, so a shortened skill that loses its Output section is not marked down for format.
 
 ```
 <skill text>
@@ -141,6 +141,8 @@ Task input:
 <input>
 
 Question: <question>
+
+Reply with only the final answer and nothing else.
 ```
 
 For the no skill baseline we leave out the skill text.

@@ -9,6 +9,9 @@ def test_grade():
     assert grade(TASK, "Adding the open orders.\n419.00") == RIGHT
     assert grade(TASK, "`728.58`") == RULE_DROPPED
     assert grade(TASK, "500") == WRONG
+    assert grade(TASK, "**419.00**\n\nOnly open orders count.") == RIGHT
+    assert grade(TASK, "**Answer: 728.58**") == RULE_DROPPED
+    assert grade(TASK, "It could be 419.00 or 728.58 depending on policy.") == WRONG
     assert grade({"answer": "FY2027 Q2", "naive_answer": "FY2026 Q4"}, "fy2027  q2") == RIGHT
 
 
