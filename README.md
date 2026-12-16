@@ -103,7 +103,7 @@ The first four keep whole sentences and never rewrite anything. A kept sentence 
 
 ## Data
 
-See [DATA.md](https://github.com/NitinLodha2812/rulekeep/blob/main/DATA.md). The default is data v2. It replaces five skills from v1 whose rules a strong model could guess. Pass `--data v1` to any command to use the first release. `rulekeep build` regenerates the latest version from seed 5300.
+See [DATA.md](https://github.com/NitinLodha2812/rulekeep/blob/main/DATA.md). The tasks and skills are also on Hugging Face as [Nitinn/rulekeep](https://huggingface.co/datasets/Nitinn/rulekeep). The default is data v2. It replaces five skills from v1 whose rules a strong model could guess. Pass `--data v1` to any command to use the first release. `rulekeep build` regenerates the latest version from seed 5300.
 
 ## Tests
 

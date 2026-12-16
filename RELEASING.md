@@ -27,5 +27,5 @@ Steps for a new version. Nothing here is undone easily, since PyPI never lets a 
 
    ```bash
    python huggingface/export.py
-   hf upload NitinLodha2812/rulekeep huggingface . --repo-type dataset --exclude export.py
+   hf upload Nitinn/rulekeep huggingface . --repo-type dataset --exclude export.py
    ```

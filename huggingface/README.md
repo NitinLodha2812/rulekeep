@@ -59,8 +59,8 @@ Use it to test whether a compressed, summarized or rewritten skill still carries
 ```python
 from datasets import load_dataset
 
-tasks = load_dataset("NitinLodha2812/rulekeep", "tasks", split="test")
-skills = load_dataset("NitinLodha2812/rulekeep", "skills", split="all")
+tasks = load_dataset("Nitinn/rulekeep", "tasks", split="test")
+skills = load_dataset("Nitinn/rulekeep", "skills", split="all")
 ```
 
 ## Fields
