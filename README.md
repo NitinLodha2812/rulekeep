@@ -119,7 +119,3 @@ If you use rulekeep, please cite it with the details in [CITATION.cff](https://g
 ## License
 
 MIT, for the code and the data.
-
-## Background
-
-This started from a CIS 5300 course project at Penn on compressing agent skills.
