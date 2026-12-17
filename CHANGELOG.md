@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `lingua` starts at the cap's share of the source instead of always at 50%, so larger caps can use the room. At 50% the text is the same as before.
+- Results for Claude Sonnet 5.5 and for cuts to 30% and 70% on all three models.
+
 ## 0.1.1
 
 No changes to the code or the data.

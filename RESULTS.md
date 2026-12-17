@@ -2,19 +2,74 @@
 
 ## Summary
 
-Data v2, 144 test tasks, every shortened skill cut to at most half its tokens. Accuracy averages over the 24 skills.
+Data v2, 144 test tasks, accuracy averaged over the 24 skills. Every model ran at effort medium. A cut of 30% means each skill keeps at most 30% of its tokens.
 
-| Method | What it keeps | Opus 5.5 | Haiku 5.5 |
+At half the tokens
+
+| Method | What it keeps | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|---|
+| full | the whole skill | 1.000 | 1.000 | 0.993 |
+| lingua | words picked by LLMLingua-2 | 0.986 | 0.868 | 0.819 |
+| rewrite | a rewrite by Opus 5.5, 22 of 24 under the cap | 0.917 | 0.917 | 0.917 |
+| extract | sentences with generic rule words | 0.743 | 0.708 | 0.660 |
+| random | random sentences | 0.694 | 0.681 | 0.625 |
+| head | sentences from the top | 0.611 | 0.576 | 0.604 |
+| none | nothing | 0.000 | 0.000 | 0.000 |
+
+By how much is kept, Opus / Sonnet / Haiku
+
+| Method | 30% | 50% | 70% |
 |---|---|---|---|
-| full | the whole skill | 1.000 | 0.993 |
-| lingua | words picked by LLMLingua-2 | 0.986 | 0.819 |
-| rewrite | a rewrite by Opus 5.5, 22 of 24 under the cap | 0.917 | 0.917 |
-| extract | sentences with generic rule words | 0.743 | 0.660 |
-| random | random sentences | 0.694 | 0.625 |
-| head | sentences from the top | 0.611 | 0.604 |
-| none | nothing | 0.000 | 0.000 |
+| head | 0.069 / 0.062 / 0.056 | 0.611 / 0.576 / 0.604 | 0.944 / 0.938 / 0.938 |
+| extract | 0.681 / 0.660 / 0.625 | 0.743 / 0.708 / 0.660 | 0.875 / 0.875 / 0.840 |
+| lingua | 0.771 / 0.576 / 0.479 | 0.986 / 0.868 / 0.819 | 1.000 / 0.944 / 0.875 |
+| rewrite | 0.917 / 0.917 / 0.917 | 0.917 / 0.917 / 0.917 | 1.000 / 1.000 / 0.993 |
 
 `extract_tuned` is left out because its word list was fit to these skills. The sections below give intervals, failure types and how each run was made, newest first.
+
+## Sonnet 5.5 and cuts to 30% and 70%, December 16 2026
+
+Claude Sonnet 5.5 (`claude-sonnet-5-5`) answered the 144 test tasks in every condition at effort medium. That is the default for Opus 5.5 and Haiku 5.5 and one step below Sonnet's own default of high, so all three models ran at the same setting. Then all three models answered with each skill cut to 30% and to 70% of its tokens by `head`, `extract`, `lingua` and `rewrite`. `random` and `extract_tuned` ran at 50% only.
+
+`lingua` now starts at the cap's share of the source and steps down by 0.05, so at 70% it can keep more than half. At 50% it tries the same rates as before and gives the same text. `head`, `extract` and `lingua` fit all 24 skills at both cuts. `rewrite` fit all 24 at 70% and 22 at 30%, where D06 and D08 were still over after three tries.
+
+This cost $4.59 on Sonnet, $4.67 on Opus and $0.16 on Haiku. The 88 editor calls for the new rewrites were not metered. Every answer is in the three v2 result folders, and the shortened skills, named like `lingua-30.jsonl`, are in `results/opus-5-5-v2-2026-12-16`.
+
+Differences between models, paired by skill, with 95% intervals
+
+| Condition | Opus minus Sonnet | Sonnet minus Haiku | Opus minus Haiku |
+|---|---|---|---|
+| lingua 30% | +0.194, +0.035 to +0.375 | +0.097, -0.062 to +0.271 | +0.292, +0.090 to +0.486 |
+| lingua 50% | +0.118, +0.021 to +0.243 | +0.049, -0.056 to +0.146 | +0.167, +0.042 to +0.306 |
+| lingua 70% | +0.056, 0.000 to +0.139 | +0.069, -0.014 to +0.181 | +0.125, +0.014 to +0.264 |
+| extract 50% | +0.035, -0.035 to +0.111 | +0.049, -0.007 to +0.132 | +0.083, +0.028 to +0.153 |
+| head 50% | +0.035, -0.069 to +0.146 | -0.028, -0.056 to -0.007 | +0.007, -0.104 to +0.104 |
+
+### What we found
+
+**Only the rewrite holds up when most of the skill is cut.** At 30% every rewrite that fit was right on all three models, 132 of 132 tasks, and the 12 misses are the two skills that never got under the cap. Every other method lost at least a fifth of the tasks at 30% on every model.
+
+**Cutting from the top is a step.** `head` gets about 6% of tasks at 30%, 60% at 50% and 94% at 70%, within four points on every model. It works only when the rule sits in the part that was kept, so a better model cannot help.
+
+**`extract` never gets all the way back.** At 70% it still scored 0.840 to 0.875. In each of the four skills it kept missing, the line it dropped is the one that states the rule. In T06 that is "Ops is charged 60 percent of each shared row and Sales is charged 40 percent."
+
+**With `lingua` the model matters, and more so the deeper the cut.** The gap between Opus and Haiku grows from 0.125 at 70% to 0.167 at 50% and 0.292 at 30%, with Sonnet in between. With sentence methods the three models are at most 0.08 apart. Cutting single words leaves pieces of every sentence, and the stronger the model, the more of the rule it puts back together.
+
+**A dropped "not" still flips rules at 70%.** In D08 `lingua` turned "Do not pull the date back to the last day of the short month" into "pull date back to last day short month". Haiku followed it in all 6 tasks, though an example earlier in the same text shows the date rolling forward. Opus and Sonnet followed the example. In D10 "Do not add the word hours" became "add word hours" again, and Haiku and Sonnet added the word to answers whose number was right.
+
+**Sonnet says when the text looks broken, and then usually answers anyway.** With `lingua` at 50% it called the skill garbled, truncated, unclear or missing something in 80 of 144 answers, explained how it read the rule, and was right in 62 of them. It did so in 119 answers at 30% and 40 at 70%. Opus and Haiku never said so about `lingua` text at any cut. When Sonnet explained itself it ignored the line asking for only the answer. We read the last line, where it put the answer, so these still counted. When it was wrong after a flag it had guessed the wrong way. In D01 it noticed the start date might be left out, which is the rule, and still counted it.
+
+### Reproduce
+
+```bash
+for m in head extract lingua rewrite; do
+  rulekeep compress --method $m --ratio 0.3 --out skills/$m-30.jsonl
+  rulekeep compress --method $m --ratio 0.7 --out skills/$m-70.jsonl
+done
+rulekeep run --model claude-sonnet-5-5 --effort medium --compressed skills/*.jsonl --out runs/sonnet-5-5-v2.jsonl
+```
+
+Rewrites differ from run to run, so to repeat our numbers pass the saved files in `results/opus-5-5-v2-2026-12-16` instead.
 
 ## LLM rewrite on data v2, both models, December 16 2026
 

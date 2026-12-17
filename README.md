@@ -17,21 +17,22 @@ That last part is the point. Most compression benchmarks only say whether the an
 
 Each skill cut to at most half its tokens, 144 test tasks, accuracy averaged over skills.
 
-| Method | Claude Opus 5.5 | Claude Haiku 5.5 |
-|---|---|---|
-| full skill | 1.000 | 0.993 |
-| `lingua` (LLMLingua-2) | 0.986 | 0.819 |
-| `rewrite` (by Opus 5.5) | 0.917 | 0.917 |
-| `extract` | 0.743 | 0.660 |
-| `random` | 0.694 | 0.625 |
-| `head` | 0.611 | 0.604 |
-| no skill | 0.000 | 0.000 |
+| Method | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+|---|---|---|---|
+| full skill | 1.000 | 1.000 | 0.993 |
+| `lingua` (LLMLingua-2) | 0.986 | 0.868 | 0.819 |
+| `rewrite` (by Opus 5.5) | 0.917 | 0.917 | 0.917 |
+| `extract` | 0.743 | 0.708 | 0.660 |
+| `random` | 0.694 | 0.681 | 0.625 |
+| `head` | 0.611 | 0.576 | 0.604 |
+| no skill | 0.000 | 0.000 | 0.000 |
 
 - Cutting from the top loses the whole rule. Picking sentences keeps pieces of it and the model makes up the rest.
-- LLMLingua-2 keeps the most, but every "not" it drops turns a rule around, and the smaller model is much worse at filling the gaps.
-- A rewrite lost nothing when it fit, but no rewrite fit on the first try and 2 of 24 never did.
+- LLMLingua-2 keeps the most for a strong model, but every "not" it drops turns a rule around, and weaker models are worse at filling the gaps.
+- A rewrite lost nothing when it fit, even when cut to 30%, but no rewrite fit on the first try and 2 of 24 never did.
+- The order changes with the cut. Keeping 70%, even `head` gets about 94% and beats `extract`. Keeping 30%, only the rewrite holds up, `head` falls to about 6%, and the gap between models with LLMLingua-2 grows.
 
-Intervals, failure types and every saved answer are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
+Intervals, failure types, results at 30% and 70% and every saved answer are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
 
 ## Install
 
@@ -97,7 +98,7 @@ and save one line per answer with `task_id`, `condition`, `output` and `"data": 
 
 The first four keep whole sentences and never rewrite anything. A kept sentence brings its section heading along and the heading counts toward the cap. Numbered steps are never split.
 
-`lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from 50% down to 5% and takes the longest output under the cap. The model is downloaded the first time.
+`lingua` works word by word instead, so it can keep part of a sentence. It uses the `microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank` model at a pinned revision, tries keep rates from the cap's share, 50% by default, down to 5% and takes the longest output under the cap. The model is downloaded the first time.
 
 `rewrite` calls a model, by default `claude-opus-5-5`, set with `--editor`. A rewrite that is still over the cap after three tries is kept but marked as not fitting, and `rulekeep run` scores it as wrong without asking the model.
 
