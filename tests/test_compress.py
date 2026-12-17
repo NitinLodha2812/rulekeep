@@ -1,6 +1,6 @@
 import pytest
 
-from rulekeep.compress import LINGUA_RATES, METHODS, compress, lingua, render, segment
+from rulekeep.compress import LINGUA_RATES, METHODS, compress, lingua, lingua_rates, render, segment
 from rulekeep.skills import SKILLS
 from rulekeep.tokens import word_counter
 
@@ -53,13 +53,21 @@ class FakeLingua:
 def test_lingua_tries_every_rate_and_keeps_the_longest_that_fits():
     fake = FakeLingua()
     text = SKILLS[0]["text"]
-    r = lingua(text, cap=60, count=word_counter, compressor=fake)
+    cap = word_counter(text) // 2
+    r = lingua(text, cap=cap, count=word_counter, compressor=fake)
     assert fake.rates == list(LINGUA_RATES)
-    assert r["fits"] and r["tokens"] <= 60
+    assert r["fits"] and r["tokens"] <= cap
     longer = [rate for rate in LINGUA_RATES if rate > r["rate"]]
-    assert all(word_counter(" ".join(text.split()[:int(len(text.split()) * x)])) > 60 for x in longer)
+    assert all(word_counter(" ".join(text.split()[:int(len(text.split()) * x)])) > cap for x in longer)
 
 
 def test_lingua_reports_when_nothing_fits():
     r = lingua("one two three", cap=0, count=word_counter, compressor=FakeLingua())
     assert not r["fits"] and r["text"] == ""
+
+
+def test_lingua_rates_start_at_the_cap():
+    assert lingua_rates(0.5) == LINGUA_RATES
+    assert lingua_rates(143 / 287)[0] == 0.5
+    assert lingua_rates(0.7)[0] == 0.7 and lingua_rates(0.3)[0] == 0.3
+    assert lingua_rates(0.7)[-1] == 0.05 and lingua_rates(0.001) == (0.05,)

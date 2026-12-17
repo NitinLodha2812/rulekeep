@@ -147,6 +147,11 @@ def extract(text, cap=None, count=None, rank=cue_rank, method="extract"):
 LINGUA_MODEL = "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank"
 LINGUA_REVISION = "5f0c82792b7ea14c6484e015b6a072009496b7f2"
 LINGUA_RATES = tuple(x / 100 for x in range(50, 0, -5))
+
+
+# starts at the cap's share of the source and steps down by 0.05
+def lingua_rates(share):
+    return tuple(x / 20 for x in range(max(1, round(share * 20)), 0, -1))
 _lingua = None
 
 
@@ -166,7 +171,7 @@ def lingua(text, cap=None, count=None, compressor=None):
     source_tokens = count(text)
     cap = source_tokens // 2 if cap is None else cap
     best = None
-    for rate in LINGUA_RATES:
+    for rate in lingua_rates(cap / source_tokens):
         out = compressor.compress_prompt(
             text, rate=rate, force_tokens=["\n"], use_context_level_filter=False,
             use_token_level_filter=True, target_token=-1, force_reserve_digit=False,
