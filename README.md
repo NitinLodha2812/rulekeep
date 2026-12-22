@@ -32,6 +32,32 @@ Each skill cut to at most half its tokens, 144 test tasks, accuracy averaged ove
 - A rewrite lost nothing when it fit, even when cut to 30%, but no rewrite fit on the first try and 2 of 24 never did.
 - The order changes with the cut. Keeping 70%, even `head` gets about 94% and beats `extract`. Keeping 30%, only the rewrite holds up, `head` falls to about 6%, and the gap between models with LLMLingua-2 grows.
 
+### From half to 30%
+
+How much each method loses when the cut goes from 50% to 30%, paired by skill.
+
+| Method | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+|---|---|---|---|
+| `rewrite` | 0.000 | 0.000 | 0.000 |
+| `extract` | 0.062 | 0.049 | 0.035 |
+| `lingua` | 0.215 | 0.292 | 0.340 |
+| `head` | 0.542 | 0.514 | 0.549 |
+
+`extract` barely moves. Its score is the same in 18 to 22 of the 24 skills and every interval reaches zero. It keeps sentences with rule words first, so the tighter cut mostly drops sentences it ranked lower. It still misses about a third of the tasks at either cut. `rewrite` scores 0.917 at both, and `head` falls apart because the rule usually sits past the cut. Check it yourself:
+
+```bash
+rulekeep compare results/opus-5-5-v2-2026-12-16/outputs.jsonl --conditions extract extract-30
+```
+
+### Which method to use
+
+On this benchmark:
+
+- If you can spend one model call per skill, rewrite it, check the length and retry with the length fed back.
+- Without a model call, `lingua` scores higher at 50% and 70%. It drops negations though, and at 30% it falls behind `extract` on Sonnet and Haiku.
+- `extract` changes least between 50% and 30%, but it misses rules that are not phrased with words like "not", "only" or "must".
+- Use `head` only when you keep most of the skill.
+
 Intervals, failure types, results at 30% and 70% and every saved answer are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
 
 ## Install

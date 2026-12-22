@@ -27,6 +27,37 @@ By how much is kept, Opus / Sonnet / Haiku
 
 `extract_tuned` is left out because its word list was fit to these skills. The sections below give intervals, failure types and how each run was made, newest first.
 
+## From 50% to 30%, December 22 2026
+
+No new model calls. These come from the saved answers of the three v2 runs with the new `rulekeep compare --conditions`. Each difference is paired by skill with a 95% interval from resampling skills. The skill counts say in how many skills the larger cut scored higher and in how many it scored lower. The rest were tied.
+
+| Method | Model | 50% minus 30% | 95% interval | Skills higher / lower | 70% minus 50% | 95% interval | Skills higher / lower |
+|---|---|---|---|---|---|---|---|
+| rewrite | Opus 5.5 | 0.000 | -0.167 to +0.167 | 2 / 2 | +0.083 | 0.000 to +0.208 | 2 / 0 |
+| rewrite | Sonnet 5.5 | 0.000 | -0.167 to +0.167 | 2 / 2 | +0.083 | 0.000 to +0.208 | 2 / 0 |
+| rewrite | Haiku 5.5 | 0.000 | -0.167 to +0.167 | 2 / 2 | +0.076 | -0.014 to +0.201 | 2 / 1 |
+| extract | Opus 5.5 | +0.062 | -0.042 to +0.181 | 4 / 1 | +0.132 | +0.007 to +0.285 | 4 / 1 |
+| extract | Sonnet 5.5 | +0.049 | 0.000 to +0.139 | 2 / 0 | +0.167 | +0.035 to +0.333 | 5 / 1 |
+| extract | Haiku 5.5 | +0.035 | -0.042 to +0.132 | 3 / 3 | +0.181 | +0.042 to +0.340 | 7 / 2 |
+| lingua | Opus 5.5 | +0.215 | +0.069 to +0.375 | 8 / 1 | +0.014 | 0.000 to +0.042 | 1 / 0 |
+| lingua | Sonnet 5.5 | +0.292 | +0.097 to +0.493 | 10 / 2 | +0.076 | +0.014 to +0.174 | 5 / 0 |
+| lingua | Haiku 5.5 | +0.340 | +0.188 to +0.507 | 12 / 1 | +0.056 | -0.042 to +0.160 | 5 / 2 |
+| head | Opus 5.5 | +0.542 | +0.354 to +0.729 | 15 / 0 | +0.333 | +0.153 to +0.514 | 9 / 0 |
+| head | Sonnet 5.5 | +0.514 | +0.306 to +0.715 | 15 / 2 | +0.361 | +0.181 to +0.549 | 10 / 0 |
+| head | Haiku 5.5 | +0.549 | +0.361 to +0.729 | 16 / 0 | +0.333 | +0.160 to +0.521 | 9 / 0 |
+
+**`extract` is flat at the bottom and rises at the top.** From 50% to 30% it loses 0.035 to 0.062, every interval reaches zero and 18 to 22 skills score the same. From 70% to 50% it loses 0.132 to 0.181 and every interval is above zero. At 30% it already holds the sentences with rule words. Rule sentences without those words come in only at bigger cuts, and some never do. The 60 and 40 split in T06 is missing even at 70%.
+
+**`rewrite` scores the same at 30% and 50% on every model.** Each cut has two skills whose rewrite never fit, D09 and T10 at 50% and D06 and D08 at 30%, and those are the only misses.
+
+**`head` loses the most and `lingua` loses more on weaker models.** `head` drops by more than half on every model. `lingua` drops 0.215 on Opus, 0.292 on Sonnet and 0.340 on Haiku.
+
+To reproduce one row:
+
+```bash
+rulekeep compare results/opus-5-5-v2-2026-12-16/outputs.jsonl --conditions extract extract-30
+```
+
 ## Sonnet 5.5 and cuts to 30% and 70%, December 16 2026
 
 Claude Sonnet 5.5 (`claude-sonnet-5-5`) answered the 144 test tasks in every condition at effort medium. That is the default for Opus 5.5 and Haiku 5.5 and one step below Sonnet's own default of high, so all three models ran at the same setting. Then all three models answered with each skill cut to 30% and to 70% of its tokens by `head`, `extract`, `lingua` and `rewrite`. `random` and `extract_tuned` ran at 50% only.

@@ -95,12 +95,30 @@ def cmd_score(args):
         print(format_table(table))
 
 
+def only(rows, condition, name, path):
+    kept = [{**r, "condition": name} for r in rows if r["condition"] == condition]
+    if not kept:
+        sys.exit(f"no condition {condition} in {path}, it has {', '.join(sorted({r['condition'] for r in rows}))}")
+    return kept
+
+
 def cmd_compare(args):
-    table = compare(graded(args.a, args.split, args.data), graded(args.b, args.split, args.data))
+    if not args.b and not args.conditions:
+        sys.exit("give a second run, or --conditions to compare two conditions in one run")
+    b = args.b or args.a
+    rows_a = graded(args.a, args.split, args.data)
+    rows_b = graded(b, args.split, args.data) if args.b else rows_a
+    label_a, label_b = args.a, b
+    if args.conditions:
+        x, y = args.conditions
+        name = f"{x} - {y}"
+        rows_a, rows_b = only(rows_a, x, name, args.a), only(rows_b, y, name, b)
+        label_a, label_b = f"{x} in {args.a}", f"{y} in {b}"
+    table = compare(rows_a, rows_b)
     if args.json:
         print(json.dumps(table, indent=2))
     else:
-        print(f"a = {args.a}\nb = {args.b}\n")
+        print(f"a = {label_a}\nb = {label_b}\n")
         print(format_table(table, ["condition", "difference", "ci_low", "ci_high", "skills_a_ahead", "skills_b_ahead"]))
 
 
@@ -143,9 +161,10 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_score)
 
-    p = sub.add_parser("compare", help="compare two runs skill by skill, a minus b")
+    p = sub.add_parser("compare", help="compare two runs or two conditions skill by skill, a minus b")
     p.add_argument("a")
-    p.add_argument("b")
+    p.add_argument("b", nargs="?", help="second run, the first one again if left out")
+    p.add_argument("--conditions", nargs=2, metavar=("A", "B"), help="compare condition A in run a with condition B in run b")
     p.add_argument("--split", default="test")
     p.add_argument("--data", choices=VERSIONS, default=LATEST)
     p.add_argument("--json", action="store_true")

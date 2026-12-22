@@ -40,3 +40,26 @@ def test_compare_is_a_minus_b_per_skill():
     assert list(c) == ["head"]
     assert c["head"]["difference"] == 0.25
     assert (c["head"]["skills_a_ahead"], c["head"]["skills_b_ahead"]) == (1, 0)
+
+
+def test_compare_two_conditions_in_one_run(tmp_path, capsys):
+    import json
+    from rulekeep.cli import main
+    from rulekeep.data import load_tasks
+    tasks = load_tasks("test")
+    rows = [{"task_id": x["task_id"], "condition": "extract", "data": "v2", "output": x["answer"]} for x in tasks]
+    rows += [{"task_id": x["task_id"], "condition": "extract-30", "data": "v2",
+              "output": x["answer"] if x["skill_id"] < "T" else x["naive_answer"]} for x in tasks]
+    path = tmp_path / "run.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    main(["compare", str(path), "--conditions", "extract", "extract-30", "--json"])
+    c = json.loads(capsys.readouterr().out)["extract - extract-30"]
+    assert c["difference"] == 0.5
+    assert (c["skills_a_ahead"], c["skills_b_ahead"]) == (12, 0)
+
+
+def test_compare_needs_a_second_run_or_conditions(tmp_path):
+    import pytest
+    from rulekeep.cli import main
+    with pytest.raises(SystemExit):
+        main(["compare", str(tmp_path / "run.jsonl")])

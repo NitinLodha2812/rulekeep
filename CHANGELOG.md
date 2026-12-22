@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
+- `rulekeep compare` takes `--conditions A B` to compare two conditions skill by skill, within one run or across two. For example `--conditions extract extract-30` shows how much `extract` loses from 50% to 30%. The second run is now optional.
 - `lingua` starts at the cap's share of the source instead of always at 50%, so larger caps can use the room. At 50% the text is the same as before.
 - Results for Claude Sonnet 5.5 and for cuts to 30% and 70% on all three models.
+- RESULTS.md shows what each method loses from 50% to 30%, and the README says which method to use.
 
 ## 0.1.1
 

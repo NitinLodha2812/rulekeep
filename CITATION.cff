@@ -4,8 +4,8 @@ title: "rulekeep: does a shortened agent skill still keep the rule that decides 
 authors:
   - family-names: Lodha
     given-names: Nitin
-version: 0.1.1
-date-released: 2026-12-16
+version: 0.2.0
+date-released: 2026-12-22
 license: MIT
 repository-code: "https://github.com/NitinLodha2812/rulekeep"
 keywords:
