@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- A GitHub Action, `NitinLodha2812/rulekeep@v0.4.0`, runs `rulekeep check` on pairs of full and short skills. Each warning becomes a note on the line of the full skill that lost something, and the step fails on warnings unless `fail-on-warning` is `"false"`.
+- A pre-commit hook, `rulekeep-check`.
+- A demo for Hugging Face Spaces in `space`, with examples from the benchmark and how each model did on them.
+- `rulekeep check --github` prints the notes for GitHub Actions. The command now exits 2 when it cannot read a file.
+- `examples/T06` holds a full skill and three short versions.
+
 ## 0.3.0
 
 - `rulekeep check ORIGINAL SHORT` lists rules a shortened skill may have lost, with no model call. It warns about missing numbers, lost negations and limit words like "only", dropped steps and rule sentences and a dropped output section. It exits 1 when there are warnings, `--json` gives them as data and `-` reads the short text from stdin.

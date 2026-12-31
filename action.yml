@@ -1,0 +1,58 @@
+name: rulekeep check
+description: List rules a shortened agent skill may have lost, with no model call
+author: Nitin Lodha
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  pairs:
+    description: One pair per line, the full skill and then the shortened skill, separated by a space
+    required: true
+  fail-on-warning:
+    description: Fail the step when there are warnings
+    default: "true"
+outputs:
+  warnings:
+    description: Number of warnings across all pairs
+    value: ${{ steps.check.outputs.warnings }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        PAIRS: ${{ inputs.pairs }}
+        FAIL: ${{ inputs.fail-on-warning }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        venv="$RUNNER_TEMP/rulekeep-venv"
+        python3 -m venv "$venv"
+        bin="$venv/bin"
+        [ -d "$venv/Scripts" ] && bin="$venv/Scripts"
+        "$bin/python" -m pip install --quiet "$ACTION_PATH"
+        total=0
+        while read -r original short rest; do
+          [ -z "${original:-}" ] && continue
+          if [ -z "${short:-}" ] || [ -n "${rest:-}" ]; then
+            echo "::error::each line of pairs needs exactly two paths, got: $original ${short:-} ${rest:-}"
+            exit 2
+          fi
+          code=0
+          "$bin/rulekeep" check "$original" "$short" --github > "$RUNNER_TEMP/rulekeep.txt" || code=$?
+          cat "$RUNNER_TEMP/rulekeep.txt"
+          [ "$code" -gt 1 ] && exit "$code"
+          n=$(grep -c '^::warning' "$RUNNER_TEMP/rulekeep.txt" || true)
+          total=$((total + n))
+          {
+            echo "### $short"
+            echo '```'
+            grep -v '^::warning' "$RUNNER_TEMP/rulekeep.txt" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        done <<< "$PAIRS"
+        echo "warnings=$total" >> "$GITHUB_OUTPUT"
+        if [ "$total" -gt 0 ] && [ "$FAIL" = "true" ]; then
+          echo "::error::rulekeep found $total warnings, see the notes above"
+          exit 1
+        fi

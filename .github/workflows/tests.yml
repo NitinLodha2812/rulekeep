@@ -17,3 +17,19 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: pytest
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        uses: ./
+        with:
+          pairs: |
+            examples/T06/SKILL.md examples/T06/extract.md
+            examples/T06/SKILL.md examples/T06/SKILL.md
+          fail-on-warning: "false"
+      - run: test "${{ steps.check.outputs.warnings }}" = "3"
+      - uses: ./
+        with:
+          pairs: examples/T06/SKILL.md examples/T06/SKILL.md

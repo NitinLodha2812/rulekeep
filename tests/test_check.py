@@ -75,3 +75,19 @@ def test_cli_exit_code_and_json(tmp_path, capsys):
     short.write_text(SKILL.replace("must not be left out", "left out"))
     assert main(["check", str(full), str(short), "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["warnings"][0]["kind"] == "negation"
+
+
+def test_github_notes_point_at_the_line(tmp_path, capsys):
+    full, short = tmp_path / "full.md", tmp_path / "short.md"
+    full.write_text(SKILL)
+    short.write_text(SKILL.replace("must not be left out", "left out"))
+    assert main(["check", str(full), str(short), "--github"]) == 1
+    note = capsys.readouterr().out.splitlines()[0]
+    assert note.startswith(f"::warning file={full},line=11,title=rulekeep%3A negation lost in {short}::")
+
+
+def test_missing_file_exits_2(tmp_path, capsys):
+    full = tmp_path / "full.md"
+    full.write_text(SKILL)
+    assert main(["check", str(full), str(tmp_path / "nope.md")]) == 2
+    assert "No such file" in capsys.readouterr().err

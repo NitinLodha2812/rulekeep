@@ -128,3 +128,24 @@ def format_report(result, name="short text"):
     else:
         lines.append(f"no warnings in {result['sentences']} sentences checked")
     return "\n".join(lines)
+
+
+def line_of(text, sentence):
+    i = text.find(sentence)
+    return text.count("\n", 0, i) + 1 if i >= 0 else 1
+
+
+def escape(text, prop=False):
+    text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return text.replace(":", "%3A").replace(",", "%2C") if prop else text
+
+
+# GitHub Actions turns these lines into notes on the full skill, at the line that lost something
+def format_github(result, original, original_path, short_path):
+    lines = []
+    for w in result["warnings"]:
+        title = escape(f"rulekeep: {w['label']} in {short_path}", prop=True)
+        message = w["sentence"] + (f" ({w['detail']})" if w["detail"] else "") + (f"\nnow: {w['now']}" if w["now"] is not None else "")
+        lines.append(f"::warning file={escape(original_path, prop=True)},line={line_of(original, w['sentence'])},title={title}::{escape(message)}")
+    return "\n".join(lines)
+

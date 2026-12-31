@@ -123,14 +123,21 @@ def cmd_compare(args):
 
 
 def cmd_check(args):
-    from .check import check, format_report
-    original = Path(args.original).read_text()
-    short = sys.stdin.read() if args.short == "-" else Path(args.short).read_text()
+    from .check import check, format_github, format_report
+    try:
+        original = Path(args.original).read_text()
+        short = sys.stdin.read() if args.short == "-" else Path(args.short).read_text()
+    except OSError as e:
+        print(f"rulekeep check: {e}", file=sys.stderr)
+        return 2
+    name = "stdin" if args.short == "-" else args.short
     result = check(original, short)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        print(format_report(result, "stdin" if args.short == "-" else args.short))
+        if args.github and result["warnings"]:
+            print(format_github(result, original, args.original, name))
+        print(format_report(result, name))
     return 1 if result["warnings"] else 0
 
 
@@ -182,10 +189,11 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_compare)
 
-    p = sub.add_parser("check", help="list rules a shortened skill may have lost, exits 1 if there are warnings")
+    p = sub.add_parser("check", help="list rules a shortened skill may have lost, exits 1 if there are warnings and 2 on an error")
     p.add_argument("original", help="the full skill")
     p.add_argument("short", help="the shortened skill, or - to read it from stdin")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--github", action="store_true", help="also print GitHub Actions notes on the lines of the full skill")
     p.set_defaults(func=cmd_check)
 
     args = parser.parse_args(argv)

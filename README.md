@@ -94,7 +94,7 @@ It warns when
 - a sentence with a word like "must", "always", "not" or "only" is dropped
 - the output section is gone
 
-A sentence counts as kept when at least half of its words show up in one sentence of the short text. The command exits 1 when there are warnings so it can stop a script. `--json` gives the warnings as data and `-` reads the short text from stdin.
+A sentence counts as kept when at least half of its words show up in one sentence of the short text. The command exits 1 when there are warnings and 2 when it cannot read a file, so it can stop a script. `--json` gives the warnings as data and `-` reads the short text from stdin. `examples/T06` has a full skill and three short versions to try it on.
 
 How well it works on our results. We ran it on all 332 shortened skills in `results` and compared its warnings with how each of the three models did, 996 pairs in all.
 
@@ -105,6 +105,38 @@ How well it works on our results. We ran it on all 332 shortened skills in `resu
 - The checks come from failures we saw on these same 24 skills, so this is not an independent test.
 
 `python scripts/check_benchmark.py` reproduces these numbers from a clone of the repo. Details are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
+
+### Try it in your browser
+
+[rulekeep check on Hugging Face](https://huggingface.co/spaces/Nitinn/rulekeep) runs the same check with nothing to install. Paste two versions of a skill, shorten one there with `extract` or `head`, or load an example from the benchmark along with how each model did on it.
+
+### In GitHub Actions
+
+Check your shortened skills on every pull request. Each warning shows up as a note on the line of the full skill that lost something.
+
+```yaml
+- uses: actions/checkout@v4
+- uses: NitinLodha2812/rulekeep@v0.4.0
+  with:
+    pairs: |
+      skills/billing/SKILL.md skills/billing/SKILL-short.md
+      skills/dates/SKILL.md skills/dates/SKILL-short.md
+```
+
+Each line of `pairs` is a full skill and then its short version. The step fails when there are warnings unless you set `fail-on-warning: "false"`, and its `warnings` output gives the count. It uses the runner's own Python 3.10 or newer and is tested on GitHub's Ubuntu runner.
+
+### With pre-commit
+
+```yaml
+repos:
+  - repo: https://github.com/NitinLodha2812/rulekeep
+    rev: v0.4.0
+    hooks:
+      - id: rulekeep-check
+        args: [skills/billing/SKILL.md, skills/billing/SKILL-short.md]
+```
+
+Add the hook once for each pair.
 
 ## Install
 

@@ -1,0 +1,6 @@
+- id: rulekeep-check
+  name: rulekeep check
+  description: List rules a shortened agent skill may have lost
+  entry: rulekeep check
+  language: python
+  pass_filenames: false
