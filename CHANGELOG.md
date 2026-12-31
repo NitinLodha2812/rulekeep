@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The Hugging Face demo is now a static page that runs rulekeep in the browser with Pyodide, since Gradio Spaces need a paid plan. Examples show their stored results at once.
+- `rulekeep.__version__` gives the installed version instead of 0.1.0.
+
 ## 0.4.0
 
 - A GitHub Action, `NitinLodha2812/rulekeep@v0.4.0`, runs `rulekeep check` on pairs of full and short skills. Each warning becomes a note on the line of the full skill that lost something, and the step fails on warnings unless `fail-on-warning` is `"false"`.

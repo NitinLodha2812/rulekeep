@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rulekeep check</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="See which rules a shortened agent skill lost. Runs rulekeep in your browser.">
+<style>
+  :root {
+    --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
+    --accent: #0969da; --warn: #9a6700; --warn-bg: #fff8c5; --ok: #1a7f37; --ok-bg: #dafbe1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 28px 0 12px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .lead { color: var(--muted); max-width: 760px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  select, input, textarea, button { font: inherit; color: inherit; }
+  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; min-width: 320px; max-width: 100%; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  textarea { width: 100%; min-height: 360px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+  textarea:focus, select:focus, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin: 16px 0; }
+  .controls .group { display: flex; flex-direction: column; }
+  .share { display: flex; align-items: center; gap: 10px; }
+  .share output { font-variant-numeric: tabular-nums; min-width: 36px; }
+  button { padding: 9px 18px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; font-weight: 600; }
+  button.primary { background: #1f883d; border-color: #1a7f37; color: #fff; }
+  button:disabled { opacity: 0.55; cursor: progress; }
+  #status { color: var(--muted); font-size: 14px; min-height: 22px; }
+  #result { margin-top: 8px; }
+  .summary { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .summary p:last-child { margin-bottom: 0; }
+  .count { display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .count.warn { background: var(--warn-bg); color: var(--warn); }
+  .count.ok { background: var(--ok-bg); color: var(--ok); }
+  .warning { border: 1px solid var(--line); border-left: 4px solid #d4a72c; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+  .warning .kind { font-weight: 700; }
+  .warning blockquote { margin: 6px 0 0; color: var(--ink); }
+  .warning .now { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .warning .now span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .fine { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 14px; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } textarea { min-height: 240px; } select { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>rulekeep check</h1>
+  <p class="lead">Agent skills get shortened to save tokens, and one lost line can flip the answer. Paste a skill and a shortened version of it. The check lists the lines that state a rule and are missing or changed in the short version. It calls no model and runs <a href="https://github.com/NitinLodha2812/rulekeep">rulekeep</a> in your browser, so nothing you paste leaves your computer.</p>
+  <p class="lead">To run it yourself use <code>pip install rulekeep</code> and then <code>rulekeep check SKILL.md SKILL-short.md</code>.</p>
+
+  <div class="controls">
+    <div class="group">
+      <label for="example">Load an example from the benchmark</label>
+      <select id="example"></select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="full">Full skill</label>
+      <textarea id="full" spellcheck="false"></textarea>
+    </div>
+    <div>
+      <label for="short">Shortened skill</label>
+      <textarea id="short" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="check" class="primary">Check</button>
+    <div class="group">
+      <label for="method">Or shorten the full skill here</label>
+      <select id="method" style="min-width: 140px">
+        <option value="extract">extract</option>
+        <option value="head">head</option>
+      </select>
+    </div>
+    <div class="group">
+      <label for="share">Share of tokens to keep</label>
+      <div class="share"><input id="share" type="range" min="0.3" max="0.7" step="0.1" value="0.5"><output id="share-out">50%</output></div>
+    </div>
+    <button id="cut">Shorten</button>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <section id="result" aria-live="polite"></section>
+
+  <p class="fine">On our benchmark the check warned on every shortened skill that led a model to a wrong answer. It also warned on most that worked fine, so read the warnings as lines to look at, not as proof. It matches words, so a rewrite that says the same thing in new words can look dropped. <a href="https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md">How we tested it</a>.</p>
+</main>
+
+<script type="module">
+const RULEKEEP = "rulekeep==0.4.0";
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+const $ = (id) => document.getElementById(id);
+const examples = await (await fetch("examples.json")).json();
+let current = null;
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e[k] = v;
+  for (const kid of kids) e.append(kid);
+  return e;
+}
+
+function render(r, example) {
+  const n = r.warnings.length;
+  const summary = el("div", { className: "summary" },
+    el("p", {}, `The short version keeps ${r.tokens} of ${r.source_tokens} tokens (${Math.round(r.share * 100)}%).`));
+  if (example) {
+    summary.append(el("p", {}, el("strong", {}, "The house rule: "), example.rule));
+    summary.append(el("p", {}, example.models));
+  }
+  summary.append(el("p", {},
+    el("span", { className: "count " + (n ? "warn" : "ok") }, n ? `${n} warning${n === 1 ? "" : "s"}` : "No warnings"),
+    ` in ${r.sentences} sentences checked.`));
+  const list = r.warnings.map((w) => {
+    const card = el("div", { className: "warning" },
+      el("div", { className: "kind" }, w.label + (w.detail ? `: ${w.detail}` : "")),
+      el("blockquote", {}, w.sentence));
+    if (w.now !== null) card.append(el("div", { className: "now" }, "In the short version: ", el("span", {}, w.now)));
+    return card;
+  });
+  $("result").replaceChildren(summary, ...list);
+}
+
+function showExample(name) {
+  const e = examples[name];
+  current = name;
+  $("status").textContent = "";
+  $("full").value = e.full;
+  $("short").value = e.short;
+  render(e.result, e);
+}
+
+for (const name of Object.keys(examples)) $("example").append(el("option", { value: name, textContent: name }));
+$("example").addEventListener("change", (ev) => showExample(ev.target.value));
+for (const id of ["full", "short"]) $(id).addEventListener("input", () => { current = null; });
+$("share").addEventListener("input", (ev) => { $("share-out").value = `${Math.round(ev.target.value * 100)}%`; });
+showExample(Object.keys(examples)[0]);
+
+let ready = null;
+async function python() {
+  if (!ready) {
+    ready = (async () => {
+      $("status").textContent = "Loading Python and rulekeep in your browser. The first time takes a few seconds.";
+      const [{ loadPyodide }, { encode }] = await Promise.all([
+        import(PYODIDE + "pyodide.mjs"),
+        import("https://cdn.jsdelivr.net/npm/gpt-tokenizer@4.1.2/esm/encoding/o200k_base.js"),
+      ]);
+      const py = await loadPyodide({ indexURL: PYODIDE });
+      await py.loadPackage("micropip");
+      await py.pyimport("micropip").install(RULEKEEP, { deps: false });
+      py.globals.set("js_count", (t) => encode(t).length);
+      py.runPython(`
+import json
+from rulekeep.check import check
+from rulekeep.compress import compress
+
+def count(text):
+    return js_count(text)
+
+def run_check(full, short):
+    return json.dumps(check(full, short, count))
+
+def run_cut(full, method, share):
+    return compress(full, method, int(count(full) * share), count)["text"]
+`);
+      $("status").textContent = "";
+      return py;
+    })();
+    ready.catch(() => { ready = null; });
+  }
+  return ready;
+}
+
+async function busy(fn) {
+  for (const id of ["check", "cut"]) $(id).disabled = true;
+  $("status").textContent = "";
+  try { await fn(); }
+  catch (err) { $("status").textContent = "Something went wrong: " + err.message; console.error(err); }
+  finally { for (const id of ["check", "cut"]) $(id).disabled = false; }
+}
+
+$("check").addEventListener("click", () => busy(async () => {
+  const full = $("full").value, short = $("short").value;
+  if (!full.trim() || !short.trim()) { $("status").textContent = "Paste both versions, or load an example."; return; }
+  const py = await python();
+  render(JSON.parse(py.globals.get("run_check")(full, short)), current ? examples[current] : null);
+}));
+
+$("cut").addEventListener("click", () => busy(async () => {
+  const full = $("full").value;
+  if (!full.trim()) { $("status").textContent = "Paste a full skill first."; return; }
+  const py = await python();
+  current = null;
+  $("short").value = py.globals.get("run_cut")(full, $("method").value, Number($("share").value));
+  render(JSON.parse(py.globals.get("run_check")(full, $("short").value)), null);
+}));
+
+python().catch(() => {});
+</script>
+</body>
+</html>

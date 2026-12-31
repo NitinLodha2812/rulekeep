@@ -108,7 +108,7 @@ How well it works on our results. We ran it on all 332 shortened skills in `resu
 
 ### Try it in your browser
 
-[rulekeep check on Hugging Face](https://huggingface.co/spaces/Nitinn/rulekeep) runs the same check with nothing to install. Paste two versions of a skill, shorten one there with `extract` or `head`, or load an example from the benchmark along with how each model did on it.
+[rulekeep check on Hugging Face](https://huggingface.co/spaces/Nitinn/rulekeep) runs the same check with nothing to install. Paste two versions of a skill, shorten one there with `extract` or `head`, or load an example from the benchmark along with how each model did on it. The page runs rulekeep itself in your browser with Pyodide, so nothing you paste is sent anywhere.
 
 ### In GitHub Actions
 

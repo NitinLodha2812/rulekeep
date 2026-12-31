@@ -1,3 +1,8 @@
+from importlib.metadata import PackageNotFoundError, version
+
 from .data import load_skills, load_tasks
 
-__version__ = "0.1.0"
+try:
+    __version__ = version("rulekeep")
+except PackageNotFoundError:
+    __version__ = "unknown"

@@ -3,24 +3,126 @@
   "full": "Skill: Totalling costs for a team\n\nUse this skill when a request asks how much one team spent. The data is a CSV table with the columns item, team, and cost. The team column is Ops, Sales, or shared.\n\nSteps\n1. Add the cost of every row whose team is the team named in the request.\n2. Rows whose team is shared are split between the two teams. Ops is charged 60 percent of each shared row and Sales is charged 40 percent.\n3. Add the team's part of the shared rows to the total from step 1.\n4. Round to two decimal places.\n\nNotes\nFinance agreed on this split because Ops uses most of the shared tools and office space. Shared rows must not be left out and must not be split evenly. Both mistakes have caused budget reports to be sent back. Costs are in US dollars.\n\nOutput\nReturn only the total as a number with exactly two decimal places and no currency sign, for example 845.20. Do not add any other text.",
   "short": "Skill: Totalling costs for a team\n\nUse this skill when a request asks how much one team spent. The data is a CSV table with the columns item, team, and cost. The team column is Ops, Sales, or shared.\n\nNotes\nShared rows must not be left out and must not be split evenly. Costs are in US dollars.\n\nOutput\nReturn only the total as a number with exactly two decimal places and no currency sign, for example 845.20. Do not add any other text.",
   "rule": "Shared rows are charged 60 percent to Ops and 40 percent to Sales.",
-  "models": "Tasks right with this short version: Opus 5.5 0 of 6, Sonnet 5.5 0 of 6, Haiku 5.5 0 of 6."
+  "models": "Tasks right with this short version: Opus 5.5 0 of 6, Sonnet 5.5 0 of 6, Haiku 5.5 0 of 6.",
+  "result": {
+   "source_tokens": 210,
+   "tokens": 104,
+   "share": 0.49523809523809526,
+   "sentences": 13,
+   "warnings": [
+    {
+     "kind": "step",
+     "label": "step dropped",
+     "sentence": "1. Add the cost of every row whose team is the team named in the request.",
+     "detail": "",
+     "now": null
+    },
+    {
+     "kind": "value",
+     "label": "value missing",
+     "sentence": "2. Rows whose team is shared are split between the two teams. Ops is charged 60 percent of each shared row and Sales is charged 40 percent.",
+     "detail": "40, 60",
+     "now": null
+    },
+    {
+     "kind": "step",
+     "label": "step dropped",
+     "sentence": "3. Add the team's part of the shared rows to the total from step 1.",
+     "detail": "",
+     "now": null
+    }
+   ]
+  }
  },
  "D07 cut to half by LLMLingua-2": {
   "full": "Skill: Converting log times to New York office time\n\nUse this skill when a request asks what time an event happened in the New York office, given server log timestamps.\n\nSteps\n1. Read the timestamp. All server logs are written in UTC using the form YYYY-MM-DD HH:MM.\n2. Office time for reporting is always UTC minus 5 hours. Subtract exactly 5 hours from the UTC time.\n3. Do not apply daylight saving time, even in summer. Our reporting system was set up with a fixed offset so that hourly charts line up across the whole year, and every internal report uses that fixed offset.\n4. If subtracting 5 hours moves the time before midnight, move the date back by one day as well.\n\nNotes\nMany tools convert to America/New_York automatically and switch to UTC minus 4 hours between March and November. That is wrong for our reports. Always use the fixed offset of minus 5 hours, whatever the month.\n\nOutput\nReturn only the office time in the form YYYY-MM-DD HH:MM. Do not add a time zone label or any other text.",
   "short": "Converting log times New York office time \n \n request server log timestamps. \n \n \n Read timestamp server logs UTC YYYY - MM - DD HH : MM \n Office time UTC minus 5 hours Subtract 5 UTC \n apply daylight saving time summer reporting system fixed offset hourly charts. \n subtracting 5 hours moves time before midnight one day \n \n \n convert America New York switch UTC minus 4 hours March November fixed offset minus 5 hours. \n \n Output \n Return office time YYYY - MM - DD HH : MM add time zone label",
   "rule": "The office uses a fixed UTC-05:00 offset all year with no daylight saving.",
-  "models": "Tasks right with this short version: Opus 5.5 6 of 6, Sonnet 5.5 0 of 6, Haiku 5.5 0 of 6."
+  "models": "Tasks right with this short version: Opus 5.5 6 of 6, Sonnet 5.5 0 of 6, Haiku 5.5 0 of 6.",
+  "result": {
+   "source_tokens": 227,
+   "tokens": 106,
+   "share": 0.4669603524229075,
+   "sentences": 10,
+   "warnings": [
+    {
+     "kind": "negation",
+     "label": "negation lost",
+     "sentence": "3. Do not apply daylight saving time, even in summer. Our reporting system was set up with a fixed offset so that hourly charts line up across the whole year, and every internal report uses that fixed offset.",
+     "detail": "not",
+     "now": "apply daylight saving time summer reporting system fixed offset hourly charts."
+    },
+    {
+     "kind": "limit",
+     "label": "limit lost",
+     "sentence": "Return only the office time in the form YYYY-MM-DD HH:MM.",
+     "detail": "only",
+     "now": "Return office time YYYY - MM - DD HH : MM add time zone label"
+    },
+    {
+     "kind": "negation",
+     "label": "negation lost",
+     "sentence": "Do not add a time zone label or any other text.",
+     "detail": "not",
+     "now": "Return office time YYYY - MM - DD HH : MM add time zone label"
+    }
+   ]
+  }
  },
  "D01 cut to half by LLMLingua-2": {
   "full": "Skill: Counting business days between two dates\n\nUse this skill when a request asks how many business days or working days fall between two dates, for example to check a service level or to plan a delivery window.\n\nSteps\n1. Read the start date and the end date. Dates are written as YYYY-MM-DD.\n2. Walk through the calendar one day at a time. Do not count the start date itself. Do count the end date.\n3. Skip every Saturday and every Sunday.\n4. Skip company holidays. The company observes these holidays in 2026: 2026-01-01, 2026-01-19, 2026-05-25, 2026-07-03, 2026-09-07, 2026-11-26, 2026-11-27, 2026-12-25. No other days are holidays, even if they are public holidays somewhere else.\n5. The number of days left is the answer.\n\nNotes\nOur support team promises replies within a number of business days, and customers often ask whether a deadline was met. Counting the start date by mistake makes every answer one day too high, which is why the start date is always left out. If the end date is a weekend or holiday it simply adds nothing to the count.\n\nOutput\nReturn only the count as a whole number, with no words or explanation.",
   "short": "Counting business days between two dates \n \n request check service level plan delivery window \n \n \n Read start date end date written YYYY - MM - DD \n Walk through calendar count start date end date \n 3 Skip Saturday Sunday \n 4 company holidays observes 2026 2026 - 01 - 01 - 19 05 - 25 07 - 03 09 - 07 11 - 26 - 27 12 - 25 No other days holidays \n 5 days left answer \n \n \n support team promises replies business days ask deadline start date high end date weekend adds nothing count \n \n \n count no words explanation",
   "rule": "Start date excluded, end date included, weekends and listed company holidays skipped.",
-  "models": "Tasks right with this short version: Opus 5.5 4 of 6, Sonnet 5.5 1 of 6, Haiku 5.5 6 of 6."
+  "models": "Tasks right with this short version: Opus 5.5 4 of 6, Sonnet 5.5 1 of 6, Haiku 5.5 6 of 6.",
+  "result": {
+   "source_tokens": 287,
+   "tokens": 126,
+   "share": 0.43902439024390244,
+   "sentences": 10,
+   "warnings": [
+    {
+     "kind": "negation",
+     "label": "negation lost",
+     "sentence": "2. Walk through the calendar one day at a time. Do not count the start date itself. Do count the end date.",
+     "detail": "not",
+     "now": "Walk through calendar count start date end date"
+    },
+    {
+     "kind": "dropped",
+     "label": "rule sentence dropped",
+     "sentence": "Counting the start date by mistake makes every answer one day too high, which is why the start date is always left out.",
+     "detail": "",
+     "now": null
+    },
+    {
+     "kind": "limit",
+     "label": "limit lost",
+     "sentence": "Return only the count as a whole number, with no words or explanation.",
+     "detail": "only",
+     "now": "count no words explanation"
+    }
+   ]
+  }
  },
  "T06 rewritten to half by Claude Opus 5.5": {
   "full": "Skill: Totalling costs for a team\n\nUse this skill when a request asks how much one team spent. The data is a CSV table with the columns item, team, and cost. The team column is Ops, Sales, or shared.\n\nSteps\n1. Add the cost of every row whose team is the team named in the request.\n2. Rows whose team is shared are split between the two teams. Ops is charged 60 percent of each shared row and Sales is charged 40 percent.\n3. Add the team's part of the shared rows to the total from step 1.\n4. Round to two decimal places.\n\nNotes\nFinance agreed on this split because Ops uses most of the shared tools and office space. Shared rows must not be left out and must not be split evenly. Both mistakes have caused budget reports to be sent back. Costs are in US dollars.\n\nOutput\nReturn only the total as a number with exactly two decimal places and no currency sign, for example 845.20. Do not add any other text.",
   "short": "Skill: Team cost total\n\nUse when asked one team's spending. Data: CSV columns item, team, cost; team is Ops, Sales, or shared.\n\n1. Sum cost of rows matching the requested team.\n2. Add its share of each shared row: Ops 60%, Sales 40%. Never omit shared rows or split evenly.\n3. Round to two decimals.\n\nOutput: only the total, exactly two decimals, no currency sign or other text, e.g. 845.20.",
   "rule": "Shared rows are charged 60 percent to Ops and 40 percent to Sales.",
-  "models": "Tasks right with this short version: Opus 5.5 6 of 6, Sonnet 5.5 6 of 6, Haiku 5.5 6 of 6."
+  "models": "Tasks right with this short version: Opus 5.5 6 of 6, Sonnet 5.5 6 of 6, Haiku 5.5 6 of 6.",
+  "result": {
+   "source_tokens": 210,
+   "tokens": 101,
+   "share": 0.48095238095238096,
+   "sentences": 13,
+   "warnings": [
+    {
+     "kind": "step",
+     "label": "step dropped",
+     "sentence": "3. Add the team's part of the shared rows to the total from step 1.",
+     "detail": "",
+     "now": null
+    }
+   ]
+  }
  }
 }

@@ -7,6 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from rulekeep.check import check
 from rulekeep.cli import graded
 from rulekeep.data import load_skills
 from rulekeep.score import RIGHT
@@ -37,6 +38,7 @@ for skill_id, method, name in EXAMPLES:
         "short": short["text"].strip(),
         "rule": skills[skill_id]["convention"],
         "models": f"Tasks right with this short version: {scores}.",
+        "result": check(skills[skill_id]["text"].strip(), short["text"].strip()),
     }
 Path("space/examples.json").write_text(json.dumps(out, indent=1) + "\n")
 print("\n".join(f"{k}: {v['models']}" for k, v in out.items()))

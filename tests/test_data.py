@@ -27,3 +27,13 @@ def test_v2_only_changes_the_guessable_skills():
     a, b = load_skills("v1"), load_skills("v2")
     changed = sorted(k for k in a if a[k]["text"] != b[k]["text"])
     assert changed == ["D04", "T04", "T06", "T08", "T10"]
+
+
+def test_version_matches_pyproject():
+    import re
+    from pathlib import Path
+
+    import rulekeep
+
+    pyproject = (Path(__file__).parent.parent / "pyproject.toml").read_text()
+    assert rulekeep.__version__ == re.search(r'^version = "(.+)"', pyproject, re.M).group(1)
