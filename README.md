@@ -115,7 +115,7 @@ How well it works on our results. We ran it on all 332 shortened skills in `resu
 Check your shortened skills on every pull request. Each warning shows up as a note on the line of the full skill that lost something.
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: NitinLodha2812/rulekeep@v0.4.0
   with:
     pairs: |
