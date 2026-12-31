@@ -122,6 +122,18 @@ def cmd_compare(args):
         print(format_table(table, ["condition", "difference", "ci_low", "ci_high", "skills_a_ahead", "skills_b_ahead"]))
 
 
+def cmd_check(args):
+    from .check import check, format_report
+    original = Path(args.original).read_text()
+    short = sys.stdin.read() if args.short == "-" else Path(args.short).read_text()
+    result = check(original, short)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(format_report(result, "stdin" if args.short == "-" else args.short))
+    return 1 if result["warnings"] else 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="rulekeep")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -170,9 +182,15 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_compare)
 
+    p = sub.add_parser("check", help="list rules a shortened skill may have lost, exits 1 if there are warnings")
+    p.add_argument("original", help="the full skill")
+    p.add_argument("short", help="the shortened skill, or - to read it from stdin")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_check)
+
     args = parser.parse_args(argv)
-    args.func(args)
+    return args.func(args)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

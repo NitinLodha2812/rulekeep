@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- `rulekeep check ORIGINAL SHORT` lists rules a shortened skill may have lost, with no model call. It warns about missing numbers, lost negations and limit words like "only", dropped steps and rule sentences and a dropped output section. It exits 1 when there are warnings, `--json` gives them as data and `-` reads the short text from stdin.
+- `scripts/check_benchmark.py` runs the check on every saved short skill. It warned on all 275 short skill and model pairs with a wrong answer, and also on 93% of the pairs with none.
+- `python -m rulekeep` returns the command's exit code.
+- The README gives the exact `extract` scores at 30% and 50% instead of saying it misses about a third.
+
 ## 0.2.0
 
 - `rulekeep compare` takes `--conditions A B` to compare two conditions skill by skill, within one run or across two. For example `--conditions extract extract-30` shows how much `extract` loses from 50% to 30%. The second run is now optional.

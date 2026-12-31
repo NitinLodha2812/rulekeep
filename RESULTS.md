@@ -27,6 +27,54 @@ By how much is kept, Opus / Sonnet / Haiku
 
 `extract_tuned` is left out because its word list was fit to these skills. The sections below give intervals, failure types and how each run was made, newest first.
 
+## rulekeep check on the saved results, December 30 2026
+
+`rulekeep check` compares a shortened skill with the original without calling a model. We ran it on every shortened skill saved for data v2, 14 conditions of 24 skills. The 4 rewrites that never fit the cap are left out because they were never sent. Each short skill was answered by three models, so each pair below is one short skill and one model, scored on its 6 test tasks.
+
+332 short skills, 996 short skill and model pairs, 6 test tasks each
+
+| | pairs | accuracy |
+|---|---|---|
+| no warning | 54 | 1.000 |
+| at least one warning | 942 | 0.765 |
+
+- all six tasks wrong, warned: 176 of 176 (100%)
+- some task wrong, warned: 275 of 275 (100%)
+- all six right, warned anyway: 667 of 721 (93%)
+
+| warning | pairs | accuracy when it fires |
+|---|---|---|
+| value missing | 411 | 0.607 |
+| negation lost | 246 | 0.835 |
+| limit lost | 216 | 0.820 |
+| step dropped | 513 | 0.725 |
+| rule sentence dropped | 489 | 0.756 |
+| output section dropped | 324 | 0.657 |
+
+| method | pairs | warned | accuracy, no warning | accuracy, warned |
+|---|---|---|---|---|
+| head | 216 | 216 | - | 0.533 |
+| extract | 216 | 207 | 1.000 | 0.729 |
+| random | 72 | 72 | - | 0.667 |
+| lingua | 216 | 201 | 1.000 | 0.799 |
+| rewrite | 204 | 174 | 1.000 | 0.999 |
+| extract_tuned | 72 | 72 | - | 0.995 |
+
+### What we found
+
+- **It missed nothing.** Every pair where a model got a task wrong had at least one warning. Every pair with no warning had all six tasks right.
+- **It warns too often to be a verdict.** 667 of the 721 pairs with every task right still got a warning. A warning is a line to read, not proof that the rule is gone.
+- **Missing values are the strongest sign.** When a number from the original was missing the models got 0.607 right, the lowest of any warning. A dropped output section comes next.
+- **Paraphrase looks like loss.** The check matches words, so a rewrite that restates a rule in new words can look dropped. That is most of why `rewrite` texts with a warning still score 0.999. Sentence methods also drop lines the model did not need, which is why every `extract_tuned` text gets a warning while scoring 0.995.
+- **Not an independent test.** The checks were designed from the failure types in the sections below, on these same 24 skills. The design was fixed before this run and not tuned to it. A fair test needs skills written by someone else.
+
+### Reproduce
+
+```bash
+pip install -e .
+python scripts/check_benchmark.py
+```
+
 ## From 50% to 30%, December 22 2026
 
 No new model calls. These come from the saved answers of the three v2 runs with the new `rulekeep compare --conditions`. Each difference is paired by skill with a 95% interval from resampling skills. The skill counts say in how many skills the larger cut scored higher and in how many it scored lower. The rest were tied.

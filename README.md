@@ -10,6 +10,7 @@ rulekeep is a small benchmark and toolkit for testing this.
 - 288 tasks, each with the right answer and the answer you get by ignoring the rule
 - six ways to shorten a skill, from keeping whole sentences to a full rewrite
 - a scorer that tells a dropped rule apart from any other mistake
+- a checker that lists the rule lines your own shortened skill lost, with no model call
 
 That last part is the point. Most compression benchmarks only say whether the answer was right. Here every task has a known "naive" answer, so when a model gets it wrong you can see whether it was because the rule went missing.
 
@@ -43,7 +44,7 @@ How much each method loses when the cut goes from 50% to 30%, paired by skill.
 | `lingua` | 0.215 | 0.292 | 0.340 |
 | `head` | 0.542 | 0.514 | 0.549 |
 
-`extract` barely moves. Its score is the same in 18 to 22 of the 24 skills and every interval reaches zero. It keeps sentences with rule words first, so the tighter cut mostly drops sentences it ranked lower. It still misses about a third of the tasks at either cut. `rewrite` scores 0.917 at both, and `head` falls apart because the rule usually sits past the cut. Check it yourself:
+`extract` barely moves. Its score is the same in 18 to 22 of the 24 skills and every interval reaches zero. It keeps sentences with rule words first, so the tighter cut mostly drops sentences it ranked lower. It still gets only 0.63 to 0.74 right at these cuts. `rewrite` scores 0.917 at both, and `head` falls apart because the rule usually sits past the cut. Check it yourself:
 
 ```bash
 rulekeep compare results/opus-5-5-v2-2026-12-16/outputs.jsonl --conditions extract extract-30
@@ -59,6 +60,51 @@ On this benchmark:
 - Use `head` only when you keep most of the skill.
 
 Intervals, failure types, results at 30% and 70% and every saved answer are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
+
+## Check a shortened skill
+
+`rulekeep check` compares a shortened skill with the original and lists the lines that state a rule and are missing or changed. It calls no model, needs no API key and works on any skill.
+
+```bash
+rulekeep check SKILL.md SKILL-short.md
+```
+
+Here it is on skill T06 cut to half by `extract`. The 60/40 split is the house rule, and the models got every task in this skill wrong.
+
+```
+SKILL-short.md keeps 104 of 210 tokens (50%)
+
+step dropped
+  1. Add the cost of every row whose team is the team named in the request.
+
+value missing: 40, 60
+  2. Rows whose team is shared are split between the two teams. Ops is charged 60 percent of each shared row and Sales is charged 40 percent.
+
+step dropped
+  3. Add the team's part of the shared rows to the total from step 1.
+
+3 warnings in 13 sentences checked
+```
+
+It warns when
+
+- a number in the original is missing from the short text
+- a kept sentence loses "not", "no", "never" or "without", or loses "only", "unless" or "except"
+- a numbered step is dropped
+- a sentence with a word like "must", "always", "not" or "only" is dropped
+- the output section is gone
+
+A sentence counts as kept when at least half of its words show up in one sentence of the short text. The command exits 1 when there are warnings so it can stop a script. `--json` gives the warnings as data and `-` reads the short text from stdin.
+
+How well it works on our results. We ran it on all 332 shortened skills in `results` and compared its warnings with how each of the three models did, 996 pairs in all.
+
+- Every pair where a model missed a task had a warning, 275 of 275.
+- Every pair with no warning had all its tasks right, 54 of 54.
+- But 93% of the pairs with every task right got a warning too. Read the warnings as a list of lines to look at, not as proof. A missing value is the strongest sign. Where it fired the models got 0.607 right.
+- It matches words, so a rewrite that says the same thing in other words can look dropped. Rewrites with a warning still scored 0.999.
+- The checks come from failures we saw on these same 24 skills, so this is not an independent test.
+
+`python scripts/check_benchmark.py` reproduces these numbers from a clone of the repo. Details are in [RESULTS.md](https://github.com/NitinLodha2812/rulekeep/blob/main/RESULTS.md).
 
 ## Install
 
